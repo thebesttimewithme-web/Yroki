@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary: Science and Technology</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        .word-box {
+            border: 2px dashed #7f8c8d;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-weight: bold;
+        }
+        .word-box span {
+            background: #ecf0f1;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        .question-block {
+            margin-bottom: 15px;
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        input[type="text"] {
+            border: none;
+            border-bottom: 2px solid #3498db;
+            outline: none;
+            font-size: 16px;
+            padding: 2px 5px;
+            width: 150px;
+            background: transparent;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-bottom-color: #2980b9;
+        }
+        select {
+            font-size: 16px;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #bdc3c7;
+            outline: none;
+        }
+        .correct {
+            border-bottom: 2px solid #2ecc71 !important;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .incorrect {
+            border-bottom: 2px solid #e74c3c !important;
+            color: #c0392b;
+            text-decoration: line-through;
+        }
+        .select-correct {
+            border: 2px solid #2ecc71 !important;
+        }
+        .select-incorrect {
+            border: 2px solid #e74c3c !important;
+        }
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        #checkBtn {
+            background-color: #3498db;
+            color: white;
+        }
+        #checkBtn:hover {
+            background-color: #2980b9;
+        }
+        #sendBtn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        #sendBtn:hover {
+            background-color: #27ae60;
+        }
+        #sendBtn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        #result-message {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>VOCABULARY: science and technology</h2>
+
+    <h3>1. Complete the sentences with the words in the box.</h3>
+    <div class="word-box">
+        <span>analyse</span> <span>findings</span> <span>predicted</span> <span>remotely</span>
+        <span>researchers</span> <span>smart</span> <span>tech industry</span> <span>virtual reality</span>
+    </div>
+
+    <div id="exercise1">
+        <div class="question-block">1. <input type="text" id="q1_1" placeholder="..."> technology didn't exist when my parents were younger – they couldn't even access the internet on their phones!</div>
+        <div class="question-block">2. Could you help me <input type="text" id="q1_2" placeholder="..."> the results of the experiment? It'll take me ages to review them on my own.</div>
+        <div class="question-block">3. In my role, I can work <input type="text" id="q1_3" placeholder="...">, so I don't need to go into the office every day.</div>
+        <div class="question-block">4. As <input type="text" id="q1_4" placeholder="...">, the tests were highly successful.</div>
+        <div class="question-block">5. Don't forget to include the <input type="text" id="q1_5" placeholder="..."> of the study in your report.</div>
+        <div class="question-block">6. <input type="text" id="q1_6" placeholder="..."> have discovered that VR can provide many of the same benefits as real-world experiences.</div>
+        <div class="question-block">7. My mum works in the <input type="text" id="q1_7" placeholder="..."> as a software engineer. I hope to follow in her footsteps.</div>
+        <div class="question-block">8. I've been practising golf using <input type="text" id="q1_8" placeholder="...">, it's almost as good as being on the course.</div>
+    </div>
+
+    <h3>2. Word families: Choose the correct word to complete the sentences.</h3>
+
+    <div id="exercise2">
+        <div class="question-block">
+            1. The outcome of the board meeting was entirely <select id="q2_1">
+                <option value="">--choose--</option>
+                <option value="a">a) remote</option>
+                <option value="b">b) predictable</option>
+                <option value="c">c) scientific</option>
+            </select> . I knew I'd be forced to resign.
+        </div>
+        <div class="question-block">
+            2. Have you completed the chemical <select id="q2_2">
+                <option value="">--choose--</option>
+                <option value="a">a) analysis</option>
+                <option value="b">b) science</option>
+                <option value="c">c) prediction</option>
+            </select> yet? We'll need the results of it fairly soon.
+        </div>
+        <div class="question-block">
+            3. I'm planning to do some <select id="q2_3">
+                <option value="">--choose--</option>
+                <option value="a">a) analysis</option>
+                <option value="b">b) predictions</option>
+                <option value="c">c) research</option>
+            </select> into VR in my postgraduate degree.
+        </div>
+        <div class="question-block">
+            4. If you want to be a data scientist, you need a highly <select id="q2_4">
+                <option value="">--choose--</option>
+                <option value="a">a) analytical</option>
+                <option value="b">b) virtual</option>
+                <option value="c">c) predictable</option>
+            </select> mind.
+        </div>
+        <div class="question-block">
+            5. There is absolutely no <select id="q2_5">
+                <option value="">--choose--</option>
+                <option value="a">a) remote</option>
+                <option value="b">b) virtual</option>
+                <option value="c">c) scientific</option>
+            </select> evidence to back up your claim.
+        </div>
+        <div class="question-block">
+            6. It's incredible that vehicles on the Moon can be controlled <select id="q2_6">
+                <option value="">--choose--</option>
+                <option value="a">a) scientifically</option>
+                <option value="b">b) remotely</option>
+                <option value="c">c) virtually</option>
+            </select> , don't you think?
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button id="checkBtn" onclick="checkAnswers()">Проверить ответы</button>
+        <button id="sendBtn" onclick="sendToTeacher()">Отправить преподавателю</button>
+    </div>
+
+    <div id="result-message"></div>
+
+    <script>
+        // Настройки Formspree
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/xgakqbrq";
+
+        // Правильные ответы
+        const correctAnswers1 = {
+            q1_1: "smart",
+            q1_2: "analyse",
+            q1_3: "remotely",
+            q1_4: "predicted",
+            q1_5: "findings",
+            q1_6: "researchers",
+            q1_7: "tech industry",
+            q1_8: "virtual reality"
+        };
+
+        const correctAnswers2 = {
+            q2_1: "b",
+            q2_2: "a",
+            q2_3: "c",
+            q2_4: "a",
+            q2_5: "c",
+            q2_6: "b"
+        };
+
+        let studentScore = 0;
+        const totalQuestions = 14;
+
+        function checkAnswers() {
+            studentScore = 0;
+            
+            // Проверка первого задания (текстовые поля)
+            for (let key in correctAnswers1) {
+                let input = document.getElementById(key);
+                let userAnswer = input.value.trim().toLowerCase();
+                
+                input.classList.remove('correct', 'incorrect');
+                
+                if (userAnswer === correctAnswers1[key]) {
+                    input.classList.add('correct');
+                    studentScore++;
+                } else {
+                    input.classList.add('incorrect');
+                }
+            }
+
+            // Проверка второго задания (выпадающие списки)
+            for (let key in correctAnswers2) {
+                let select = document.getElementById(key);
+                let userAnswer = select.value;
+                
+                select.classList.remove('select-correct', 'select-incorrect');
+                
+                if (userAnswer === correctAnswers2[key]) {
+                    select.classList.add('select-correct');
+                    studentScore++;
+                } else {
+                    select.classList.add('select-incorrect');
+                }
+            }
+
+            // Вывод результата
+            const resultDiv = document.getElementById('result-message');
+            resultDiv.innerHTML = `Ваш результат: ${studentScore} из ${totalQuestions}.`;
+            
+            if (studentScore === totalQuestions) {
+                resultDiv.style.color = "#2ecc71";
+                resultDiv.innerHTML += " Отлично! Все верно!";
+            } else {
+                resultDiv.style.color = "#e74c3c";
+            }
+            
+            return studentScore;
+        }
+
+        function sendToTeacher() {
+            // 1. Проверяем ответы, чтобы знать итоговый балл
+            const score = checkAnswers();
+
+            // 2. Собираем ответы студента в удобный формат
+            let studentAnswers1 = {};
+            for (let key in correctAnswers1) {
+                studentAnswers1[key] = document.getElementById(key).value || "(пусто)";
+            }
+
+            let studentAnswers2 = {};
+            for (let key in correctAnswers2) {
+                let select = document.getElementById(key);
+                let selectedText = select.options[select.selectedIndex].text;
+                studentAnswers2[key] = select.value ? selectedText : "(не выбрано)";
+            }
+
+            // 3. Формируем данные для отправки
+            const formData = new FormData();
+            formData.append("_subject", "Результаты теста: Science and Technology");
+            formData.append("Оценка", `${score} / ${totalQuestions}`);
+            formData.append("Задание 1 (пропуски)", JSON.stringify(studentAnswers1, null, 2));
+            formData.append("Задание 2 (выбор)", JSON.stringify(studentAnswers2, null, 2));
+
+            // Блокируем кнопку, чтобы не отправили дважды
+            const sendBtn = document.getElementById('sendBtn');
+            sendBtn.disabled = true;
+            sendBtn.textContent = "Отправка...";
+
+            const resultDiv = document.getElementById('result-message');
+            resultDiv.innerHTML = "Отправляем данные преподавателю...";
+            resultDiv.style.color = "#3498db";
+
+            // 4. Отправка запроса на Formspree
+            fetch(FORMSPREE_ENDPOINT, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    resultDiv.innerHTML = `✅ Ответы успешно отправлены! Ваш результат: ${score} из ${totalQuestions}.`;
+                    resultDiv.style.color = "#2ecc71";
+                    sendBtn.textContent = "Отправлено!";
+                    sendBtn.style.backgroundColor = "#27ae60";
+                } else {
+                    throw new Error("Ошибка сервера");
+                }
+            })
+            .catch(error => {
+                console.error("Ошибка отправки:", error);
+                resultDiv.innerHTML = "❌ Ошибка при отправке. Проверьте интернет и попробуйте еще раз.";
+                resultDiv.style.color = "#e74c3c";
+                sendBtn.disabled = false;
+                sendBtn.textContent = "Отправить преподавателю";
+            });
+        }
+    </script>
+
+</body>
+</html>
