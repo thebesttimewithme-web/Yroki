@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Good Burglar - Speaking Club</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .presentation-container {
+            width: 90%;
+            max-width: 950px;
+            height: 90vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 30px 40px;
+            box-sizing: border-box;
+            position: relative;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+        }
+        h1 { color: #2c3e50; text-align: center; }
+        h2 { color: #e74c3c; border-bottom: 2px dashed #e74c3c; padding-bottom: 10px; margin-top: 0; }
+        h3 { color: #3498db; margin-bottom: 10px; margin-top: 20px;}
+        .instruction {
+            background-color: #fcf3cf;
+            border-left: 5px solid #f1c40f;
+            padding: 12px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+        .vocab-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .vocab-card {
+            background: #e8f8f5;
+            border: 1px solid #a3e4d7;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 1em;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .vocab-emoji { font-size: 1.3em; vertical-align: middle; }
+        
+        /* Interactive Buttons */
+        .choices { margin-left: 10px; display: flex; flex-direction: column; gap: 8px;}
+        .choice-btn {
+            background: #ebf5fb;
+            border: 2px solid #3498db;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+            font-size: 0.95em;
+        }
+        .choice-btn:hover { background: #d6eaf8; transform: translateX(5px); }
+        
+        /* Correct/Incorrect states */
+        .choice-btn.correct {
+            background-color: #d4edda !important;
+            border-color: #28a745 !important;
+            color: #155724;
+            font-weight: bold;
+        }
+        .choice-btn.incorrect {
+            background-color: #f8d7da !important;
+            border-color: #dc3545 !important;
+            color: #721c24;
+            text-decoration: line-through;
+        }
+
+        /* True/False Buttons */
+        .tf-question-block {
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .tf-question-block p {
+            margin-top: 0;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .tf-btn {
+            background: #ecf0f1;
+            border: 2px solid #bdc3c7;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: all 0.3s;
+            font-family: inherit;
+            font-size: 1em;
+        }
+        .tf-btn:hover:not(:disabled) { background: #d5dbdb; }
+        .tf-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .tf-btn.incorrect { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .tf-btn:disabled { cursor: not-allowed; opacity: 0.7; }
+        
+        .tf-feedback {
+            margin-top: 10px;
+            font-size: 0.95em;
+            display: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .tf-feedback.show { display: block; }
+        .tf-feedback.success { background: #d4edda; color: #155724; }
+        .tf-feedback.error { background: #fff3cd; color: #856404; }
+
+        /* Scaffolding (Sentence Starters) */
+        .scaffold-box {
+            background: #f4f6f7;
+            border-left: 5px solid #8e44ad;
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .scaffold-box strong { color: #8e44ad; display: block; margin-bottom: 5px;}
+        .starter {
+            font-size: 0.95em;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .useful-word {
+            background: #fdebd0;
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+            color: #d35400;
+        }
+
+        /* NEW Homework Styles */
+        .homework-box {
+            background: #fdedec;
+            border: 2px solid #e74c3c;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        .mission-card {
+            background: white;
+            border: 1px solid #f5b7b1;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+        .mission-card h4 { margin: 0 0 10px 0; color: #c0392b; font-size: 1.1em;}
+        .mission-card p { margin: 0 0 10px 0; font-size: 0.95em;}
+        .word-count { font-size: 0.85em; color: #7f8c8d; font-weight: bold; float: right;}
+
+        .controls {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+        }
+        button.nav-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button.nav-btn:hover { background-color: #2980b9; }
+        button.nav-btn:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    
+    <!-- SLIDE 1: Title -->
+    <div class="slide active">
+        <h1 style="margin-top: 100px;">🕵️‍♂️ A Good Burglar 🕵️‍♂️</h1>
+        <h2 style="text-align: center; border: none;">Let's read a detective story!</h2>
+        <p style="text-align: center; font-size: 1.2em;">Today, you are a detective. We need to find out: Is Jimmy a bad man or a good man?</p>
+        <div class="controls">
+            <button class="nav-btn" disabled>Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Start Investigation ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: Vocabulary & Reading 1 -->
+    <div class="slide">
+        <h2>Part 1: The Prison (Pages 8-9)</h2>
+        <div class="instruction">📖 TASK: Learn the words. Then, read pages 8-9 together.</div>
+        
+        <div class="vocab-box">
+            <div class="vocab-card"><span class="vocab-emoji">🔒</span> Prison <br><small>(jail / тюрьма)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">👮‍♂️</span> Warden <br><small>(boss of the prison)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">📜</span> Pardon <br><small>(freedom / помилование)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">🏃‍♂️</span> Burglar <br><small>(thief / вор-взломщик)</small></div>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Part 1 Tasks -->
+    <div class="slide">
+        <h2>Detective Work 🕵️‍♂️ (Part 1)</h2>
+        <div class="instruction">💬 TASK: Answer the questions. Click the answers to check!</div>
+        
+        <div class="two-columns">
+            <div>
+                <h3>1. Why is Jimmy in prison?</h3>
+                <div class="choices">
+                    <div class="choice-btn" onclick="checkMCQ(this, false)">A) He stole a car.</div>
+                    <div class="choice-btn" onclick="checkMCQ(this, true)">B) He cracked safes.</div>
+                    <div class="choice-btn" onclick="checkMCQ(this, false)">C) He ate too much pizza.</div>
+                </div>
+
+                <h3>2. What did the warden give him?</h3>
+                <div class="choices">
+                    <div class="choice-btn" onclick="checkMCQ(this, false)">A) A new car.</div>
+                    <div class="choice-btn" onclick="checkMCQ(this, true)">B) A pardon (freedom).</div>
+                    <div class="choice-btn" onclick="checkMCQ(this, false)">C) A lot of money.</div>
+                </div>
+            </div>
+            <div>
+                <h3>3. Why is Jimmy lucky?</h3>
+                <div class="scaffold-box">
+                    <strong>Speak your answer:</strong>
+                    <span class="starter">• I think Jimmy is lucky because...</span>
+                </div>
+
+                <h3>4. Prediction!</h3>
+                <div class="scaffold-box">
+                    <strong>What is the first thing he will do?</strong>
+                    <span class="starter">• Maybe he will...</span>
+                    <span class="starter">• I think he is going to...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Vocabulary & Reading 2 -->
+    <div class="slide">
+        <h2>Part 2: The Suitcase (Pages 10-12)</h2>
+        <div class="instruction">📖 TASK: Look at the new words. Then, read pages 10-12.</div>
+        
+        <div class="vocab-box">
+            <div class="vocab-card"><span class="vocab-emoji">🧰</span> Tools <br><small>(things to break things)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">💼</span> Suitcase <br><small>(a bag for travel)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">🏦</span> Safe <br><small>(a strong metal box)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">👞</span> Shirt-button <br><small>(пуговица)</small></div>
+        </div>
+        <p><strong>Fun Fact!</strong> Jimmy's tools cost $900!</p>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Part 2 Tasks -->
+    <div class="slide">
+        <h2>True or False? 🧐 (Part 2)</h2>
+        <div class="instruction">🏃‍♂️ TASK: Read the sentences. Click TRUE or FALSE. If it's false, read the correction!</div>
+        
+        <div class="tf-question-block">
+            <p>1. Mike tells Jimmy to go to the police.</p>
+            <button class="tf-btn" onclick="checkTF(this, false, 'Correct! It is FALSE. Mike gives him the key to his room.')">TRUE</button>
+            <button class="tf-btn" onclick="checkTF(this, true, 'Correct! It is FALSE. Mike gives him the key to his room.')">FALSE</button>
+            <div class="tf-feedback"></div>
+        </div>
+
+        <div class="tf-question-block">
+            <p>2. Jimmy finds his old suitcase behind the bed.</p>
+            <button class="tf-btn" onclick="checkTF(this, true, 'Correct! It is TRUE. It was dusty, but it was there.')">TRUE</button>
+            <button class="tf-btn" onclick="checkTF(this, false, 'Correct! It is TRUE. It was dusty, but it was there.')">FALSE</button>
+            <div class="tf-feedback"></div>
+        </div>
+
+        <div class="tf-question-block">
+            <p>3. Jimmy tells Mike he is a baker.</p>
+            <button class="tf-btn" onclick="checkTF(this, false, 'Correct! It is FALSE. He says he is a salesman for a cracker company.')">TRUE</button>
+            <button class="tf-btn" onclick="checkTF(this, true, 'Correct! It is FALSE. He says he is a salesman for a cracker company.')">FALSE</button>
+            <div class="tf-feedback"></div>
+        </div>
+
+        <div class="tf-question-block">
+            <p>4. Ben Price is a famous detective.</p>
+            <button class="tf-btn" onclick="checkTF(this, true, 'Correct! It is TRUE. He is a great detective.')">TRUE</button>
+            <button class="tf-btn" onclick="checkTF(this, false, 'Correct! It is TRUE. He is a great detective.')">FALSE</button>
+            <div class="tf-feedback"></div>
+        </div>
+        
+        <h3>Speak: Why does Jimmy keep his tools?</h3>
+        <div class="scaffold-box">
+            <span class="starter">• I think he wants to...</span>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Vocabulary & Reading 3 -->
+    <div class="slide">
+        <h2>Part 3: Love and Lies (Pages 13-15)</h2>
+        <div class="instruction">📖 TASK: Read pages 13-15. Look at the new words first.</div>
+        
+        <div class="vocab-box">
+            <div class="vocab-card"><span class="vocab-emoji">🏪</span> Shoe store <br><small>(shop for shoes)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">💍</span> Engaged <br><small>(помолвлены)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">✉️</span> Letter <br><small>(a message)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">🕵️‍♂️</span> Honest <br><small>(честный)</small></div>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: Part 3 Tasks -->
+    <div class="slide">
+        <h2>The New Life 💖 (Part 3)</h2>
+        <div class="instruction">💬 TASK: Click the correct answers. Then discuss!</div>
+        
+        <div class="two-columns">
+            <div>
+                <h3>1. What is Jimmy's new name?</h3>
+                <div class="choices">
+                    <div class="choice-btn" onclick="checkMCQ(this, false)">A) Mike Dolan</div>
+                    <div class="choice-btn" onclick="checkMCQ(this, true)">B) Ralph D. Spencer</div>
+                    <div class="choice-btn" onclick="checkMCQ(this, false)">C) Ben Price</div>
+                </div>
+
+                <h3>2. Why does he write a letter to Billy?</h3>
+                <div class="choices">
+                    <div class="choice-btn" onclick="checkMCQ(this, false)">A) To invite him to the wedding.</div>
+                    <div class="choice-btn" onclick="checkMCQ(this, true)">B) To give him his tools.</div>
+                    <div class="choice-btn" onclick="checkMCQ(this, false)">C) To rob a bank together.</div>
+                </div>
+            </div>
+            <div>
+                <h3>3. Discussion: Is he really an honest man now?</h3>
+                <div class="scaffold-box">
+                    <span class="starter">• I believe him because...</span>
+                    <span class="starter">• He has a shoe store and...</span>
+                    <span class="starter">• I don't believe him because...</span>
+                </div>
+                
+                <h3>4. What is he going to do in 2 weeks?</h3>
+                <div class="scaffold-box">
+                    <span class="starter">• He is going to...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: Vocabulary & Reading 4 -->
+    <div class="slide">
+        <h2>Part 4: The Bank (Pages 16-18)</h2>
+        <div class="instruction">📖 TASK: Read pages 16-18. Look at the new words.</div>
+        
+        <div class="vocab-box">
+            <div class="vocab-card"><span class="vocab-emoji">🏦</span> Banker <br><small>(rich man / банкир)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">🔐</span> Combination lock <br><small>(lock with numbers / кодовый замок)</small></div>
+            <div class="vocab-card"><span class="vocab-emoji">🚪</span> Strong-room <br><small>(safe room / хранилище)</small></div>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: Part 4 Tasks -->
+    <div class="slide">
+        <h2>Danger Zone ⚠️ (Part 4)</h2>
+        <div class="instruction">💬 TASK: Answer the questions.</div>
+        
+        <h3>1. Where did the family and Jimmy go?</h3>
+        <div class="choices">
+            <div class="choice-btn" onclick="checkMCQ(this, true)">A) To the bank</div>
+            <div class="choice-btn" onclick="checkMCQ(this, false)">B) To the shoe store</div>
+            <div class="choice-btn" onclick="checkMCQ(this, false)">C) To the police station</div>
+        </div>
+        
+        <h3>2. Why is the new strong-room dangerous?</h3>
+        <div class="choices">
+            <div class="choice-btn" onclick="checkMCQ(this, false)">A) It has no door.</div>
+            <div class="choice-btn" onclick="checkMCQ(this, true)">B) The combination lock has no numbers yet.</div>
+            <div class="choice-btn" onclick="checkMCQ(this, false)">C) It is full of water.</div>
+        </div>
+
+        <h3>3. Prediction! Guess what happens next.</h3>
+        <div class="scaffold-box">
+            <span class="starter">• I predict that...</span>
+            <span class="starter">• I think something bad will happen. Maybe...</span>
+            <span class="starter">• Perhaps the door will...</span>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: Part 5 Tasks -->
+    <div class="slide">
+        <h2>The Hero 🦸‍♂️ (Part 5: Pages 19-22)</h2>
+        <div class="instruction">📖 TASK: Read the ending. Then do the tasks.</div>
+        
+        <h3>1. What does Jimmy do to save Agatha?</h3>
+        <div class="choices">
+            <div class="choice-btn" onclick="checkMCQ(this, false)">A) He breaks the wall.</div>
+            <div class="choice-btn" onclick="checkMCQ(this, true)">B) He uses his old burglar tools.</div>
+            <div class="choice-btn" onclick="checkMCQ(this, false)">C) He calls the police.</div>
+        </div>
+
+        <h3>2. Put the events in order. Click them one by one (1st, 2nd, 3rd).</h3>
+        <div class="choices" id="order-box">
+            <div class="choice-btn order-item" onclick="checkOrder(this, 3)">Ben Price walks away.</div>
+            <div class="choice-btn order-item" onclick="checkOrder(this, 1)">Jimmy takes off his coat.</div>
+            <div class="choice-btn order-item" onclick="checkOrder(this, 2)">He opens the safe.</div>
+        </div>
+
+        <h3>3. Why does Ben Price let Jimmy go?</h3>
+        <div class="scaffold-box">
+            <span class="starter">• I think Ben Price lets him go because he saw...</span>
+            <span class="starter">• Ben Price understands that Jimmy is now a...</span>
+            <span class="starter">• He doesn't want to...</span>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Finish ➡️</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: NEW HOMEWORK (WRITTEN) -->
+    <div class="slide">
+        <h1>Great job, Detective! 🏆</h1>
+        <div class="homework-box">
+            <h2 style="border:none; color: #c0392b; text-align:center;">📝 CHOOSE YOUR SECRET MISSION (HOMEWORK)</h2>
+            <p style="text-align:center; font-size: 0.9em; color: #555;">Write your answers in your notebook. (Choose 1 or 2 missions).</p>
+            
+            <div class="mission-card">
+                <h4>Mission 1: The Detective's Report <span class="word-count">40-50 words</span></h4>
+                <p>You are Ben Price. You are writing a secret report for the police. Explain <strong>why</strong> you didn't arrest Jimmy Valentine.</p>
+                <div class="scaffold-box" style="padding: 8px; font-size: 0.9em;">
+                    <strong>Start like this:</strong> "I went to Elmore to catch the burglar. I saw Jimmy at the bank. He..."
+                </div>
+            </div>
+
+            <div class="mission-card">
+                <h4>Mission 2: The Elmore Newspaper <span class="word-count">50-60 words</span></h4>
+                <p>Write a short newspaper article about the event at the bank. Give your article a title (e.g., "LOCAL HERO!").</p>
+                <div class="scaffold-box" style="padding: 8px; font-size: 0.9em;">
+                    <strong>Use these ideas:</strong> <br>
+                    • Yesterday, a little girl was in danger...<br>
+                    • Mr. Ralph Spencer opened the strong-room...<br>
+                    • The family was very happy...
+                </div>
+            </div>
+
+            <div class="mission-card">
+                <h4>Mission 3: A Letter to Jimmy <span class="word-count">30-40 words</span></h4>
+                <p>Imagine you are a reporter. Write a short letter to Jimmy (Ralph) and ask him 3 questions about his new life.</p>
+                <div class="scaffold-box" style="padding: 8px; font-size: 0.9em;">
+                    <strong>Start like this:</strong> "Dear Mr. Spencer, I am a reporter from the Elmore News. I have three questions for you. 1) How do you feel...? 2)..."
+                </div>
+            </div>
+
+            <p style="text-align:center; font-weight:bold; color:#e74c3c; margin-top:20px;">Plus: Find 3 new words in the text and write them in your notebook with translation. 📖</p>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Previous</button>
+            <button class="nav-btn" disabled>End</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            if (i === index) {
+                slide.classList.add('active');
+            }
+        });
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+        if (currentSlide < 0) currentSlide = 0;
+        showSlide(currentSlide);
+    }
+
+    // Interactive function for Multiple Choice
+    function checkMCQ(element, isCorrect) {
+        if (element.classList.contains('correct')) return;
+
+        if (isCorrect) {
+            element.classList.add('correct');
+            if (!element.innerHTML.includes("✅")) {
+                element.innerHTML += " ✅";
+            }
+        } else {
+            element.classList.add('incorrect');
+            if (!element.innerHTML.includes("❌")) {
+                element.innerHTML += " ❌";
+            }
+        }
+    }
+
+    // Interactive function for True/False Buttons
+    function checkTF(btn, isCorrect, feedbackText) {
+        let block = btn.closest('.tf-question-block');
+        let buttons = block.querySelectorAll('.tf-btn');
+        let feedbackDiv = block.querySelector('.tf-feedback');
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            buttons.forEach(b => {
+                b.disabled = true;
+            });
+            feedbackDiv.textContent = "✅ " + feedbackText;
+            feedbackDiv.className = 'tf-feedback show success';
+        } else {
+            btn.classList.add('incorrect');
+            btn.disabled = true;
+            feedbackDiv.textContent = "❌ Not quite. Try the other button!";
+            feedbackDiv.className = 'tf-feedback show error';
+        }
+    }
+
+    // Interactive function for Chronological Order
+    let currentOrderStep = 1;
+    function checkOrder(element, correctStep) {
+        if (element.classList.contains('correct')) return;
+
+        if (correctStep === currentOrderStep) {
+            element.classList.add('correct');
+            element.innerHTML += " ✅ Step " + currentOrderStep;
+            currentOrderStep++;
+        } else {
+            element.classList.add('incorrect');
+            setTimeout(() => {
+                const items = document.querySelectorAll('.order-item');
+                items.forEach(item => {
+                    item.classList.remove('correct', 'incorrect');
+                    item.innerHTML = item.innerHTML.replace(/ ✅ Step \d/g, "");
+                });
+                currentOrderStep = 1;
+            }, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
