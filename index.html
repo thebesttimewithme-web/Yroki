@@ -3,16 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <title>Уроки и тесты</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f4f0;       /* тёплый почти белый */
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #b72929;                 /* тёплый красный */
+            font-size: 2.4rem;
+            line-height: 1.1;
+        }
+        p.subtitle {
+            color: #777;
+            font-size: 1.1rem;
+        }
+        .lessons-list {
+            list-style: none;
+            padding: 0;
+        }
+        .lessons-list li {
+            background: #fff;
+            border: 1px solid #e0d5cc;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+        }
+        .lessons-list li:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border-color: #b72929;
+        }
+        a.lesson-link {
+            display: block;
+            color: #222;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        a.lesson-link:hover {
+            color: #b72929;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+    </style>
 </head>
 <body>
-    <h1>Добро пожаловать на страницу уроков!</h1>
-    <p>Выберите нужный урок:</p>
-    
-    <ul>
-        <!-- Единственная рабочая ссылка на твой файл -->
-        <li><a href="1lesson.html">Урок: Задание 1</a></li>
+    <header>
+        <h1>Уроки и тесты</h1>
+        <p class="subtitle">Выберите нужный урок</p>
+    </header>
+
+    <ul class="lessons-list">
+        <!-- Сюда добавляй новые уроки по одной строчке -->
+        <li><a class="lesson-link" href="lesson-4-5.html">Урок: Задание 4 и 5 (1 часть)</a></li>
+        <!-- Пример второй ссылки (раскомментируй, когда добавишь файл): -->
+        <!-- <li><a class="lesson-link" href="test-commas.html">Тест 1: запятые при однородных</a></li> -->
     </ul>
 
-    <p>Чтобы добавить новые уроки, загрузите файлы и добавьте сюда новую строчку с ссылкой.</p>
+    <footer>
+        © 2026 Репетитор по английскому и русскому
+    </footer>
 </body>
 </html>
