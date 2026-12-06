@@ -6,18 +6,19 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f9f4f0;       /* тёплый почти белый */
+            background-color: #f9f4f0;
             color: #333;
             max-width: 800px;
             margin: 0 auto;
             padding: 40px 20px;
+            overflow-x: hidden;
         }
         header {
             text-align: center;
             margin-bottom: 30px;
         }
         h1 {
-            color: #b72929;                 /* тёплый красный */
+            color: #b72929;
             font-size: 2.4rem;
             line-height: 1.1;
         }
@@ -58,6 +59,22 @@
             font-size: 0.9rem;
             color: #999;
         }
+
+        /* Стили для снежинок */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #ffffff;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
     </style>
 </head>
 <body>
@@ -67,14 +84,34 @@
     </header>
 
     <ul class="lessons-list">
-        <!-- Сюда добавляй новые уроки по одной строчке -->
+        <!-- Сюда добавляй новые уроки -->
         <li><a class="lesson-link" href="lesson-4-5.html">Урок: Задание 4 и 5 (1 часть)</a></li>
-        <!-- Пример второй ссылки (раскомментируй, когда добавишь файл): -->
-        <!-- <li><a class="lesson-link" href="test-commas.html">Тест 1: запятые при однородных</a></li> -->
     </ul>
 
     <footer>
         © 2026 Репетитор по английскому и русскому
     </footer>
+
+    <!-- Скрипт, который создаёт снежинки -->
+    <script>
+        window.onload = function() {
+            const snowflakesCount = 50; // Количество снежинок (можно менять: 30–70)
+            const container = document.body;
+
+            for (let i = 0; i < snowflakesCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerText = '❄'; // Символ снежинки
+
+                // Случайные параметры для каждой снежинки
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflake.style.opacity = Math.random();
+                snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+
+                container.appendChild(snowflake);
+            }
+        };
+    </script>
 </body>
 </html>
