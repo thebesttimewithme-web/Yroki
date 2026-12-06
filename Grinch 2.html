@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Урок 2 — The Grinch: The Plan ❄️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600;800&display=swap');
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Nunito', sans-serif; margin: 0; padding: 0; color: #1a2a4a; background: linear-gradient(180deg, #d8ecff 0%, #f0f8ff 40%, #ffffff 100%); min-height: 100vh; overflow-x: hidden; touch-action: manipulation; }
+  .snowflake { position: fixed; top: -10vh; color: #fff; font-size: 1em; text-shadow: 0 0 6px rgba(255,255,255,0.8); animation: fall linear infinite; z-index: 0; pointer-events: none; opacity: 0.9; }
+  @keyframes fall { 0% { transform: translateY(-10vh) translateX(0) rotate(0deg); } 100% { transform: translateY(110vh) translateX(40px) rotate(360deg); } }
+  .container { max-width: 960px; margin: 0 auto; padding: 25px 16px 80px; position: relative; z-index: 1; }
+  h1 { font-family: 'Mountains of Christmas', cursive; text-align: center; color: #c0392b; font-size: clamp(2em, 6vw, 3em); margin: 10px 0 5px; text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(192,57,43,0.15); }
+  .subtitle { text-align: center; color: #2980b9; font-weight: 600; margin-bottom: 30px; font-size: clamp(0.95em, 2.5vw, 1.05em); }
+  .lesson-card { background: #fff; border-radius: 20px; padding: clamp(16px, 4vw, 26px); margin-bottom: 28px; box-shadow: 0 8px 20px rgba(26,42,74,0.08); border-top: 6px solid #c0392b; }
+  .segment-title { font-family: 'Mountains of Christmas', cursive; color: #c0392b; font-size: clamp(1.4em, 4vw, 1.8em); margin: 0 0 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .segment-title::before { content: "🎬"; font-size: 0.9em; }
+  .watch-box { background: linear-gradient(135deg, #1a2a4a 0%, #2c3e50 100%); color: #fff; padding: 14px 18px; border-radius: 12px; margin: 12px 0 18px; font-weight: 600; font-size: clamp(0.9em, 2.3vw, 1em); }
+  .watch-box strong { color: #ffd700; }
+  .task { background: #f5faff; border-radius: 14px; padding: clamp(14px, 3vw, 20px); margin: 16px 0; border-left: 5px solid #2980b9; }
+  .task.speaking { border-left-color: #e67e22; background: #fff8ee; }
+  .task.roleplay { border-left-color: #16a085; background: #e8f8f5; }
+  .task-title { font-weight: 800; color: #1a2a4a; margin: 0 0 12px; font-size: clamp(0.95em, 2.5vw, 1.05em); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip-bank { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; padding: 12px; background: #fff; border-radius: 10px; border: 2px dashed #bdc3c7; min-height: 60px; }
+  .chip { background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; padding: 10px 16px; border-radius: 20px; font-weight: 700; font-size: clamp(0.85em, 2.2vw, 0.95em); cursor: pointer; user-select: none; box-shadow: 0 3px 6px rgba(0,0,0,0.15); transition: transform 0.15s, background 0.15s; touch-action: manipulation; min-height: 44px; display: inline-flex; align-items: center; }
+  .chip:hover { transform: scale(1.05); }
+  .chip.selected { background: linear-gradient(135deg, #f39c12, #e67e22) !important; transform: scale(1.08); box-shadow: 0 0 0 3px #ffeaa7; }
+  .chip.correct { background: linear-gradient(135deg, #27ae60, #16a085) !important; }
+  .chip.wrong { background: linear-gradient(135deg, #e74c3c, #c0392b) !important; }
+  .chip.hidden-chip { display: none !important; }
+  .chip.locked { cursor: default; opacity: 0.95; pointer-events: none; }
+  .chip.green { background: linear-gradient(135deg, #27ae60, #16a085); }
+  .chip.blue { background: linear-gradient(135deg, #3498db, #2980b9); }
+  .chip.purple { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+  .chip.orange { background: linear-gradient(135deg, #f39c12, #e67e22); }
+  .sentence-row { display: flex; align-items: center; gap: 10px; margin: 14px 0; flex-wrap: wrap; font-size: clamp(0.9em, 2.3vw, 1em); }
+  .slot { display: inline-flex; align-items: center; justify-content: center; min-width: 150px; padding: 10px 14px; background: #ecf0f1; border: 2px dashed #95a5a6; border-radius: 10px; text-align: center; font-weight: 700; color: #7f8c8d; transition: all 0.3s; min-height: 44px; cursor: pointer; touch-action: manipulation; font-size: clamp(0.85em, 2.2vw, 1em); }
+  .slot.correct { background: #d4edda; border: 2px solid #27ae60; color: #155724; }
+  .slot.wrong { background: #f8d7da; border: 2px solid #e74c3c; color: #721c24; animation: shake 0.4s; }
+  .slot.locked { cursor: default; pointer-events: none; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .category-box { min-height: 100px; display: block !important; text-align: left; padding: 10px; cursor: pointer; }
+  .category-box .chip { margin: 4px; }
+  .category-box.locked { cursor: default; pointer-events: none; }
+  .tf-item { background: #fff; padding: 14px 16px; border-radius: 10px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); flex-wrap: wrap; }
+  .tf-buttons { display: flex; gap: 8px; }
+  .tf-btn { padding: 10px 20px; border: none; border-radius: 8px; font-weight: 800; font-size: clamp(0.85em, 2.2vw, 0.95em); cursor: pointer; transition: all 0.2s; background: #ecf0f1; color: #2c3e50; min-height: 44px; touch-action: manipulation; }
+  .tf-btn:hover:not(:disabled) { transform: scale(1.05); background: #d5dbdb; }
+  .tf-btn.correct { background: #27ae60; color: #fff; }
+  .tf-btn.wrong { background: #e74c3c; color: #fff; }
+  .tf-btn:disabled { cursor: default; }
+  .prediction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
+  .pred-card { background: linear-gradient(135deg, #fff, #f0f7ff); padding: 20px 14px; border-radius: 14px; text-align: center; cursor: pointer; border: 2px solid #d6eaf8; transition: all 0.25s; font-weight: 700; color: #1a2a4a; touch-action: manipulation; }
+  .pred-card:hover { transform: translateY(-5px); border-color: #2980b9; }
+  .pred-card.picked { background: linear-gradient(135deg, #ffeaa7, #fdcb6e); border-color: #e67e22; }
+  .pred-card.locked { cursor: default; opacity: 0.9; }
+  .pred-card .em { font-size: 2em; display: block; margin-bottom: 6px; }
+  .adj-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  .adj-btn { padding: 10px 18px; background: #fff; border: 2px solid #bdc3c7; border-radius: 20px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: clamp(0.85em, 2.2vw, 0.95em); color: #2c3e50; min-height: 44px; touch-action: manipulation; }
+  .adj-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #2980b9; }
+  .adj-btn.selected { background: #3498db; color: #fff; border-color: #2980b9; }
+  .adj-btn.right { background: #27ae60; color: #fff; border-color: #229954; }
+  .adj-btn.notright { background: #e74c3c; color: #fff; border-color: #c0392b; }
+  .adj-btn:disabled { cursor: default; opacity: 0.95; }
+  .check-btn { margin-top: 10px; padding: 12px 24px; background: linear-gradient(135deg, #27ae60, #16a085); color: #fff; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: clamp(0.9em, 2.3vw, 0.95em); transition: transform 0.15s; box-shadow: 0 4px 10px rgba(39,174,96,0.3); min-height: 44px; touch-action: manipulation; }
+  .check-btn:hover:not(:disabled) { transform: scale(1.05); }
+  .check-btn:disabled { opacity: 0.6; cursor: default; }
+  .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 700; display: none; font-size: clamp(0.85em, 2.2vw, 0.95em); }
+  .feedback.show { display: block; animation: popIn 0.4s; }
+  .feedback.good { background: #d4edda; color: #155724; }
+  .feedback.ok { background: #fff3cd; color: #856404; }
+  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .sortable { list-style: none; padding: 0; margin: 10px 0; position: relative; }
+  .sort-item { background: #fff; padding: 14px 16px; border-radius: 10px; margin: 8px 0; cursor: grab; border: 2px solid #e1e8ed; font-weight: 600; display: flex; align-items: center; gap: 12px; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; touch-action: none; user-select: none; -webkit-user-select: none; font-size: clamp(0.85em, 2.2vw, 1em); min-height: 48px; }
+  .sort-item::before { content: "≡"; color: #95a5a6; font-size: 1.2em; font-weight: 800; flex-shrink: 0; }
+  .sort-item:active { cursor: grabbing; }
+  .sort-item.selected { border-color: #f39c12; background: #fff8ee; box-shadow: 0 0 0 3px #ffeaa7; }
+  .sort-item.dragging { opacity: 0.5; background: #ffeaa7; border-color: #f39c12; cursor: grabbing; }
+  .sort-item.right { border-color: #27ae60; background: #eafaf1; }
+  .sort-item.wrong { border-color: #e74c3c; background: #fdecea; }
+  .sort-item.locked { cursor: default; }
+  .dialogue { background: #fff; padding: 16px 18px; border-radius: 12px; margin: 12px 0; border: 2px solid #d5f5ed; }
+  .dialogue-line { margin: 10px 0; padding: 8px 12px; border-radius: 8px; font-size: clamp(0.85em, 2.2vw, 1em); }
+  .dialogue-line.grinch { background: #ffefd5; border-left: 4px solid #e67e22; }
+  .dialogue-line.cindy { background: #d5f5ed; border-left: 4px solid #16a085; }
+  .dialogue-line .who { font-weight: 800; color: #1a2a4a; display: block; font-size: 0.85em; text-transform: uppercase; margin-bottom: 2px; }
+  .toggle-btn { background: #fff; border: 2px solid #e67e22; color: #e67e22; padding: 8px 14px; border-radius: 8px; font-size: 0.9em; font-weight: 700; cursor: pointer; margin-top: 4px; transition: all 0.2s; min-height: 40px; touch-action: manipulation; }
+  .toggle-btn:hover { background: #e67e22; color: #fff; }
+  .translation { display: none; color: #7f8c8d; font-style: italic; margin-top: 4px; font-size: 0.92em; }
+  .translation.show { display: block; animation: popIn 0.3s; }
+  .hw-box { background: linear-gradient(135deg, #fef5e7, #fff8ee); border: 3px solid #e67e22; border-radius: 20px; padding: clamp(18px, 4vw, 25px); margin-top: 20px; position: relative; }
+  .hw-box::before { content: "🎁"; position: absolute; top: -20px; left: 30px; font-size: 2em; background: #fff; padding: 0 8px; }
+  .hw-box h3 { font-family: 'Mountains of Christmas', cursive; color: #d35400; font-size: clamp(1.4em, 4vw, 1.8em); margin: 0 0 12px; }
+  .phrase { background: #ffeaa7; padding: 2px 8px; border-radius: 6px; font-weight: 700; color: #7d5c00; display: inline-block; margin: 2px 0; }
+  .teacher-tip { background: #fff9c4; padding: 10px 14px; border-radius: 10px; font-size: 0.9em; border-left: 4px solid #f1c40f; margin: 10px 0; color: #7d5c00; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .seg-num { background: #c0392b; color: #fff; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1em; flex-shrink: 0; }
+  .quote-card { background: #fff; border: 2px solid #d6eaf8; border-radius: 12px; padding: 14px 18px; margin: 10px 0; font-style: italic; font-size: clamp(0.9em, 2.3vw, 1em); }
+  .who-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .who-btn { padding: 10px 16px; background: #fff; border: 2px solid #bdc3c7; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: clamp(0.85em, 2.2vw, 0.9em); min-height: 44px; touch-action: manipulation; }
+  .who-btn:hover:not(:disabled) { border-color: #2980b9; }
+  .who-btn.correct { background: #27ae60; color: #fff; border-color: #27ae60; }
+  .who-btn.wrong { background: #e74c3c; color: #fff; border-color: #e74c3c; }
+  .who-btn:disabled { cursor: default; }
+
+  .submit-section { background: linear-gradient(135deg, #1a2a4a, #2c3e50); color: #fff; border-radius: 20px; padding: clamp(20px, 5vw, 30px); margin-top: 30px; text-align: center; }
+  .submit-section h2 { font-family: 'Mountains of Christmas', cursive; color: #ffd700; font-size: clamp(1.6em, 4.5vw, 2em); margin: 0 0 8px; }
+  .submit-section p { margin: 8px 0; font-size: clamp(0.9em, 2.3vw, 1em); }
+  .score-preview { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; margin: 16px 0; font-size: clamp(1.1em, 3vw, 1.3em); font-weight: 800; color: #ffd700; }
+  .form-row { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .form-row input { padding: 14px 16px; border-radius: 10px; border: 2px solid #bdc3c7; font-size: 1em; font-family: inherit; min-height: 48px; }
+  .form-row input:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 3px rgba(52,152,219,0.2); }
+  .submit-btn { padding: 16px 32px; background: linear-gradient(135deg, #27ae60, #16a085); color: #fff; border: none; border-radius: 12px; font-weight: 800; font-size: clamp(1em, 2.8vw, 1.15em); cursor: pointer; transition: transform 0.15s; box-shadow: 0 6px 16px rgba(39,174,96,0.4); min-height: 52px; touch-action: manipulation; }
+  .submit-btn:hover { transform: scale(1.05); }
+  .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+  .submit-status { margin-top: 14px; font-weight: 700; padding: 12px; border-radius: 10px; display: none; }
+  .submit-status.success { display: block; background: #d4edda; color: #155724; }
+  .submit-status.error { display: block; background: #f8d7da; color: #721c24; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🎄 The Grinch <span>❄️</span></h1>
+<p class="subtitle">Урок 2 — The Plan (27:01 – 54:55)</p>
+
+<!-- ============ PART 1 ============ -->
+<div class="lesson-card">
+  <h2 class="segment-title"><span class="seg-num">1</span> The Grinch's Decision (27:01 – 30:44)</h2>
+  <div class="watch-box"><strong>▶ Watch:</strong> 27:01 – 30:44 — the Grinch remembers his lonely childhood, hates the singing, declares "I must stop this whole thing," and decides to steal Christmas.</div>
+
+  <div class="task" data-task="1.1">
+    <p class="task-title">✅ Task 1.1 — True or False? (5 statements)</p>
+    <div class="tf-item"><span>1. The Grinch remembers a Christmas where nobody cared about him.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'1.1','1')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'1.1','1')">False</button></div></div>
+    <div class="tf-item"><span>2. The Whos stand hand in hand and sing Christmas songs.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'1.1','2')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'1.1','2')">False</button></div></div>
+    <div class="tf-item"><span>3. The Grinch has put up with Christmas for 53 years.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'1.1','3')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'1.1','3')">False</button></div></div>
+    <div class="tf-item"><span>4. The Grinch decides to celebrate Christmas this year.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'1.1','4')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'1.1','4')">False</button></div></div>
+    <div class="tf-item"><span>5. The Grinch says, "For tomorrow… we begin!"</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'1.1','5')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'1.1','5')">False</button></div></div>
+  </div>
+
+  <div class="task" data-task="1.2">
+    <p class="task-title">📚 Task 1.2 — Match the word and its meaning (5 pairs)</p>
+    <p>Click a chip, then click a slot.</p>
+    <div class="chip-bank">
+      <div class="chip" data-key="feast" onclick="selectChip(this)">to feast</div>
+      <div class="chip" data-key="lonely" onclick="selectChip(this)">lonely</div>
+      <div class="chip" data-key="declare" onclick="selectChip(this)">to declare</div>
+      <div class="chip" data-key="trimmings" onclick="selectChip(this)">trimmings</div>
+      <div class="chip" data-key="garlands" onclick="selectChip(this)">garlands</div>
+    </div>
+    <div class="sentence-row"><span>a) sad because you are alone →</span><span class="slot" data-key="lonely" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>b) to eat a big, special meal →</span><span class="slot" data-key="feast" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>c) to say something officially and firmly →</span><span class="slot" data-key="declare" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>d) decorations on a Christmas tree →</span><span class="slot" data-key="trimmings" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>e) long chains of flowers or leaves →</span><span class="slot" data-key="garlands" onclick="placeChip(this)">drop here</span></div>
+    <button class="check-btn" onclick="checkMatching(this,'1.2')">✅ Check</button>
+    <div class="feedback" id="fb-match-1.2"></div>
+  </div>
+
+  <div class="task" data-task="1.3">
+    <p class="task-title">🔀 Task 1.3 — Put the events in order</p>
+    <p>Drag items with your finger or mouse. Or tap one, then tap another to swap.</p>
+    <ul class="sortable" id="sort1">
+      <li class="sort-item" data-order="5">He says, "For tomorrow… we begin!"</li>
+      <li class="sort-item" data-order="2">The Whos stand hand in hand and sing.</li>
+      <li class="sort-item" data-order="1">The Grinch remembers his lonely childhood.</li>
+      <li class="sort-item" data-order="4">He says, "I'm going to steal their Christmas."</li>
+      <li class="sort-item" data-order="3">He declares, "I must stop this whole thing."</li>
+    </ul>
+    <button class="check-btn" onclick="checkOrder('sort1','1.3')">✅ Check order</button>
+    <div class="feedback" id="fb-order-1.3"></div>
+  </div>
+
+  <div class="task speaking" data-task="1.4">
+    <p class="task-title">💬 Task 1.4 — Why does the Grinch hate Christmas?</p>
+    <p>Answer in 3–4 sentences:</p>
+    <ul>
+      <li><strong>The Grinch hates Christmas because…</strong></li>
+      <li><strong>He remembers that…</strong></li>
+      <li><strong>He feels…</strong> <span class="phrase">lonely, sad, angry, left out</span></li>
+      <li><strong>I think he decided to steal Christmas because…</strong></li>
+    </ul>
+    <div class="teacher-tip">💡 Use "because" to give a reason and "when" to talk about the past.</div>
+  </div>
+</div>
+
+<!-- ============ PART 2 ============ -->
+<div class="lesson-card">
+  <h2 class="segment-title"><span class="seg-num">2</span> Genius Starts with the Abs (30:40 – 35:40)</h2>
+  <div class="watch-box"><strong>▶ Watch:</strong> 30:40 – 35:40 — morning workout, the Grinch decides to become Santa, asks Donna for the bowling ball, gets waffles, and reads about Santa.</div>
+
+  <div class="task" data-task="2.1">
+    <p class="task-title">✅ Task 2.1 — True or False? (5 statements)</p>
+    <div class="tf-item"><span>1. The Grinch says, "Genius starts with the abs."</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'2.1','1')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'2.1','1')">False</button></div></div>
+    <div class="tf-item"><span>2. The Grinch decides to become Santa Claus.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'2.1','2')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'2.1','2')">False</button></div></div>
+    <div class="tf-item"><span>3. Donna gives the Grinch pancakes for breakfast.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'2.1','3')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'2.1','3')">False</button></div></div>
+    <div class="tf-item"><span>4. The Grinch wants to give joy and happiness to the Whos.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'2.1','4')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'2.1','4')">False</button></div></div>
+    <div class="tf-item"><span>5. Santa has a red suit and a white beard.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'2.1','5')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'2.1','5')">False</button></div></div>
+  </div>
+
+  <div class="task" data-task="2.2">
+    <p class="task-title">✏️ Task 2.2 — Fill in the gaps (4 gaps)</p>
+    <p>Click a purple chip, then click a gap.</p>
+    <div class="chip-bank">
+      <div class="chip purple" data-key="waffles" onclick="selectChip(this)">waffles</div>
+      <div class="chip purple" data-key="abs" onclick="selectChip(this)">abs</div>
+      <div class="chip purple" data-key="jolly" onclick="selectChip(this)">jolly</div>
+      <div class="chip purple" data-key="Santa" onclick="selectChip(this)">Santa Claus</div>
+    </div>
+    <div class="sentence-row"><span>1. "Genius starts with the</span><span class="slot" data-key="abs" onclick="placeChip(this)">?</span><span>."</span></div>
+    <div class="sentence-row"><span>2. "I become…</span><span class="slot" data-key="Santa" onclick="placeChip(this)">?</span><span>."</span></div>
+    <div class="sentence-row"><span>3. Donna: "Catch!" — the Grinch gets</span><span class="slot" data-key="waffles" onclick="placeChip(this)">?</span><span>.</span></div>
+    <div class="sentence-row"><span>4. Santa is always in a</span><span class="slot" data-key="jolly" onclick="placeChip(this)">?</span><span>mood.</span></div>
+    <button class="check-btn" onclick="checkMatching(this,'2.2')">✅ Check</button>
+    <div class="feedback" id="fb-match-2.2"></div>
+  </div>
+
+  <div class="task" data-task="2.3">
+    <p class="task-title">🗣️ Task 2.3 — Who said this? (4 quotes)</p>
+    <p>Read the quote and click the correct character. One click = final answer!</p>
+
+    <div class="quote-card">"Genius starts with the abs, Max."</div>
+    <div class="who-grid" data-key="grinch">
+      <button class="who-btn" onclick="checkWho(this,'grinch','2.3','a')">Grinch</button>
+      <button class="who-btn" onclick="checkWho(this,'grinch','2.3','a')">Donna</button>
+      <button class="who-btn" onclick="checkWho(this,'grinch','2.3','a')">Max</button>
+    </div>
+
+    <div class="quote-card">"What are you doing with my bowling ball?"</div>
+    <div class="who-grid" data-key="donna">
+      <button class="who-btn" onclick="checkWho(this,'donna','2.3','b')">Grinch</button>
+      <button class="who-btn" onclick="checkWho(this,'donna','2.3','b')">Donna</button>
+      <button class="who-btn" onclick="checkWho(this,'donna','2.3','b')">Max</button>
+    </div>
+
+    <div class="quote-card">"But not without breakfast. Catch!"</div>
+    <div class="who-grid" data-key="donna">
+      <button class="who-btn" onclick="checkWho(this,'donna','2.3','c')">Cindy-Lou</button>
+      <button class="who-btn" onclick="checkWho(this,'donna','2.3','c')">Grinch</button>
+      <button class="who-btn" onclick="checkWho(this,'donna','2.3','c')">Donna</button>
+    </div>
+
+    <div class="quote-card">"That's not gonna happen."</div>
+    <div class="who-grid" data-key="grinch">
+      <button class="who-btn" onclick="checkWho(this,'grinch','2.3','d')">Grinch</button>
+      <button class="who-btn" onclick="checkWho(this,'grinch','2.3','d')">Donna</button>
+      <button class="who-btn" onclick="checkWho(this,'grinch','2.3','d')">Cindy-Lou</button>
+    </div>
+  </div>
+
+  <div class="task" data-task="2.4">
+    <p class="task-title">🎯 Task 2.4 — What did the Grinch read about? (3 items)</p>
+    <p>Click ALL the topics the Grinch found in the books before he found Santa's legend.</p>
+    <div class="adj-grid" id="readGrid">
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">Christmas Tree</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">Christmas Traditions</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">Christmas Cookies</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">Christmas Pudding</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">Christmas Songs</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">Christmas Stockings</button>
+    </div>
+    <button class="check-btn" onclick="checkAdj('readGrid','fb-read','2.4')">✅ Check</button>
+    <div class="feedback" id="fb-read"></div>
+  </div>
+
+  <div class="task speaking" data-task="2.5">
+    <p class="task-title">💬 Task 2.5 — Why does the Grinch want to become Santa?</p>
+    <p>Answer in 3–4 sentences:</p>
+    <ul>
+      <li><strong>The Grinch wants to become Santa because…</strong></li>
+      <li><strong>He wants to take away…</strong></li>
+      <li><strong>If Santa can deliver Christmas in one night, then…</strong></li>
+      <li><strong>I think his plan is…</strong> <span class="phrase">clever, funny, crazy, mean</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ PART 3 ============ -->
+<div class="lesson-card">
+  <h2 class="segment-title"><span class="seg-num">3</span> Finding Reindeer (35:40 – 40:40)</h2>
+  <div class="watch-box"><strong>▶ Watch:</strong> 35:40 – 40:40 — the Rein-Horn, the strange goat, the frozen mountains, and finally one huge reindeer (Fred).</div>
+
+  <div class="task" data-task="3.1">
+    <p class="task-title">✅ Task 3.1 — True or False? (5 statements)</p>
+    <div class="tf-item"><span>1. The Rein-Horn copies the mating call of the reindeer.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'3.1','1')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'3.1','1')">False</button></div></div>
+    <div class="tf-item"><span>2. A little goat follows the Grinch and Max.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'3.1','2')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'3.1','2')">False</button></div></div>
+    <div class="tf-item"><span>3. The Grinch finds 100 reindeer.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'3.1','3')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'3.1','3')">False</button></div></div>
+    <div class="tf-item"><span>4. The Grinch's eyes freeze in the cold.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'3.1','4')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'3.1','4')">False</button></div></div>
+    <div class="tf-item"><span>5. The reindeer is friendly and calm.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'3.1','5')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'3.1','5')">False</button></div></div>
+  </div>
+
+  <div class="task" data-task="3.2">
+    <p class="task-title">📚 Task 3.2 — Match the word and its meaning (4 pairs)</p>
+    <p>Click a chip, then click a slot.</p>
+    <div class="chip-bank">
+      <div class="chip blue" data-key="densely" onclick="selectChip(this)">densely</div>
+      <div class="chip blue" data-key="motherlode" onclick="selectChip(this)">the mother lode</div>
+      <div class="chip blue" data-key="migrate" onclick="selectChip(this)">to migrate</div>
+      <div class="chip blue" data-key="skedaddle" onclick="selectChip(this)">skedaddle</div>
+    </div>
+    <div class="sentence-row"><span>a) to move to another place with the seasons →</span><span class="slot" data-key="migrate" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>b) in a thick, close way →</span><span class="slot" data-key="densely" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>c) to run away quickly (informal) →</span><span class="slot" data-key="skedaddle" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>d) a very big and important discovery →</span><span class="slot" data-key="motherlode" onclick="placeChip(this)">drop here</span></div>
+    <button class="check-btn" onclick="checkMatching(this,'3.2')">✅ Check</button>
+    <div class="feedback" id="fb-match-3.2"></div>
+  </div>
+
+  <div class="task" data-task="3.3">
+    <p class="task-title">🔀 Task 3.3 — Put the events in order</p>
+    <p>Drag items with your finger or mouse. Or tap one, then tap another to swap.</p>
+    <ul class="sortable" id="sort3">
+      <li class="sort-item" data-order="4">The Grinch finds one huge reindeer.</li>
+      <li class="sort-item" data-order="1">The Grinch uses the Rein-Horn.</li>
+      <li class="sort-item" data-order="5">The reindeer throws the Grinch into the snow.</li>
+      <li class="sort-item" data-order="3">His eyes freeze in the cold mountains.</li>
+      <li class="sort-item" data-order="2">A little goat follows them.</li>
+    </ul>
+    <button class="check-btn" onclick="checkOrder('sort3','3.3')">✅ Check order</button>
+    <div class="feedback" id="fb-order-3.3"></div>
+  </div>
+
+  <div class="task roleplay" data-task="3.4">
+    <p class="task-title">🎭 Task 3.4 — Mini Role Play: Grinch & Max</p>
+    <p>Teacher is the Grinch 🟢, you are Max 🐶. The Grinch is frozen and angry.</p>
+    <div class="dialogue">
+      <div class="dialogue-line grinch"><span class="who">Grinch:</span>"Can't… feel my lips. Can't… blink. Eyes… frozen!"</div>
+      <div class="dialogue-line cindy"><span class="who">Max:</span>"Woof… (worried)"</div>
+    </div>
+    <p>Make up 2–3 more lines together. Use:</p>
+    <p><span class="phrase">"It's so cold!"</span> <span class="phrase">"Let's go home!"</span> <span class="phrase">"No, we have a job to do!"</span></p>
+  </div>
+
+  <div class="task speaking" data-task="3.5">
+    <p class="task-title">💬 Task 3.5 — What do you think of the reindeer?</p>
+    <p>Answer the questions:</p>
+    <ul>
+      <li><strong>The reindeer looks…</strong> <span class="phrase">huge, scary, funny, strong</span></li>
+      <li><strong>The Grinch says, "Santa had eight. He looks like he ate the other seven."</strong></li>
+      <li><strong>I think this joke means…</strong></li>
+      <li><strong>I think the reindeer will help the Grinch because…</strong></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ PART 4 ============ -->
+<div class="lesson-card">
+  <h2 class="segment-title"><span class="seg-num">4</span> Cindy's Plan to Trap Santa (40:40 – 44:40)</h2>
+  <div class="watch-box"><strong>▶ Watch:</strong> 40:40 – 44:40 — Cindy and her friends plan to trap Santa. Maple syrup, freezing, roofs. Then Cindy says, "We're gonna need the whole gang."</div>
+
+  <div class="task" data-task="4.1">
+    <p class="task-title">✅ Task 4.1 — True or False? (6 statements — 3 True, 3 False)</p>
+    <div class="tf-item"><span>1. Cindy and her friends want to trap Santa Claus.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'4.1','1')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'4.1','1')">False</button></div></div>
+    <div class="tf-item"><span>2. Cindy wants to steal Santa's toys.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'4.1','2')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'4.1','2')">False</button></div></div>
+    <div class="tf-item"><span>3. Cindy's friends say no at first.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'4.1','3')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'4.1','3')">False</button></div></div>
+    <div class="tf-item"><span>4. Cindy says her reason is personal.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'4.1','4')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'4.1','4')">False</button></div></div>
+    <div class="tf-item"><span>5. The gang agrees to help Cindy.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'4.1','5')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'4.1','5')">False</button></div></div>
+    <div class="tf-item"><span>6. Cindy wants to trap Santa to steal his sleigh.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'4.1','6')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'4.1','6')">False</button></div></div>
+  </div>
+
+  <div class="task" data-task="4.2">
+    <p class="task-title">✏️ Task 4.2 — Fill in the gaps (4 gaps)</p>
+    <p>Click a green chip, then click a gap.</p>
+    <div class="chip-bank">
+      <div class="chip green" data-key="freeze" onclick="selectChip(this)">freeze</div>
+      <div class="chip green" data-key="trap" onclick="selectChip(this)">trap</div>
+      <div class="chip green" data-key="gang" onclick="selectChip(this)">gang</div>
+      <div class="chip green" data-key="syrup" onclick="selectChip(this)">maple syrup</div>
+    </div>
+    <div class="sentence-row"><span>1. Cindy: "We're gonna…</span><span class="slot" data-key="trap" onclick="placeChip(this)">?</span><span>Santa Claus!"</span></div>
+    <div class="sentence-row"><span>2. "We pour</span><span class="slot" data-key="syrup" onclick="placeChip(this)">?</span><span>on the roof, the reindeer get stuck."</span></div>
+    <div class="sentence-row"><span>3. "Won't the syrup just</span><span class="slot" data-key="freeze" onclick="placeChip(this)">?</span><span>?"</span></div>
+    <div class="sentence-row"><span>4. Cindy: "We're gonna need the whole</span><span class="slot" data-key="gang" onclick="placeChip(this)">?</span><span>for this one."</span></div>
+    <button class="check-btn" onclick="checkMatching(this,'4.2')">✅ Check</button>
+    <div class="feedback" id="fb-match-4.2"></div>
+  </div>
+
+  <div class="task" data-task="4.3">
+    <p class="task-title">🗣️ Task 4.3 — Who said this? (4 quotes)</p>
+    <p>Read the quote and click the correct character. One click = final answer!</p>
+
+    <div class="quote-card">"We're gonna… trap Santa Claus!"</div>
+    <div class="who-grid" data-key="cindy">
+      <button class="who-btn" onclick="checkWho(this,'cindy','4.3','a')">Groopert</button>
+      <button class="who-btn" onclick="checkWho(this,'cindy','4.3','a')">Cindy-Lou</button>
+      <button class="who-btn" onclick="checkWho(this,'cindy','4.3','a')">Axl</button>
+    </div>
+
+    <div class="quote-card">"Duh. To steal all his toys."</div>
+    <div class="who-grid" data-key="kid">
+      <button class="who-btn" onclick="checkWho(this,'kid','4.3','b')">Cindy-Lou</button>
+      <button class="who-btn" onclick="checkWho(this,'kid','4.3','b')">Groopert</button>
+      <button class="who-btn" onclick="checkWho(this,'kid','4.3','b')">A Who Kid</button>
+    </div>
+
+    <div class="quote-card">"It's personal."</div>
+    <div class="who-grid" data-key="cindy">
+      <button class="who-btn" onclick="checkWho(this,'cindy','4.3','c')">Cindy-Lou</button>
+      <button class="who-btn" onclick="checkWho(this,'cindy','4.3','c')">Axl</button>
+      <button class="who-btn" onclick="checkWho(this,'cindy','4.3','c')">Ozzy</button>
+    </div>
+
+    <div class="quote-card">"I did it because you're my friend, and when something matters to you, that means it matters to me."</div>
+    <div class="who-grid" data-key="cindy">
+      <button class="who-btn" onclick="checkWho(this,'cindy','4.3','d')">Groopert</button>
+      <button class="who-btn" onclick="checkWho(this,'cindy','4.3','d')">Cindy-Lou</button>
+      <button class="who-btn" onclick="checkWho(this,'cindy','4.3','d')">Axl</button>
+    </div>
+  </div>
+
+  <div class="task" data-task="4.4">
+    <p class="task-title">🎯 Task 4.4 — Why do Cindy's friends agree to help? (click ALL correct)</p>
+    <div class="adj-grid" id="helpGrid">
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">Because Cindy is their friend</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">Because it matters to Cindy</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">Because they want Santa's toys</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">Because they want money</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">Because their parents told them to</button>
+    </div>
+    <button class="check-btn" onclick="checkAdj('helpGrid','fb-help','4.4')">✅ Check</button>
+    <div class="feedback" id="fb-help"></div>
+  </div>
+
+  <div class="task speaking" data-task="4.5">
+    <p class="task-title">💬 Task 4.5 — Why does Cindy want to talk to Santa?</p>
+    <p>Answer in 3–4 sentences:</p>
+    <ul>
+      <li><strong>Cindy wants to talk to Santa because…</strong></li>
+      <li><strong>She says it's personal, so I think…</strong></li>
+      <li><strong>Her friends help her because…</strong></li>
+      <li><strong>I think Cindy is…</strong> <span class="phrase">kind, brave, shy, sweet</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ PART 5 ============ -->
+<div class="lesson-card">
+  <h2 class="segment-title"><span class="seg-num">5</span> Recon with Max (44:40 – 47:30)</h2>
+  <div class="watch-box"><strong>▶ Watch:</strong> 44:40 – 47:30 — the Grinch drinks coffee, sends Max out for recon over the speaker, counts houses, then Max crashes.</div>
+
+  <div class="task" data-task="5.1">
+    <p class="task-title">✅ Task 5.1 — True or False? (6 statements)</p>
+    <div class="tf-item"><span>1. The Grinch drinks coffee and says it's a great cup.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'5.1','1')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'5.1','1')">False</button></div></div>
+    <div class="tf-item"><span>2. Max goes out to do recon with a camera.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'5.1','2')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'5.1','2')">False</button></div></div>
+    <div class="tf-item"><span>3. The Grinch wants to know how many houses are in Who-ville.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'5.1','3')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'5.1','3')">False</button></div></div>
+    <div class="tf-item"><span>4. Max crashes and the Grinch says, "Good dog."</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'5.1','4')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'5.1','4')">False</button></div></div>
+    <div class="tf-item"><span>5. The Grinch tells Max not to think about sausages.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'5.1','5')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'5.1','5')">False</button></div></div>
+    <div class="tf-item"><span>6. The Grinch watches Max on a monitor.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'5.1','6')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'5.1','6')">False</button></div></div>
+  </div>
+
+  <div class="task" data-task="5.2">
+    <p class="task-title">📚 Task 5.2 — Match the word and its meaning (4 pairs)</p>
+    <p>Click a chip, then click a slot.</p>
+    <div class="chip-bank">
+      <div class="chip purple" data-key="monitor" onclick="selectChip(this)">a monitor</div>
+      <div class="chip purple" data-key="intel" onclick="selectChip(this)">intel</div>
+      <div class="chip purple" data-key="recon" onclick="selectChip(this)">recon</div>
+      <div class="chip purple" data-key="survey" onclick="selectChip(this)">to survey</div>
+    </div>
+    <div class="sentence-row"><span>a) information about the enemy or area →</span><span class="slot" data-key="intel" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>b) a small trip to explore and collect information →</span><span class="slot" data-key="recon" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>c) to look carefully at an area →</span><span class="slot" data-key="survey" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>d) a screen that shows pictures →</span><span class="slot" data-key="monitor" onclick="placeChip(this)">drop here</span></div>
+    <button class="check-btn" onclick="checkMatching(this,'5.2')">✅ Check</button>
+    <div class="feedback" id="fb-match-5.2"></div>
+  </div>
+
+  <div class="task" data-task="5.3">
+    <p class="task-title">🔀 Task 5.3 — Put the events in order</p>
+    <p>Drag items with your finger or mouse. Or tap one, then tap another to swap.</p>
+    <ul class="sortable" id="sort5">
+      <li class="sort-item" data-order="3">Max crashes and the Grinch says, "Bad dog."</li>
+      <li class="sort-item" data-order="1">The Grinch drinks his coffee.</li>
+      <li class="sort-item" data-order="4">Max whimpers, but the Grinch says, "Max!"</li>
+      <li class="sort-item" data-order="2">Max flies out to survey the town.</li>
+      <li class="sort-item" data-order="5">The Grinch sees Max on the monitor saying, "Oh, hey, it's me."</li>
+    </ul>
+    <button class="check-btn" onclick="checkOrder('sort5','5.3')">✅ Check order</button>
+    <div class="feedback" id="fb-order-5.3"></div>
+  </div>
+
+  <div class="task" data-task="5.4">
+    <p class="task-title">🎯 Task 5.4 — What does the Grinch want to know? (click ALL correct)</p>
+    <div class="adj-grid" id="reconGrid">
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">How many cookies the Whos have</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">How many houses are in Who-ville</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">How many reindeer live there</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">How many Whos there are</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">How many wreaths and trees</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">How many cars are on Oak Street</button>
+    </div>
+    <button class="check-btn" onclick="checkAdj('reconGrid','fb-recon','5.4')">✅ Check</button>
+    <div class="feedback" id="fb-recon"></div>
+  </div>
+
+  <div class="task speaking" data-task="5.5">
+    <p class="task-title">💬 Task 5.5 — Describe the Grinch's plan</p>
+    <p>Answer in 3–4 sentences:</p>
+    <ul>
+      <li><strong>The Grinch sends Max to recon because…</strong></li>
+      <li><strong>He wants to know…</strong></li>
+      <li><strong>I think Max feels…</strong> <span class="phrase">scared, tired, excited</span></li>
+      <li><strong>I think the Grinch is…</strong> <span class="phrase">clever, bossy, funny</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ PART 6 ============ -->
+<div class="lesson-card">
+  <h2 class="segment-title"><span class="seg-num">6</span> The Plan and the Present (47:30 – 50:05)</h2>
+  <div class="watch-box"><strong>▶ Watch:</strong> 47:30 – 50:05 — the Grinch plans his route (223 houses, 7 hours), warns Max about the present and the cookie, and the kids rehearse trapping Santa.</div>
+
+  <div class="task" data-task="6.1">
+    <p class="task-title">✅ Task 6.1 — True or False? (5 statements)</p>
+    <div class="tf-item"><span>1. The Grinch has 223 houses and 7 hours to work with.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'6.1','1')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'6.1','1')">False</button></div></div>
+    <div class="tf-item"><span>2. The Grinch says the present is our friend.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'6.1','2')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'6.1','2')">False</button></div></div>
+    <div class="tf-item"><span>3. The Grinch says, "Discipline. We must resist."</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'6.1','3')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'6.1','3')">False</button></div></div>
+    <div class="tf-item"><span>4. Groopert wears a Santa outfit to practise.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'6.1','4')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'6.1','4')">False</button></div></div>
+    <div class="tf-item"><span>5. Groopert picks up the cookie easily.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'6.1','5')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'6.1','5')">False</button></div></div>
+  </div>
+
+  <div class="task" data-task="6.2">
+    <p class="task-title">✏️ Task 6.2 — Fill in the gaps (4 gaps)</p>
+    <p>Click a green chip, then click a gap.</p>
+    <div class="chip-bank">
+      <div class="chip green" data-key="cookie" onclick="selectChip(this)">cookie</div>
+      <div class="chip green" data-key="hide" onclick="selectChip(this)">hide</div>
+      <div class="chip green" data-key="route" onclick="selectChip(this)">route</div>
+      <div class="chip green" data-key="enemy" onclick="selectChip(this)">enemy</div>
+    </div>
+    <div class="sentence-row"><span>1. The Grinch plans his</span><span class="slot" data-key="route" onclick="placeChip(this)">?</span><span>: 223 houses, 7 hours of darkness.</span></div>
+    <div class="sentence-row"><span>2. "The present. This is our</span><span class="slot" data-key="enemy" onclick="placeChip(this)">?</span><span>."</span></div>
+    <div class="sentence-row"><span>3. "The only obstacle left is… the</span><span class="slot" data-key="cookie" onclick="placeChip(this)">?</span><span>."</span></div>
+    <div class="sentence-row"><span>4. Cindy's friends: "Everybody,</span><span class="slot" data-key="hide" onclick="placeChip(this)">?</span><span>!"</span></div>
+    <button class="check-btn" onclick="checkMatching(this,'6.2')">✅ Check</button>
+    <div class="feedback" id="fb-match-6.2"></div>
+  </div>
+
+  <div class="task" data-task="6.3">
+    <p class="task-title">🗣️ Task 6.3 — Who said this? (4 quotes)</p>
+    <p>Read the quote and click the correct character. One click = final answer!</p>
+
+    <div class="quote-card">"Behold! The present. This is our enemy."</div>
+    <div class="who-grid" data-key="grinch">
+      <button class="who-btn" onclick="checkWho(this,'grinch','6.3','a')">Groopert</button>
+      <button class="who-btn" onclick="checkWho(this,'grinch','6.3','a')">Cindy-Lou</button>
+      <button class="who-btn" onclick="checkWho(this,'grinch','6.3','a')">Grinch</button>
+    </div>
+
+    <div class="quote-card">"Discipline. We must… resist."</div>
+    <div class="who-grid" data-key="grinch">
+      <button class="who-btn" onclick="checkWho(this,'grinch','6.3','b')">Grinch</button>
+      <button class="who-btn" onclick="checkWho(this,'grinch','6.3','b')">Donna</button>
+      <button class="who-btn" onclick="checkWho(this,'grinch','6.3','b')">Max</button>
+    </div>
+
+    <div class="quote-card">"Ho, ho, ho, ho. Look at this pretty house. I will leave presents for the people."</div>
+    <div class="who-grid" data-key="groopert">
+      <button class="who-btn" onclick="checkWho(this,'groopert','6.3','c')">Axl</button>
+      <button class="who-btn" onclick="checkWho(this,'groopert','6.3','c')">Groopert</button>
+      <button class="who-btn" onclick="checkWho(this,'groopert','6.3','c')">Grinch</button>
+    </div>
+
+    <div class="quote-card">"Do I still get to eat the cookie?"</div>
+    <div class="who-grid" data-key="groopert">
+      <button class="who-btn" onclick="checkWho(this,'groopert','6.3','d')">Cindy-Lou</button>
+      <button class="who-btn" onclick="checkWho(this,'groopert','6.3','d')">Grinch</button>
+      <button class="who-btn" onclick="checkWho(this,'groopert','6.3','d')">Groopert</button>
+    </div>
+  </div>
+
+  <div class="task" data-task="6.4">
+    <p class="task-title">🔀 Task 6.4 — Put the events in order</p>
+    <p>Drag items with your finger or mouse. Or tap one, then tap another to swap.</p>
+    <ul class="sortable" id="sort6">
+      <li class="sort-item" data-order="3">Groopert falls and gives a very emotional Santa speech.</li>
+      <li class="sort-item" data-order="2">Cindy's friends hide before the cue.</li>
+      <li class="sort-item" data-order="1">The Grinch plans his route (223 houses).</li>
+      <li class="sort-item" data-order="4">Groopert says that Santa will see the strings.</li>
+      <li class="sort-item" data-order="5">Groopert asks, "Do I still get to eat the cookie?"</li>
+    </ul>
+    <button class="check-btn" onclick="checkOrder('sort6','6.4')">✅ Check order</button>
+    <div class="feedback" id="fb-order-6.4"></div>
+  </div>
+
+  <div class="task speaking" data-task="6.5">
+    <p class="task-title">💬 Task 6.5 — What's the funniest part?</p>
+    <p>Answer in 3–4 sentences:</p>
+    <ul>
+      <li><strong>The funniest part is when…</strong></li>
+      <li><strong>Groopert is funny because…</strong></li>
+      <li><strong>The Grinch says "resist" but…</strong></li>
+      <li><strong>I think the cookie test is…</strong> <span class="phrase">clever, silly, hard</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ PART 7 ============ -->
+<div class="lesson-card">
+  <h2 class="segment-title"><span class="seg-num">7</span> The Sleigh Test Flight (50:05 – 52:37)</h2>
+  <div class="watch-box"><strong>▶ Watch:</strong> 50:05 – 52:37 — the Grinch tinkers with the sleigh, promotes Max to a throne, and the practice run with Fred the reindeer goes crazy.</div>
+
+  <div class="task" data-task="7.1">
+    <p class="task-title">✅ Task 7.1 — True or False? (5 statements)</p>
+    <div class="tf-item"><span>1. The Grinch tinkers with the sleigh.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'7.1','1')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'7.1','1')">False</button></div></div>
+    <div class="tf-item"><span>2. Max has a throne in the sleigh.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'7.1','2')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'7.1','2')">False</button></div></div>
+    <div class="tf-item"><span>3. Fred the reindeer is the engine of the machine.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'7.1','3')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'7.1','3')">False</button></div></div>
+    <div class="tf-item"><span>4. The practice run is calm and safe.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'7.1','4')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'7.1','4')">False</button></div></div>
+    <div class="tf-item"><span>5. Fred runs away at the end.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'7.1','5')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'7.1','5')">False</button></div></div>
+  </div>
+
+  <div class="task" data-task="7.2">
+    <p class="task-title">📚 Task 7.2 — Match the word and its meaning (4 pairs)</p>
+    <p>Click a chip, then click a slot.</p>
+    <div class="chip-bank">
+      <div class="chip orange" data-key="tinker" onclick="selectChip(this)">to tinker</div>
+      <div class="chip orange" data-key="throne" onclick="selectChip(this)">a throne</div>
+      <div class="chip orange" data-key="engine" onclick="selectChip(this)">an engine</div>
+      <div class="chip orange" data-key="pace" onclick="selectChip(this)">pace</div>
+    </div>
+    <div class="sentence-row"><span>a) a special chair for a king or queen →</span><span class="slot" data-key="throne" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>b) to change or fix something in a small way →</span><span class="slot" data-key="tinker" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>c) the part of a machine that makes it move →</span><span class="slot" data-key="engine" onclick="placeChip(this)">drop here</span></div>
+    <div class="sentence-row"><span>d) the speed at which you move →</span><span class="slot" data-key="pace" onclick="placeChip(this)">drop here</span></div>
+    <button class="check-btn" onclick="checkMatching(this,'7.2')">✅ Check</button>
+    <div class="feedback" id="fb-match-7.2"></div>
+  </div>
+
+  <div class="task" data-task="7.3">
+    <p class="task-title">🔀 Task 7.3 — Put the events in order</p>
+    <p>Drag items with your finger or mouse. Or tap one, then tap another to swap.</p>
+    <ul class="sortable" id="sort7">
+      <li class="sort-item" data-order="3">The practice run goes crazy and fast.</li>
+      <li class="sort-item" data-order="1">The Grinch shows the tinkered sleigh.</li>
+      <li class="sort-item" data-order="5">The Grinch says, "On our own again, Max."</li>
+      <li class="sort-item" data-order="4">Fred runs away into the snow.</li>
+      <li class="sort-item" data-order="2">Max gets a throne in the sleigh.</li>
+    </ul>
+    <button class="check-btn" onclick="checkOrder('sort7','7.3')">✅ Check order</button>
+    <div class="feedback" id="fb-order-7.3"></div>
+  </div>
+
+  <div class="task" data-task="7.4">
+    <p class="task-title">🎯 Task 7.4 — What does the Grinch say about practice? (click ALL correct)</p>
+    <div class="adj-grid" id="practiceGrid">
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">"This is just a practice run"</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">"We practice like we play"</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">"Let's leave it all out on the snow"</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">"We only practice once"</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">"Practice isn't important"</button>
+    </div>
+    <button class="check-btn" onclick="checkAdj('practiceGrid','fb-practice','7.4')">✅ Check</button>
+    <div class="feedback" id="fb-practice"></div>
+  </div>
+
+  <div class="task speaking" data-task="7.5">
+    <p class="task-title">💬 Task 7.5 — How did the practice run feel?</p>
+    <p>Answer in 3–4 sentences:</p>
+    <ul>
+      <li><strong>During the practice run, the Grinch felt…</strong></li>
+      <li><strong>Max felt…</strong></li>
+      <li><strong>When Fred ran away, the Grinch said…</strong></li>
+      <li><strong>I think the Grinch and Max are…</strong> <span class="phrase">a funny team, a strong team, a crazy team</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ PART 8 ============ -->
+<div class="lesson-card">
+  <h2 class="segment-title"><span class="seg-num">8</span> The Night Before Christmas (52:37 – 54:55)</h2>
+  <div class="watch-box"><strong>▶ Watch:</strong> 52:37 – 54:55 — the day before Christmas, the Grinch makes gizmos and a Santa suit, and promotes Max to guide the sleigh.</div>
+
+  <div class="task" data-task="8.1">
+    <p class="task-title">✅ Task 8.1 — True or False? (6 statements)</p>
+    <div class="tf-item"><span>1. The Whos are preparing for the best Christmas of all.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'8.1','1')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'8.1','1')">False</button></div></div>
+    <div class="tf-item"><span>2. The Grinch has all the gizmos and gadgets, but not the proper outfit.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'8.1','2')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'8.1','2')">False</button></div></div>
+    <div class="tf-item"><span>3. The Grinch promotes Max to guide the sleigh.</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'8.1','3')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'8.1','3')">False</button></div></div>
+    <div class="tf-item"><span>4. The Grinch calls Max a bad dog.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'8.1','4')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'8.1','4')">False</button></div></div>
+    <div class="tf-item"><span>5. The Grinch says, "I knew you wouldn't let me down."</span><div class="tf-buttons"><button class="tf-btn" data-correct="true" onclick="checkTF(this,'8.1','5')">True</button><button class="tf-btn" data-correct="false" onclick="checkTF(this,'8.1','5')">False</button></div></div>
+    <div class="tf-item"><span>6. The Grinch has a mug of tea and throws it at the wall.</span><div class="tf-buttons"><button class="tf-btn" data-correct="false" onclick="checkTF(this,'8.1','6')">True</button><button class="tf-btn" data-correct="true" onclick="checkTF(this,'8.1','6')">False</button></div></div>
+  </div>
+
+  <div class="task" data-task="8.2">
+    <p class="task-title">✏️ Task 8.2 — Fill in the gaps (4 gaps)</p>
+    <p>Click a blue chip, then click a gap.</p>
+    <div class="chip-bank">
+      <div class="chip blue" data-key="sturdy" onclick="selectChip(this)">sturdy</div>
+      <div class="chip blue" data-key="outfit" onclick="selectChip(this)">outfit</div>
+      <div class="chip blue" data-key="gizmos" onclick="selectChip(this)">gizmos</div>
+      <div class="chip blue" data-key="loyal" onclick="selectChip(this)">loyal</div>
+    </div>
+    <div class="sentence-row"><span>1. "We got all the</span><span class="slot" data-key="gizmos" onclick="placeChip(this)">?</span><span>and gazmos we need."</span></div>
+    <div class="sentence-row"><span>2. "But we still don't have the proper</span><span class="slot" data-key="outfit" onclick="placeChip(this)">?</span><span>."</span></div>
+    <div class="sentence-row"><span>3. "You are a</span><span class="slot" data-key="sturdy" onclick="placeChip(this)">?</span><span>little fella."</span></div>
+    <div class="sentence-row"><span>4. "And</span><span class="slot" data-key="loyal" onclick="placeChip(this)">?</span><span>. Very loyal."</span></div>
+    <button class="check-btn" onclick="checkMatching(this,'8.2')">✅ Check</button>
+    <div class="feedback" id="fb-match-8.2"></div>
+  </div>
+
+  <div class="task" data-task="8.3">
+    <p class="task-title">🔀 Task 8.3 — Put the events in order</p>
+    <p>Drag items with your finger or mouse. Or tap one, then tap another to swap.</p>
+    <ul class="sortable" id="sort8">
+      <li class="sort-item" data-order="3">The Grinch says, "Let's do a little stitching."</li>
+      <li class="sort-item" data-order="1">The Whos prepare for Christmas.</li>
+      <li class="sort-item" data-order="5">Max barks happily and the Grinch laughs.</li>
+      <li class="sort-item" data-order="4">The Grinch promotes Max to guide the sleigh.</li>
+      <li class="sort-item" data-order="2">The Grinch makes cool gizmos and drinks coffee.</li>
+    </ul>
+    <button class="check-btn" onclick="checkOrder('sort8','8.3')">✅ Check order</button>
+    <div class="feedback" id="fb-order-8.3"></div>
+  </div>
+
+  <div class="task" data-task="8.4">
+    <p class="task-title">🎯 Task 8.4 — Describe the Grinch (click ALL correct adjectives)</p>
+    <div class="adj-grid" id="grinchGrid">
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">clever</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">funny</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">grumpy</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">lazy</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">hardworking</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">kind</button>
+      <button class="adj-btn" data-correct="false" onclick="toggleAdj(this)">cheerful</button>
+      <button class="adj-btn" data-correct="true" onclick="toggleAdj(this)">creative</button>
+    </div>
+    <button class="check-btn" onclick="checkAdj('grinchGrid','fb-grinch','8.4')">✅ Check</button>
+    <div class="feedback" id="fb-grinch"></div>
+  </div>
+
+  <div class="task speaking" data-task="8.5">
+    <p class="task-title">💬 Task 8.5 — Predict the next lesson</p>
+    <p><strong>What will happen next? Will the Grinch steal Christmas?</strong></p>
+    <p>Use these starters:</p>
+    <ul>
+      <li><span class="phrase">I think he will… because…</span></li>
+      <li><span class="phrase">Maybe he will… but I'm not sure.</span></li>
+      <li><span class="phrase">I don't think he will… because…</span></li>
+      <li><span class="phrase">I think the Whos will…</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- HOMEWORK -->
+<div class="hw-box">
+  <h3>🏠 Homework</h3>
+  <p><strong>Write 5–7 sentences in your notebook:</strong></p>
+  <p><em>"What is the Grinch's plan? What does he need for his plan? Why does Cindy want to trap Santa?"</em></p>
+  <p><strong>Use this plan:</strong></p>
+  <ol>
+    <li>The Grinch's plan is to…</li>
+    <li>He needs…</li>
+    <li>He asks Max to…</li>
+    <li>Cindy wants to trap Santa because…</li>
+  </ol>
+  <p>🎁 <strong>Bonus:</strong> use these words from the lesson: <span class="phrase">feast</span> <span class="phrase">lonely</span> <span class="phrase">declare</span> <span class="phrase">trimmings</span> <span class="phrase">garlands</span> <span class="phrase">recon</span> <span class="phrase">intel</span> <span class="phrase">route</span> <span class="phrase">enemy</span> <span class="phrase">throne</span> <span class="phrase">sturdy</span> <span class="phrase">loyal</span>.</p>
+</div>
+
+<!-- SUBMIT -->
+<div class="submit-section">
+  <h2>🎅 Отправить преподавателю</h2>
+  <p>Заполни имя и фамилию и нажми кнопку — все твои ответы отправятся учителю.</p>
+  <div class="score-preview" id="scorePreview">Правильно: 0 / 0</div>
+  <div class="form-row">
+    <input type="text" id="studentName" placeholder="Имя" required>
+    <input type="text" id="studentSurname" placeholder="Фамилия" required>
+  </div>
+  <button class="submit-btn" id="submitBtn" onclick="submitResults()">📤 Отправить преподавателю</button>
+  <div class="submit-status" id="submitStatus"></div>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.chip').forEach((c, i) => {
+  if (!c.id) c.id = 'chip-' + i;
+});
+
+const state = { answers: {}, tasks: {} };
+function ensureTask(taskId) { if (!state.tasks[taskId]) state.tasks[taskId] = { total: 0, correct: 0 }; if (!state.answers[taskId]) state.answers[taskId] = {}; }
+function recordAnswer(taskId, subId, value, correct, display) {
+  ensureTask(taskId);
+  const prev = state.answers[taskId][subId];
+  if (prev) { if (prev.correct) state.tasks[taskId].correct--; }
+  else { state.tasks[taskId].total++; }
+  state.answers[taskId][subId] = { value, correct, display: display || value };
+  if (correct) state.tasks[taskId].correct++;
+  updateScorePreview();
+}
+function updateScorePreview() {
+  let total = 0, correct = 0;
+  Object.values(state.tasks).forEach(t => { total += t.total; correct += t.correct; });
+  document.getElementById('scorePreview').textContent = `Правильно: ${correct} / ${total}`;
+}
+
+function pickPred(el, group) {
+  const grid = el.parentElement;
+  if (grid.dataset.locked) return;
+  grid.dataset.locked = 'true';
+  grid.querySelectorAll('.pred-card').forEach(c => { c.classList.add('locked'); c.style.pointerEvents = 'none'; });
+  el.classList.add('picked');
+  const fb = el.closest('.task').querySelector('.feedback');
+  if (fb) fb.classList.add('show');
+  recordAnswer('1.1', group, el.dataset.value, true);
+}
+
+function checkTF(btn, taskId, subId) {
+  const parent = btn.parentElement;
+  if (parent.dataset.locked) return;
+  parent.dataset.locked = 'true';
+  const correct = btn.dataset.correct === 'true';
+  const allBtns = parent.querySelectorAll('.tf-btn');
+  allBtns.forEach(b => { b.disabled = true; });
+  if (correct) { btn.classList.add('correct'); }
+  else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => { if (b.dataset.correct === 'true') b.classList.add('correct'); });
+  }
+  recordAnswer(taskId, subId, btn.textContent.trim(), correct);
+}
+
+function toggleTrans(id) { document.getElementById(id).classList.toggle('show'); }
+
+function checkWho(btn, correctAnswer, taskId, subId) {
+  const grid = btn.parentElement;
+  if (grid.dataset.locked) return;
+  grid.dataset.locked = 'true';
+  const chosen = btn.textContent.trim().toLowerCase();
+  const map = { 'grinch': 'grinch', 'donna': 'donna', 'cindy-lou': 'cindy', 'groopert': 'groopert', 'axl': 'axl', 'ozzy': 'ozzy', 'max': 'max', 'a who kid': 'kid' };
+  const isCorrect = map[chosen] === correctAnswer;
+  grid.querySelectorAll('.who-btn').forEach(b => { b.disabled = true; });
+  if (isCorrect) { btn.classList.add('correct'); }
+  else {
+    btn.classList.add('wrong');
+    grid.querySelectorAll('.who-btn').forEach(b => {
+      if (map[b.textContent.trim().toLowerCase()] === correctAnswer) b.classList.add('correct');
+    });
+  }
+  recordAnswer(taskId, subId, btn.textContent.trim(), isCorrect);
+}
+
+let selectedChip = null;
+function selectChip(chip) {
+  if (chip.classList.contains('locked') || chip.classList.contains('hidden-chip')) return;
+  if (selectedChip === chip) { chip.classList.remove('selected'); selectedChip = null; return; }
+  if (selectedChip) selectedChip.classList.remove('selected');
+  selectedChip = chip;
+  chip.classList.add('selected');
+}
+
+function placeChip(slot) {
+  if (slot.classList.contains('locked')) return;
+  if (!selectedChip) {
+    if (slot.dataset.filled) {
+      const old = document.getElementById(slot.dataset.filled);
+      if (old) old.classList.remove('hidden-chip');
+      slot.textContent = 'drop here';
+      slot.dataset.filled = '';
+      slot.dataset.chipKey = '';
+      slot.classList.remove('correct','wrong','filled');
+    }
+    return;
+  }
+  if (slot.dataset.filled) {
+    const old = document.getElementById(slot.dataset.filled);
+    if (old) old.classList.remove('hidden-chip');
+  }
+  slot.textContent = selectedChip.textContent;
+  slot.dataset.filled = selectedChip.id;
+  slot.dataset.chipKey = selectedChip.dataset.key;
+  slot.classList.add('filled');
+  slot.classList.remove('correct','wrong');
+  selectedChip.classList.add('hidden-chip');
+  selectedChip.classList.remove('selected');
+  selectedChip = null;
+}
+
+function checkMatching(btn, taskId) {
+  const taskEl = btn.closest('.task');
+  if (taskEl.dataset.locked) return;
+  taskEl.dataset.locked = 'true';
+  taskEl.querySelectorAll('.chip-bank .chip').forEach(c => c.classList.add('locked'));
+  let correctCount = 0, totalCount = 0;
+  taskEl.querySelectorAll('.slot:not(.category-box)').forEach(slot => {
+    totalCount++;
+    const chipKey = slot.dataset.chipKey || null;
+    const isCorrect = chipKey === slot.dataset.key;
+    slot.classList.remove('correct','wrong');
+    slot.classList.add(isCorrect ? 'correct' : 'wrong');
+    slot.classList.add('locked');
+    if (isCorrect) correctCount++;
+    const filledChip = slot.dataset.filled ? document.getElementById(slot.dataset.filled) : null;
+    const chosenText = filledChip ? filledChip.textContent.trim() : '(empty)';
+    const correctAnswerText = getCorrectAnswerText(taskEl, slot.dataset.key);
+    recordAnswer(taskId, 'slot_' + slot.dataset.key, chosenText, isCorrect, chosenText + ' (' + correctAnswerText + ')');
+  });
+  const fb = document.getElementById('fb-match-' + taskId);
+  if (fb) {
+    fb.classList.add('show');
+    if (correctCount === totalCount) {
+      fb.className = 'feedback good show';
+      fb.textContent = '🎉 Perfect! All correct!';
+    } else {
+      fb.className = 'feedback ok show';
+      fb.textContent = `Almost! ${correctCount} of ${totalCount} correct. Green = correct, red = wrong.`;
+    }
+  }
+  btn.disabled = true;
+}
+
+function getCorrectAnswerText(taskEl, key) {
+  const chip = taskEl.querySelector('.chip[data-key="' + key + '"]');
+  return chip ? chip.textContent.trim() : key;
+}
+
+function placeCategory(slot) {
+  if (slot.classList.contains('locked')) return;
+  if (!selectedChip) return;
+  const newChip = document.createElement('div');
+  newChip.className = 'chip ' + (selectedChip.classList.contains('orange') ? 'orange' : '');
+  newChip.textContent = selectedChip.textContent;
+  newChip.dataset.key = selectedChip.dataset.key;
+  newChip.dataset.fromId = selectedChip.id;
+  newChip.onclick = function(ev) {
+    ev.stopPropagation();
+    const oldBankChip = document.getElementById(this.dataset.fromId);
+    if (oldBankChip) oldBankChip.classList.remove('hidden-chip');
+    this.remove();
+  };
+  slot.appendChild(newChip);
+  selectedChip.classList.add('hidden-chip');
+  selectedChip.classList.remove('selected');
+  selectedChip = null;
+}
+
+function checkCategory(btn, taskId) {
+  const taskEl = btn.closest('.task');
+  if (taskEl.dataset.locked) return;
+  taskEl.dataset.locked = 'true';
+  taskEl.querySelectorAll('.chip-bank .chip').forEach(c => c.classList.add('locked'));
+
+  let correct = 0, total = 0;
+  const allBankChips = taskEl.querySelectorAll('.chip-bank .chip');
+  allBankChips.forEach(bankChip => {
+    total++;
+    const fromId = bankChip.id;
+    let placedIn = null;
+    taskEl.querySelectorAll('.category-box').forEach(box => {
+      box.querySelectorAll('.chip').forEach(c => { if (c.dataset.fromId === fromId) placedIn = box; });
+    });
+    if (!placedIn) {
+      bankChip.classList.remove('hidden-chip');
+      bankChip.classList.remove('orange');
+      bankChip.classList.add('wrong');
+      recordAnswer(taskId, 'cat_' + bankChip.textContent.trim(), bankChip.textContent.trim(), false);
+    } else {
+      const expected = placedIn.dataset.key;
+      const isCorrect = bankChip.dataset.key === expected;
+      placedIn.querySelectorAll('.chip').forEach(c => {
+        if (c.dataset.fromId === fromId) {
+          c.classList.remove('orange');
+          c.classList.add(isCorrect ? 'correct' : 'wrong');
+        }
+      });
+      if (isCorrect) correct++;
+      recordAnswer(taskId, 'cat_' + bankChip.textContent.trim(), bankChip.textContent.trim(), isCorrect);
+    }
+  });
+  taskEl.querySelectorAll('.category-box').forEach(box => box.classList.add('locked'));
+
+  const fb = document.getElementById('fb-cat-' + taskId);
+  if (fb) {
+    fb.classList.add('show');
+    if (correct === total) {
+      fb.className = 'feedback good show';
+      fb.textContent = '🎉 Perfect! All items in the right place!';
+    } else {
+      fb.className = 'feedback ok show';
+      fb.textContent = `Almost! ${correct} of ${total} correct. Green = correct, red = wrong or missing.`;
+    }
+  }
+  btn.disabled = true;
+}
+
+function initSort(ul) {
+  let dragging = null;
+  let startX = 0, startY = 0;
+  let tapSelected = null;
+
+  ul.querySelectorAll('.sort-item').forEach(item => {
+    item.addEventListener('pointerdown', e => {
+      if (item.classList.contains('locked')) return;
+      item.setPointerCapture?.(e.pointerId);
+      startX = e.clientX;
+      startY = e.clientY;
+      dragging = item;
+      const timeout = setTimeout(() => { if (dragging === item) item.classList.add('dragging'); }, 120);
+
+      function onMove(ev) {
+        if (!dragging) return;
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        clearTimeout(timeout);
+        const el = document.elementFromPoint(ev.clientX, ev.clientY);
+        if (!el) return;
+        const target = el.closest('.sort-item');
+        if (target && target !== dragging && target.parentNode === ul) {
+          const rect = target.getBoundingClientRect();
+          const before = ev.clientY < rect.top + rect.height / 2;
+          if (before) ul.insertBefore(dragging, target);
+          else ul.insertBefore(dragging, target.nextSibling);
+        }
+      }
+      function onUp(ev) {
+        clearTimeout(timeout);
+        if (dragging) {
+          dragging.classList.remove('dragging');
+          const moved = Math.abs(ev.clientX - startX) > 8 || Math.abs(ev.clientY - startY) > 8;
+          if (!moved) handleTap(item);
+          else if (tapSelected) { tapSelected.classList.remove('selected'); tapSelected = null; }
+        }
+        dragging = null;
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+      }
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+    });
+  });
+
+  function handleTap(item) {
+    if (item.classList.contains('locked')) return;
+    if (tapSelected === item) { item.classList.remove('selected'); tapSelected = null; return; }
+    if (tapSelected) {
+      const a = tapSelected, b = item;
+      const aNext = a.nextSibling;
+      const bNext = b.nextSibling;
+      if (aNext === b) { ul.insertBefore(b, a); }
+      else if (bNext === a) { ul.insertBefore(a, b); }
+      else { ul.insertBefore(a, bNext); ul.insertBefore(b, aNext); }
+      a.classList.remove('selected');
+      tapSelected = null;
+    } else {
+      item.classList.add('selected');
+      tapSelected = item;
+    }
+  }
+}
+
+function checkOrder(listId, taskId) {
+  const list = document.getElementById(listId);
+  if (list.dataset.locked) return;
+  list.dataset.locked = 'true';
+  const items = [...list.children];
+  let correctCount = 0;
+  items.forEach((it, i) => {
+    it.classList.remove('right','wrong','selected','dragging');
+    it.classList.add('locked');
+    const isCorrect = parseInt(it.dataset.order) === i + 1;
+    it.classList.add(isCorrect ? 'right' : 'wrong');
+    if (isCorrect) correctCount++;
+    const correctText = items.find(x => parseInt(x.dataset.order) === i + 1)?.textContent.trim() || '';
+    recordAnswer(taskId, 'order_' + i, it.textContent.trim(), isCorrect, it.textContent.trim() + ' (' + correctText + ')');
+  });
+  const fb = document.getElementById('fb-order-' + taskId);
+  if (fb) {
+    fb.classList.add('show');
+    if (correctCount === items.length) {
+      fb.className = 'feedback good show';
+      fb.textContent = '🎉 Perfect order! Well done!';
+    } else {
+      fb.className = 'feedback ok show';
+      fb.textContent = `Almost! ${correctCount} of ${items.length} in the right place. Green = correct, red = wrong.`;
+    }
+  }
+  const btn = list.parentElement.querySelector('.check-btn');
+  if (btn) btn.disabled = true;
+}
+
+function toggleAdj(btn) {
+  if (btn.disabled) return;
+  btn.classList.toggle('selected');
+}
+
+function checkAdj(gridId, fbId, taskId) {
+  const grid = document.getElementById(gridId);
+  if (grid.dataset.locked) return;
+  grid.dataset.locked = 'true';
+  const btns = grid.querySelectorAll('.adj-btn');
+  let right = 0, total = 0;
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    btn.classList.remove('right','notright');
+    const isCorrect = btn.dataset.correct === 'true';
+    const isSelected = btn.classList.contains('selected');
+    if (isCorrect) total++;
+    if (isSelected && isCorrect) { btn.classList.add('right'); right++; }
+    else if (isSelected && !isCorrect) { btn.classList.add('notright'); }
+    else if (!isSelected && isCorrect) { btn.classList.add('right'); btn.style.opacity = '0.5'; }
+    recordAnswer(taskId, 'adj_' + i, isSelected ? btn.textContent.trim() : '(not selected)', isSelected === isCorrect);
+  });
+  const fb = document.getElementById(fbId);
+  fb.classList.add('show');
+  const wrongCount = grid.querySelectorAll('.adj-btn.notright').length;
+  if (right === total && wrongCount === 0) {
+    fb.className = 'feedback good show';
+    fb.textContent = `🎉 Perfect! You found all ${total} correct answers!`;
+  } else {
+    fb.className = 'feedback ok show';
+    fb.textContent = `Almost! You found ${right} of ${total}. Green = correct answers, red = wrong.`;
+  }
+  const btn = grid.parentElement.querySelector('.check-btn');
+  if (btn) btn.disabled = true;
+}
+
+async function submitResults() {
+  const name = document.getElementById('studentName').value.trim();
+  const surname = document.getElementById('studentSurname').value.trim();
+  const status = document.getElementById('submitStatus');
+  const btn = document.getElementById('submitBtn');
+  if (!name || !surname) {
+    status.className = 'submit-status error';
+    status.textContent = '⚠️ Пожалуйста, заполни имя и фамилию.';
+    return;
+  }
+  btn.disabled = true;
+  status.className = 'submit-status';
+  status.textContent = '';
+  let total = 0, correct = 0;
+  const errors = [];
+  Object.entries(state.tasks).forEach(([taskId, t]) => {
+    total += t.total;
+    correct += t.correct;
+    if (t.correct < t.total) {
+      const wrongList = Object.entries(state.answers[taskId])
+        .filter(([k, v]) => !v.correct)
+        .map(([k, v]) => `   • ${v.display}`).join('\n');
+      errors.push(`Task ${taskId}: ${t.correct}/${t.total} correct\n${wrongList}`);
+    }
+  });
+  const payload = {
+    name, surname,
+    score: `${correct} / ${total}`,
+    percent: total > 0 ? Math.round(correct / total * 100) + '%' : '0%',
+    errors: errors.length ? errors.join('\n\n') : 'No errors — perfect work! 🎉',
+    submittedAt: new Date().toLocaleString('ru-RU'),
+    _subject: `Grinch Lesson 2 — ${name} ${surname} — ${correct}/${total}`
+  };
+  try {
+    const res = await fetch('https://formspree.io/f/xgakqbrq', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      status.className = 'submit-status success';
+      status.textContent = `✅ Отправлено! Правильно: ${correct} / ${total}.`;
+      btn.textContent = '✅ Отправлено';
+    } else throw new Error('Server error');
+  } catch (err) {
+    status.className = 'submit-status error';
+    status.textContent = '❌ Ошибка отправки. Попробуй ещё раз.';
+    btn.disabled = false;
+  }
+}
+
+for (let i = 0; i < 45; i++) {
+  const s = document.createElement('div');
+  s.className = 'snowflake';
+  s.textContent = ['❄','❅','❆','•'][Math.floor(Math.random()*4)];
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.fontSize = (Math.random() * 1.4 + 0.5) + 'em';
+  s.style.animationDuration = (Math.random() * 8 + 8) + 's';
+  s.style.animationDelay = (Math.random() * 8) + 's';
+  document.body.appendChild(s);
+}
+
+document.querySelectorAll('.sortable').forEach(initSort);
+updateScorePreview();
+</script>
+</body>
+</html>
