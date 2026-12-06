@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пробное занятие · ОГЭ по русскому языку · Диагностика</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --ink: #16273f;
+            --ink-soft: #4a5a72;
+            --line: #e0e8f2;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --blue: #2b6cb0;
+            --blue-dark: #1e4e82;
+            --blue-soft: #eaf2ff;
+            --green: #38a169;
+            --green-soft: #f0fff4;
+            --amber: #d69e2e;
+            --amber-soft: #fffaeb;
+            --red: #e53e3e;
+            --red-soft: #fff5f5;
+        }
+
+        html, body { height: 100%; }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Roboto, system-ui, sans-serif;
+            background:
+                radial-gradient(circle at 10% 0%, #eaf2ff 0%, transparent 45%),
+                radial-gradient(circle at 90% 100%, #f0f5ff 0%, transparent 40%),
+                var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app {
+            max-width: 980px;
+            width: 100%;
+            background: var(--card);
+            border-radius: 28px;
+            box-shadow:
+                0 1px 2px rgba(15, 35, 70, 0.04),
+                0 24px 60px rgba(15, 35, 70, 0.10);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ── Прогресс ─────────────────────────── */
+        .progress-wrap {
+            height: 5px;
+            background: #eef3f9;
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2b6cb0 0%, #5b9bd5 50%, #7fb8ea 100%);
+            transition: width .45s cubic-bezier(.4,0,.2,1);
+        }
+
+        /* ── Слайды ───────────────────────────── */
+        .slides { position: relative; min-height: 580px; }
+
+        .slide {
+            display: none;
+            padding: 42px 48px 32px;
+            animation: fadeSlide .4s ease;
+        }
+        .slide.active { display: block; }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Типографика ──────────────────────── */
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: #0b1e33;
+            margin-bottom: 8px;
+        }
+        h2 {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #12304f;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            font-size: 15px;
+            color: var(--ink-soft);
+            margin-bottom: 26px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--blue-soft);
+            color: #1e5aa8;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 100px;
+            margin-bottom: 14px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .badge::before {
+            content: '';
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #2b6cb0;
+            box-shadow: 0 0 0 3px rgba(43,108,176,.18);
+        }
+        .badge.trap-badge {
+            background: #fff2e6;
+            color: #b85c00;
+        }
+        .badge.trap-badge::before { background: #d97706; box-shadow: 0 0 0 3px rgba(217,119,6,.18); }
+
+        /* ── Вводный блок ─────────────────────── */
+        .intro-card {
+            background: linear-gradient(135deg, #f9fbfd 0%, #eef4fc 100%);
+            border: 1px solid #e3ecf7;
+            border-radius: 18px;
+            padding: 26px 28px;
+            margin: 8px 0 22px;
+        }
+        .intro-card h3 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #12304f;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .intro-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 15px;
+            color: #2a3b52;
+        }
+        .intro-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .intro-list .ic {
+            flex-shrink: 0;
+            width: 26px; height: 26px;
+            border-radius: 8px;
+            background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px;
+            border: 1px solid #dbe7f5;
+            box-shadow: 0 1px 2px rgba(15,35,70,.05);
+        }
+
+        /* ── Блок задания ─────────────────────── */
+        .task-block {
+            background: #fbfdff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            transition: box-shadow .2s, border-color .2s;
+        }
+        .task-block:hover { box-shadow: 0 4px 18px rgba(15,35,70,.05); }
+
+        .task-block.easy   { border-left: 4px solid var(--green); }
+        .task-block.medium { border-left: 4px solid var(--amber); }
+        .task-block.trap   { border-left: 4px solid var(--red); }
+
+        .task-level {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .task-level::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 50%;
+        }
+        .task-level.easy   { color: #276749; }
+        .task-level.easy::before   { background: var(--green); }
+        .task-level.medium { color: #975a16; }
+        .task-level.medium::before { background: var(--amber); }
+        .task-level.trap   { color: #9b2c2c; }
+        .task-level.trap::before   { background: var(--red); }
+
+        .task-text {
+            font-size: 16px;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+        .task-text p { margin-bottom: 6px; }
+        .task-text p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background: #fff8e0;
+            padding: 1px 5px;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .num-tag {
+            display: inline-block;
+            font-weight: 700;
+            color: #2b6cb0;
+            margin-right: 4px;
+        }
+
+        /* ── Варианты ответов ─────────────────── */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 14px;
+        }
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 11px 16px;
+            background: #ffffff;
+            border: 1.5px solid #dde6f1;
+            border-radius: 11px;
+            cursor: pointer;
+            transition: all .15s ease;
+            font-size: 15px;
+            color: #22344d;
+        }
+        .option:hover {
+            border-color: #7fb0e0;
+            background: #f5faff;
+            transform: translateX(2px);
+        }
+        .option input {
+            margin-top: 4px;
+            accent-color: var(--blue);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .option .opt-text { flex: 1; }
+
+        .option.correct {
+            border-color: var(--green);
+            background: var(--green-soft);
+        }
+        .option.incorrect {
+            border-color: var(--red);
+            background: var(--red-soft);
+        }
+        .option.correct::after { content: '✓'; color: var(--green); font-weight: 800; }
+        .option.incorrect::after { content: '✕'; color: var(--red); font-weight: 800; }
+
+        /* ── Кнопки ───────────────────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 11px;
+            font-size: 14.5px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all .18s;
+            user-select: none;
+        }
+        .btn:active { transform: scale(.97); }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #3a7bc0 0%, #2b6cb0 100%);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(43,108,176,.28);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(180deg, #2b6cb0 0%, #1e4e82 100%);
+            box-shadow: 0 5px 14px rgba(43,108,176,.36);
+        }
+        .btn-secondary {
+            background: #eef2f8;
+            color: #2d3f5a;
+        }
+        .btn-secondary:hover { background: #e2e9f2; }
+
+        .btn-check {
+            background: linear-gradient(180deg, #3a7bc0 0%, #2b6cb0 100%);
+            color: #fff;
+            font-size: 14px;
+            padding: 9px 20px;
+        }
+        .btn-check:hover { background: linear-gradient(180deg, #2b6cb0 0%, #1e4e82 100%); }
+        .btn-check:disabled {
+            cursor: default;
+            opacity: .55;
+            background: #94a9c2;
+            box-shadow: none;
+        }
+
+        /* ── Обратная связь ───────────────────── */
+        .feedback {
+            margin-top: 14px;
+            padding: 13px 16px;
+            border-radius: 11px;
+            font-size: 14px;
+            line-height: 1.55;
+            display: none;
+            animation: fadeSlide .25s ease;
+        }
+        .feedback.show { display: block; }
+        .feedback.correct {
+            background: var(--green-soft);
+            border: 1px solid #bce5c8;
+            color: #22543d;
+        }
+        .feedback.incorrect {
+            background: var(--red-soft);
+            border: 1px solid #f5c2c2;
+            color: #742a2a;
+        }
+
+        /* ── Навигация ────────────────────────── */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 48px 30px;
+            border-top: 1px solid #eef3f9;
+            gap: 14px;
+        }
+        .nav .counter {
+            font-size: 13.5px;
+            color: #7a8ba1;
+            font-weight: 600;
+        }
+
+        /* ── Итоги ────────────────────────────── */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 12px 0 24px;
+        }
+        .summary-card {
+            padding: 20px 16px;
+            border-radius: 14px;
+            text-align: center;
+            background: #f7fafc;
+            border: 1px solid #e6edf5;
+        }
+        .summary-card .num {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+        .summary-card .label {
+            font-size: 12.5px;
+            color: #556a85;
+            margin-top: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .summary-card.easy   .num { color: #276749; }
+        .summary-card.easy   { background: #f0fff4; border-color: #c6f6d5; }
+        .summary-card.medium .num { color: #975a16; }
+        .summary-card.medium { background: #fffaeb; border-color: #fce8b2; }
+        .summary-card.trap   .num { color: #9b2c2c; }
+        .summary-card.trap   { background: #fff5f5; border-color: #fbcaca; }
+
+        .topic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 22px;
+            font-size: 14.5px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        .topic-table th {
+            text-align: left;
+            padding: 11px 16px;
+            background: #eef3f9;
+            font-weight: 700;
+            color: #2d3f5a;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .topic-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #eef3f9;
+        }
+        .topic-table tr:last-child td { border-bottom: none; }
+        .topic-table tr:nth-child(even) td { background: #fbfdff; }
+
+        .topic-table .ok   { color: #276749; font-weight: 700; }
+        .topic-table .warn { color: #975a16; font-weight: 700; }
+        .topic-table .bad  { color: #9b2c2c; font-weight: 700; }
+
+        .method-note {
+            background: linear-gradient(135deg, #f0f7ff 0%, #eaf2ff 100%);
+            border-left: 4px solid var(--blue);
+            padding: 16px 20px;
+            border-radius: 10px;
+            font-size: 14.5px;
+            color: #12304f;
+            line-height: 1.6;
+        }
+        .method-note strong { color: #0b1e33; }
+
+        /* ── Адаптив ──────────────────────────── */
+        @media (max-width: 720px) {
+            body { padding: 12px; }
+            .slide { padding: 26px 22px 22px; }
+            .nav { padding: 18px 22px 24px; flex-wrap: wrap; }
+            .summary-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 23px; }
+            h2 { font-size: 19px; }
+            .topic-table { font-size: 13px; }
+            .topic-table th, .topic-table td { padding: 9px 10px; }
+        }
+
+        /* ── Печать ───────────────────────────── */
+        @media print {
+            body { background: #fff; padding: 0; }
+            .app { box-shadow: none; border-radius: 0; }
+            .nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="slides" id="slidesContainer">
+
+        <!-- ══════════════════════════════════════════
+             СЛАЙД 0 — ВВОДНЫЙ
+             ══════════════════════════════════════════ -->
+        <div class="slide active" data-slide="0">
+            <div class="badge">Пробное занятие · диагностика</div>
+            <h1>ОГЭ по русскому языку: тестовая часть</h1>
+            <p class="subtitle">9 класс · 60 минут · задания 2, 3, 5</p>
+
+            <div class="intro-card">
+                <h3>Как устроено занятие</h3>
+                <ul class="intro-list">
+                    <li>
+                        <span class="ic">📘</span>
+                        <span><strong>Три блока</strong> — по номерам заданий ОГЭ: 2, 3, 5.</span>
+                    </li>
+                    <li>
+                        <span class="ic">📊</span>
+                        <span>В каждом блоке <strong>три задания</strong>: базовое, повышенное и «ловушка».</span>
+                    </li>
+                    <li>
+                        <span class="ic">🖱️</span>
+                        <span>Все варианты <strong>кликабельны</strong>. После проверки — пояснение.</span>
+                    </li>
+                    <li>
+                        <span class="ic">🎯</span>
+                        <span>В конце — <strong>сводка</strong>: где уже уверенно, а где нужна работа.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="method-note">
+                <strong>Для преподавателя:</strong> попросите ученика комментировать выбор вслух. Это важнее, чем просто правильный ответ: так видно, применяет ли он алгоритм или угадывает.
+            </div>
+
+            <div class="nav" style="border-top:none;padding-left:0;padding-right:0;padding-bottom:0;">
+                <span></span>
+                <button class="btn btn-primary" onclick="goToSlide(1)">Начать диагностику →</button>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             СЛАЙД 1 — ЗАДАНИЕ 2: СИНТАКСИС
+             ══════════════════════════════════════════ -->
+        <div class="slide" data-slide="1">
+            <div class="badge">Задание 2 · синтаксис</div>
+            <h2>Грамматическая основа</h2>
+            <p class="subtitle">Укажите варианты, в которых верно определена основа предложения.</p>
+
+            <!-- 2.1 базовый -->
+            <div class="task-block easy" data-topic="Задание 2" data-level="easy">
+                <div class="task-level easy">Уровень 1 · базовый</div>
+                <div class="task-text">
+                    <p><span class="num-tag">(1)</span>Осенний лес стоял тихий и задумчивый.</p>
+                    <p><strong>Верно ли определена грамматическая основа:</strong> <span class="highlight">лес стоял</span>?</p>
+                </div>
+                <div class="options">
+                    <label class="option" data-correct="true">
+                        <input type="radio" name="q1_1" value="yes">
+                        <span class="opt-text">Да, основа определена верно</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q1_1" value="no">
+                        <span class="opt-text">Нет, основа определена неверно</span>
+                    </label>
+                </div>
+                <button class="btn btn-check" onclick="checkTask(this)">Проверить</button>
+                <div class="feedback" data-explain="Подлежащее «лес», сказуемое «стоял» — основа выделена верно. Слова «тихий и задумчивый» — определения."></div>
+            </div>
+
+            <!-- 2.2 повышенный -->
+            <div class="task-block medium" data-topic="Задание 2" data-level="medium">
+                <div class="task-level medium">Уровень 2 · повышенный</div>
+                <div class="task-text">
+                    <p><span class="num-tag">(2)</span>Мой брат был врачом и часто помогал людям.</p>
+                    <p><strong>Какая грамматическая основа в первой части предложения?</strong></p>
+                </div>
+                <div class="options">
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q1_2" value="a">
+                        <span class="opt-text">брат был</span>
+                    </label>
+                    <label class="option" data-correct="true">
+                        <input type="radio" name="q1_2" value="b">
+                        <span class="opt-text">брат был врачом</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q1_2" value="c">
+                        <span class="opt-text">мой брат</span>
+                    </label>
+                </div>
+                <button class="btn btn-check" onclick="checkTask(this)">Проверить</button>
+                <div class="feedback" data-explain="Перед нами составное именное сказуемое: «был врачом». Глагол «был» — связка, «врачом» — именная часть. Нельзя отрывать связку от именной части."></div>
+            </div>
+
+            <!-- 2.3 ловушка -->
+            <div class="task-block trap" data-topic="Задание 2" data-level="trap">
+                <div class="task-level trap">Уровень 3 · ловушка</div>
+                <div class="task-text">
+                    <p><span class="num-tag">(3)</span>Ему хотелось поскорее уехать из этого города.</p>
+                    <p><strong>Какая грамматическая основа?</strong></p>
+                </div>
+                <div class="options">
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q1_3" value="a">
+                        <span class="opt-text">ему хотелось</span>
+                    </label>
+                    <label class="option" data-correct="true">
+                        <input type="radio" name="q1_3" value="b">
+                        <span class="opt-text">хотелось уехать</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q1_3" value="c">
+                        <span class="opt-text">хотелось поскорее уехать</span>
+                    </label>
+                </div>
+                <button class="btn btn-check" onclick="checkTask(this)">Проверить</button>
+                <div class="feedback" data-explain="Это безличное предложение. «Ему» — дополнение (кому?), а не подлежащее. Основа — составное глагольное сказуемое «хотелось уехать». Классическая ловушка: ученики принимают «ему» за подлежащее."></div>
+            </div>
+
+            <div class="nav">
+                <button class="btn btn-secondary" onclick="goToSlide(0)">← Назад</button>
+                <span class="counter">Слайд 2 из 5</span>
+                <button class="btn btn-primary" onclick="goToSlide(2)">Далее →</button>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             СЛАЙД 2 — ЗАДАНИЕ 3: ХАРАКТЕРИСТИКА
+             ══════════════════════════════════════════ -->
+        <div class="slide" data-slide="2">
+            <div class="badge">Задание 3 · синтаксический анализ</div>
+            <h2>Характеристика предложения</h2>
+            <p class="subtitle">Выберите верные утверждения о предложениях.</p>
+
+            <!-- 3.1 базовый -->
+            <div class="task-block easy" data-topic="Задание 3" data-level="easy">
+                <div class="task-level easy">Уровень 1 · базовый</div>
+                <div class="task-text">
+                    <p><span class="num-tag">(1)</span>Наступила осень, и птицы стали собираться в стаи.</p>
+                    <p><strong>Сколько грамматических основ в этом предложении?</strong></p>
+                </div>
+                <div class="options">
+                    <label class="option" data-correct="true">
+                        <input type="radio" name="q2_1" value="a">
+                        <span class="opt-text">Две</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q2_1" value="b">
+                        <span class="opt-text">Одна</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q2_1" value="c">
+                        <span class="opt-text">Три</span>
+                    </label>
+                </div>
+                <button class="btn btn-check" onclick="checkTask(this)">Проверить</button>
+                <div class="feedback" data-explain="Основы: «наступила осень» и «птицы стали собираться». Союз «и» соединяет две части сложносочинённого предложения."></div>
+            </div>
+
+            <!-- 3.2 повышенный -->
+            <div class="task-block medium" data-topic="Задание 3" data-level="medium">
+                <div class="task-level medium">Уровень 2 · повышенный</div>
+                <div class="task-text">
+                    <p><span class="num-tag">(2)</span>Я знал, что он приедет, если не помешает погода.</p>
+                    <p><strong>Какая характеристика верна?</strong></p>
+                </div>
+                <div class="options">
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q2_2" value="a">
+                        <span class="opt-text">Сложносочинённое предложение</span>
+                    </label>
+                    <label class="option" data-correct="true">
+                        <input type="radio" name="q2_2" value="b">
+                        <span class="opt-text">Сложноподчинённое с двумя придаточными</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q2_2" value="c">
+                        <span class="opt-text">Простое, осложнённое однородными сказуемыми</span>
+                    </label>
+                </div>
+                <button class="btn btn-check" onclick="checkTask(this)">Проверить</button>
+                <div class="feedback" data-explain="Главная часть «я знал». Придаточные: «что он приедет» (изъяснительное) и «если не помешает погода» (условное). Это сложноподчинённое предложение с двумя придаточными."></div>
+            </div>
+
+            <!-- 3.3 ловушка -->
+            <div class="task-block trap" data-topic="Задание 3" data-level="trap">
+                <div class="task-level trap">Уровень 3 · ловушка</div>
+                <div class="task-text">
+                    <p><span class="num-tag">(3)</span>Мы гуляли по парку и разговаривали о будущем.</p>
+                    <p><strong>Какая характеристика верна?</strong></p>
+                </div>
+                <div class="options">
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q2_3" value="a">
+                        <span class="opt-text">Сложносочинённое предложение</span>
+                    </label>
+                    <label class="option" data-correct="true">
+                        <input type="radio" name="q2_3" value="b">
+                        <span class="opt-text">Простое, осложнённое однородными сказуемыми</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q2_3" value="c">
+                        <span class="opt-text">Сложное бессоюзное предложение</span>
+                    </label>
+                </div>
+                <button class="btn btn-check" onclick="checkTask(this)">Проверить</button>
+                <div class="feedback" data-explain="Союз «и» соединяет однородные сказуемые «гуляли» и «разговаривали» при одном подлежащем «мы». Это простое предложение, а не сложное. Типичная ловушка: союз «и» автоматически принимают за показатель сложносочинённого предложения."></div>
+            </div>
+
+            <div class="nav">
+                <button class="btn btn-secondary" onclick="goToSlide(1)">← Назад</button>
+                <span class="counter">Слайд 3 из 5</span>
+                <button class="btn btn-primary" onclick="goToSlide(3)">Далее →</button>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             СЛАЙД 3 — ЗАДАНИЕ 5: ПУНКТУАЦИЯ
+             ══════════════════════════════════════════ -->
+        <div class="slide" data-slide="3">
+            <div class="badge">Задание 5 · пунктуационный анализ</div>
+            <h2>Знаки препинания в предложении</h2>
+            <p class="subtitle">Расставьте знаки препинания: укажите все цифры, на месте которых должны стоять запятые (или другой знак).</p>
+
+            <!-- 5.1 базовый -->
+            <div class="task-block easy" data-topic="Задание 5" data-level="easy">
+                <div class="task-level easy">Уровень 1 · базовый</div>
+                <div class="task-text">
+                    <p><strong>Расставьте знаки препинания. Укажите все цифры, на месте которых должны стоять запятые.</strong></p>
+                    <p>Осенний лес (1) стоявший ещё вчера зелёным (2) вдруг пожелтел (3) и стал похож на золотой шатёр.</p>
+                </div>
+                <div class="options">
+                    <label class="option" data-correct="true">
+                        <input type="radio" name="q3_1" value="1,2">
+                        <span class="opt-text">1, 2</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q3_1" value="2,3">
+                        <span class="opt-text">2, 3</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q3_1" value="1,2,3">
+                        <span class="opt-text">1, 2, 3</span>
+                    </label>
+                </div>
+                <button class="btn btn-check" onclick="checkTask(this)">Проверить</button>
+                <div class="feedback" data-explain="Причастный оборот «стоявший ещё вчера зелёным» выделяется запятыми с двух сторон — позиции 1 и 2. На месте 3 запятая не нужна: союз «и» соединяет однородные сказуемые «пожелтел» и «стал похож»."></div>
+            </div>
+
+            <!-- 5.2 повышенный -->
+            <div class="task-block medium" data-topic="Задание 5" data-level="medium">
+                <div class="task-level medium">Уровень 2 · повышенный</div>
+                <div class="task-text">
+                    <p><strong>Расставьте знаки препинания. Укажите все цифры, на месте которых должно стоять двоеточие.</strong></p>
+                    <p>Всё в этом краю радовало глаз (1) и тихая речка (2) и белые берёзы (3) и бескрайние поля.</p>
+                </div>
+                <div class="options">
+                    <label class="option" data-correct="true">
+                        <input type="radio" name="q3_2" value="1">
+                        <span class="opt-text">1</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q3_2" value="1,2">
+                        <span class="opt-text">1, 2</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q3_2" value="1,2,3">
+                        <span class="opt-text">1, 2, 3</span>
+                    </label>
+                </div>
+                <button class="btn btn-check" onclick="checkTask(this)">Проверить</button>
+                <div class="feedback" data-explain="Двоеточие ставится после обобщающего слова «всё» перед однородными членами — позиция 1. На месте 2 и 3 нужны запятые между однородными членами, но не двоеточие."></div>
+            </div>
+
+            <!-- 5.3 ловушка -->
+            <div class="task-block trap" data-topic="Задание 5" data-level="trap">
+                <div class="task-level trap">Уровень 3 · ловушка</div>
+                <div class="task-text">
+                    <p><strong>Расставьте знаки препинания. Укажите все цифры, на месте которых должны стоять запятые.</strong></p>
+                    <p>Он сказал (1) что (2) если погода не улучшится (3) поездку придётся отложить.</p>
+                </div>
+                <div class="options">
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q3_3" value="1,2,3">
+                        <span class="opt-text">1, 2, 3</span>
+                    </label>
+                    <label class="option" data-correct="true">
+                        <input type="radio" name="q3_3" value="1,3">
+                        <span class="opt-text">1, 3</span>
+                    </label>
+                    <label class="option" data-correct="false">
+                        <input type="radio" name="q3_3" value="2,3">
+                        <span class="opt-text">2, 3</span>
+                    </label>
+                </div>
+                <button class="btn btn-check" onclick="checkTask(this)">Проверить</button>
+                <div class="feedback" data-explain="Позиция 1 — запятая перед придаточным «что…». Позиция 3 закрывает придаточное условия «если погода не улучшится». На месте 2 запятая не ставится: союзы «что» и «если» стоят рядом, но «если» можно изъять без перестройки предложения — классическая ловушка задания 5."></div>
+            </div>
+
+            <div class="nav">
+                <button class="btn btn-secondary" onclick="goToSlide(2)">← Назад</button>
+                <span class="counter">Слайд 4 из 5</span>
+                <button class="btn btn-primary" onclick="goToSlide(4)">К результатам →</button>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             СЛАЙД 4 — ИТОГОВАЯ ДИАГНОСТИКА
+             ══════════════════════════════════════════ -->
+        <div class="slide" data-slide="4">
+            <div class="badge">Диагностика завершена</div>
+            <h2>Сводка по пробному занятию</h2>
+            <p class="subtitle">Что уже получается, а над чем предстоит работать.</p>
+
+            <div class="summary-grid">
+                <div class="summary-card easy">
+                    <div class="num" id="scoreEasy">—</div>
+                    <div class="label">Базовый уровень</div>
+                </div>
+                <div class="summary-card medium">
+                    <div class="num" id="scoreMedium">—</div>
+                    <div class="label">Повышенный уровень</div>
+                </div>
+                <div class="summary-card trap">
+                    <div class="num" id="scoreTrap">—</div>
+                    <div class="label">«Ловушки»</div>
+                </div>
+            </div>
+
+            <h3 style="font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:#12304f;margin-bottom:6px;">По темам</h3>
+            <table class="topic-table" id="topicTable">
+                <thead>
+                    <tr><th>Тема</th><th>Результат</th><th>Комментарий</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="method-note" id="methodNote">
+                <strong>Как читать результат:</strong> если базовый уровень пройден, а «ловушки» — нет, значит, правило ученик знает, но не видит типичных экзаменационных подвохов. Если провален и базовый уровень — нужно возвращаться к теории и алгоритму.
+            </div>
+
+            <div class="nav" style="border-top:none;padding-left:0;padding-right:0;padding-bottom:0;margin-top:14px;">
+                <button class="btn btn-secondary" onclick="goToSlide(3)">← Назад</button>
+                <button class="btn btn-primary" onclick="resetAll()">Пройти заново</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    /* ── Состояние ───────────────────────────── */
+    const totalSlides = 5;
+    let currentSlide = 0;
+    const results = {}; // { topic: { easy:{correct,total}, medium:{…}, trap:{…} } }
+
+    /* ── Навигация ───────────────────────────── */
+    function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.querySelector(`[data-slide="${index}"]`).classList.add('active');
+        currentSlide = index;
+        updateProgress();
+        if (index === 4) renderSummary();
+        // Плавный скролл наверх
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+        const pct = (currentSlide / (totalSlides - 1)) * 100;
+        document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    /* ── Проверка задания ────────────────────── */
+    function checkTask(btn) {
+        const block = btn.closest('.task-block');
+        const options = block.querySelectorAll('.option');
+        const feedback = block.querySelector('.feedback');
+        const topic = block.dataset.topic;
+        const level = block.dataset.level;
+
+        let selected = null;
+        options.forEach(opt => {
+            if (opt.querySelector('input').checked) selected = opt;
+        });
+
+        if (!selected) {
+            feedback.className = 'feedback show incorrect';
+            feedback.textContent = 'Сначала выберите один вариант ответа.';
+            return;
+        }
+
+        const isCorrect = selected.dataset.correct === 'true';
+
+        // Подсветка правильного и выбранного (если ошибся)
+        options.forEach(opt => {
+            opt.classList.remove('correct', 'incorrect');
+            if (opt.dataset.correct === 'true') opt.classList.add('correct');
+            else if (opt === selected && !isCorrect) opt.classList.add('incorrect');
+        });
+
+        // Фидбек
+        const explain = feedback.dataset.explain || '';
+        feedback.className = 'feedback show ' + (isCorrect ? 'correct' : 'incorrect');
+        feedback.innerHTML = (isCorrect ? '✅ <strong>Верно.</strong> ' : '❌ <strong>Неверно.</strong> ') + explain;
+
+        // Запись результата — только один раз
+        if (!block.dataset.answered) {
+            block.dataset.answered = 'true';
+            if (!results[topic]) {
+                results[topic] = {
+                    easy:   { correct: 0, total: 0 },
+                    medium: { correct: 0, total: 0 },
+                    trap:   { correct: 0, total: 0 }
+                };
+            }
+            results[topic][level].total += 1;
+            if (isCorrect) results[topic][level].correct += 1;
+        }
+
+        // Блокировка повторного выбора
+        options.forEach(opt => {
+            opt.style.pointerEvents = 'none';
+            opt.querySelector('input').disabled = true;
+        });
+        btn.disabled = true;
+        btn.textContent = 'Проверено';
+    }
+
+    /* ── Итоговая сводка ─────────────────────── */
+    function renderSummary() {
+        let easyC = 0, easyT = 0;
+        let medC = 0, medT = 0;
+        let trapC = 0, trapT = 0;
+
+        Object.values(results).forEach(d => {
+            easyC += d.easy.correct;   easyT += d.easy.total;
+            medC  += d.medium.correct; medT  += d.medium.total;
+            trapC += d.trap.correct;   trapT += d.trap.total;
+        });
+
+        const fmt = (c, t) => t > 0 ? `${c}/${t}` : '—';
+        document.getElementById('scoreEasy').textContent   = fmt(easyC, easyT);
+        document.getElementById('scoreMedium').textContent = fmt(medC, medT);
+        document.getElementById('scoreTrap').textContent   = fmt(trapC, trapT);
+
+        // Таблица по темам
+        const tbody = document.querySelector('#topicTable tbody');
+        tbody.innerHTML = '';
+
+        const topics = ['Задание 2', 'Задание 3', 'Задание 5'];
+        topics.forEach(topic => {
+            const d = results[topic];
+            if (!d || (d.easy.total + d.medium.total + d.trap.total) === 0) {
+                tbody.innerHTML += `<tr>
+                    <td><strong>${topic}</strong></td>
+                    <td class="warn">—</td>
+                    <td>Задание не выполнено</td>
+                </tr>`;
+                return;
+            }
+
+            const totalCorrect = d.easy.correct + d.medium.correct + d.trap.correct;
+            const totalTasks   = d.easy.total + d.medium.total + d.trap.total;
+
+            let statusClass = 'ok';
+            let comment = 'Уверенно';
+            if (totalCorrect <= 1)      { statusClass = 'bad';  comment = 'Нужна системная работа'; }
+            else if (totalCorrect === 2){ statusClass = 'warn'; comment = 'Есть пробелы'; }
+
+            // Тонкая настройка вывода
+            if (d.trap.total > 0 && d.trap.correct === 0 && (d.easy.correct + d.medium.correct) >= 2) {
+                statusClass = 'warn';
+                comment = 'Правило знает, но не видит «ловушек»';
+            }
+            if (d.easy.correct === 0 && d.easy.total > 0) {
+                statusClass = 'bad';
+                comment = 'Пробел уже на базовом уровне';
+            }
+
+            tbody.innerHTML += `<tr>
+                <td><strong>${topic}</strong></td>
+                <td class="${statusClass}">${totalCorrect} / ${totalTasks}</td>
+                <td>${comment}</td>
+            </tr>`;
+        });
+
+        // Методическая заметка
+        const note = document.getElementById('methodNote');
+        const baseOK = (easyC + medC) >= 4;
+        const allDone = (easyT + medT + trapT) === 9;
+
+        if (!allDone) {
+            note.innerHTML = '<strong>Внимание:</strong> не все задания выполнены. Для полной картины пройдите все три блока — иначе выводы будут неполными.';
+        } else if (trapC === 0 && baseOK) {
+            note.innerHTML = '<strong>Вывод:</strong> ученик уверенно решает типовые задания, но «ловушки» пока не распознаёт. На следующих занятиях имеет смысл专门но разбирать типичные экзаменационные подвохи: безличные предложения (задание 2), союз «и» в простом предложении (задание 3), стык союзов и обобщающие слова (задание 5).';
+        } else if (easyC >= 2 && medC <= 1) {
+            note.innerHTML = '<strong>Вывод:</strong> базовые алгоритмы сформированы, но при усложнении задания ученик теряется. Нужна работа над синтаксическим анализом сложных предложений и пунктуационными правилами повышенного уровня.';
+        } else if (easyC <= 1) {
+            note.innerHTML = '<strong>Вывод:</strong> есть существенные пробелы уже на базовом уровне. Рекомендуется начать с повторения теории по грамматической основе, характеристике предложений и пунктуационному анализу — с последующей отработкой алгоритмов.';
+        } else {
+            note.innerHTML = '<strong>Вывод:</strong> результат смешанный. Проанализируйте вместе с учеником, какие именно задания вызвали затруднения: важнее не «сколько правильных», а то, на каком шаге алгоритма происходит сбой.';
+        }
+    }
+
+    /* ── Сброс ───────────────────────────────── */
+    function resetAll() {
+        for (const key in results) delete results[key];
+
+        document.querySelectorAll('.task-block').forEach(block => {
+            delete block.dataset.answered;
+            block.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+                opt.style.pointerEvents = '';
+                const input = opt.querySelector('input');
+                input.checked = false;
+                input.disabled = false;
+            });
+            const fb = block.querySelector('.feedback');
+            fb.className = 'feedback';
+            fb.textContent = '';
+            const btn = block.querySelector('.btn-check');
+            btn.disabled = false;
+            btn.textContent = 'Проверить';
+        });
+
+        // Очистить сводку
+        document.getElementById('scoreEasy').textContent = '—';
+        document.getElementById('scoreMedium').textContent = '—';
+        document.getElementById('scoreTrap').textContent = '—';
+        document.querySelector('#topicTable tbody').innerHTML = '';
+        document.getElementById('methodNote').innerHTML =
+            '<strong>Как читать результат:</strong> если базовый уровень пройден, а «ловушки» — нет, значит, правило ученик знает, но не видит типичных экзаменационных подвохов. Если провален и базовый уровень — нужно возвращаться к теории и алгоритму.';
+
+        goToSlide(0);
+    }
+
+    /* ── Старт ───────────────────────────────── */
+    updateProgress();
+</script>
+</body>
+</html>

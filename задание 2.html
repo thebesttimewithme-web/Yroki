@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОГЭ. Задание 2. Синтаксический анализ</title>
+<style>
+:root{--blue:#1e5eff;--dark:#0f172a;--green:#0f766e;--red:#b91c1c}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:var(--dark);margin:0;line-height:1.55}
+.slide{display:none;max-width:900px;margin:24px auto;background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 18px rgba(15,23,42,.08);min-height:70vh}
+.slide.active{display:block}
+h1{color:#1e3a8a;margin:0 0 10px}
+h2{color:#1e3a8a;border-left:6px solid var(--blue);padding-left:10px;margin:18px 0 10px}
+h3{margin:16px 0 8px}
+.card{border:1px solid #dbe3f0;border-radius:12px;padding:16px;margin:12px 0}
+.rule{background:#eef6ff;border-left:5px solid var(--blue);padding:10px 12px;border-radius:8px;margin:10px 0}
+.warn{background:#fff7ed;border-left:5px solid #f59e0b;padding:10px 12px;border-radius:8px;margin:10px 0}
+.good{background:#ecfdf5;border-left:5px solid var(--green);padding:10px 12px;border-radius:8px;margin:10px 0}
+.bad{background:#fef2f2;border-left:5px solid var(--red);padding:10px 12px;border-radius:8px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid #d7dfeb;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eaf1ff}
+code{background:#eef2f7;padding:1px 4px;border-radius:4px}
+b.hl{background:#fff3bf;padding:0 3px;border-radius:3px}
+.task{border:2px solid #c7d7ff;border-radius:12px;padding:14px;margin:14px 0;background:#f8fbff}
+.task h4{margin:0 0 6px;color:#1e3a8a}
+.instr{font-weight:700;color:#0f766e;margin-bottom:8px}
+.text{background:#fff;border:1px dashed #9db4d8;border-radius:8px;padding:10px;margin:8px 0}
+.opts label{display:block;padding:6px 10px;border:1px solid #d7dfeb;border-radius:8px;margin:5px 0;cursor:pointer;background:#fff}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button.alt{background:#475569}
+.answer{display:none;margin-top:10px;padding:10px;border-radius:8px;background:#f1f5f9;border-left:5px solid #64748b}
+.answer.show{display:block}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.nav button{margin:0}
+.counter{text-align:center;color:#64748b;font-size:14px;margin-top:8px}
+.tag{display:inline-block;background:#e0e7ff;color:#1e3a8a;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px}
+</style>
+</head>
+<body>
+
+<div class="slide active">
+<h1>ОГЭ по русскому языку. Задание 2</h1>
+<div class="card">
+<p><b>Формулировка задания:</b> «Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера этих вариантов».</p>
+<p>В ответе обычно нужно записать <b>два номера</b>. Задание проверяет умение находить грамматические основы, в том числе в сложном предложении.</p>
+<div class="rule"><b>Алгоритм:</b> 1) найди все части сложного предложения; 2) в каждой части определи подлежащее и сказуемое; 3) проверь каждый вариант: нет ли лишнего слова, не пропущено ли слово, не смешаны ли части предложения.</div>
+</div>
+<div class="nav"><button onclick="prev()">Назад</button><button onclick="next()">Далее: грамматическая основа</button></div>
+<div class="counter">Слайд 1 из 9</div>
+</div>
+
+<div class="slide">
+<h2>1. Грамматическая основа</h2>
+<div class="card">
+<p><b>Грамматическая основа</b> — главные члены предложения: подлежащее и сказуемое. Иногда в основе только один главный член.</p>
+<div class="rule"><b>Подлежащее</b> отвечает на вопросы <i>кто? что?</i> и обычно стоит в именительном падеже. <b>Сказуемое</b> — то, что сообщается о подлежащем.</div>
+<p>Местоимения <code>мне, тебе, ему, ей, нам, вам, им</code> <b>не могут быть подлежащими</b>.</p>
+</div>
+<div class="task">
+<h4>Практика 1 <span class="tag">найти грамматическую основу</span></h4>
+<div class="instr">Нужно найти: <b>грамматическую основу</b>.</div>
+<div class="text">Ученикам объяснили новое правило.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="0"> ученикам объяснили</label>
+<label><input type="checkbox" data-ok="0"> ученикам объяснили правило</label>
+<label><input type="checkbox" data-ok="1"> объяснили</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Основа: объяснили.</b><br>Это односоставное неопределённо-личное предложение: лицо, которое объяснило, не названо. «Ученикам» — дополнение, «правило» — дополнение.</div>
+</div>
+<div class="nav"><button onclick="prev()">Назад</button><button onclick="next()">Далее</button></div>
+<div class="counter">Слайд 2 из 9</div>
+</div>
+
+<div class="slide">
+<h2>2. Подлежащее: не всегда одно слово</h2>
+<div class="card">
+<table>
+<tr><th>Способ выражения</th><th>Пример</th><th>Подлежащее</th><th>Основа</th></tr>
+<tr><td>Существительное в И. п.</td><td>Дождь закончился.</td><td><b class="hl">дождь</b></td><td><b class="hl">дождь</b> закончился</td></tr>
+<tr><td>Местоимение</td><td>Они пришли вовремя.</td><td><b class="hl">они</b></td><td><b class="hl">они</b> пришли</td></tr>
+<tr><td>Инфинитив</td><td>Читать — значит думать.</td><td><b class="hl">читать</b></td><td><b class="hl">читать</b> — думать</td></tr>
+<tr><td>Сущ. в И. п. + <code>с</code> + сущ. в Т. п.</td><td>Брат с сестрой шли домой.</td><td><b class="hl">брат с сестрой</b></td><td><b class="hl">брат с сестрой</b> шли</td></tr>
+<tr><td>Числительное + сущ. в Р. п.</td><td>Пять тетрадей лежало на столе.</td><td><b class="hl">пять тетрадей</b></td><td><b class="hl">пять тетрадей</b> лежало</td></tr>
+<tr><td><code>много, мало, несколько, большинство</code> + сущ.</td><td>Большинство учеников пришло.</td><td><b class="hl">большинство учеников</b></td><td><b class="hl">большинство учеников</b> пришло</td></tr>
+<tr><td>Фразеологизм или метафора</td><td>На небе расстилался млечный путь.</td><td><b class="hl">млечный путь</b></td><td><b class="hl">млечный путь</b> расстилался</td></tr>
+</table>
+<div class="rule"><b>Важно:</b> слово в именительном падеже — подлежащее. Например: <i>Двое из нас остались.</i> Подлежащее — <b class="hl">двое</b>; «из нас» — дополнение. Основа: <b class="hl">двое</b> остались.</div>
+<div class="warn"><b>Ловушка:</b> если сказуемое в единственном числе — <i>Брат с сестрой шёл</i>, — подлежащее только <b class="hl">брат</b>. Если во множественном — <i>Брат с сестрой шли</i>, — подлежащее <b class="hl">брат с сестрой</b>.</div>
+<div class="rule"><b>Важно:</b> в сочетаниях <code>многие из нас, некоторые из них, каждый из учеников</code> подлежащее — местоимение (<b class="hl">многие, некоторые, каждый</b>), а <code>из нас, из них, из учеников</code> — дополнение.</div>
+</div>
+<div class="task">
+<h4>Практика 2 <span class="tag">найти грамматическую основу</span></h4>
+<div class="instr">Нужно найти: <b>грамматическую основу</b>.</div>
+<div class="text">Большинство участников конкурса подготовило проекты.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="0"> участники подготовило</label>
+<label><input type="checkbox" data-ok="1"> большинство участников подготовило</label>
+<label><input type="checkbox" data-ok="0"> большинство подготовило проекты</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Большинство участников подготовило.</b><br>Слово «большинство» входит в состав подлежащего. «Проекты» — дополнение.</div>
+</div>
+<div class="task">
+<h4>Практика 3 <span class="tag">найти грамматическую основу</span></h4>
+<div class="instr">Нужно найти: <b>грамматическую основу</b>.</div>
+<div class="text">Мать с дочерью готовили праздничный ужин.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> мать с дочерью готовили</label>
+<label><input type="checkbox" data-ok="0"> мать готовили</label>
+<label><input type="checkbox" data-ok="0"> мать с дочерью готовили ужин</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Мать с дочерью готовили.</b><br>Сказуемое «готовили» стоит во множественном числе, поэтому оба существительных входят в подлежащее. «Ужин» — дополнение.</div>
+</div>
+<div class="nav"><button onclick="prev()">Назад</button><button onclick="next()">Далее</button></div>
+<div class="counter">Слайд 3 из 9</div>
+</div>
+
+<div class="slide">
+<h2>3. Простое глагольное сказуемое</h2>
+<div class="card">
+<p><b>ПГС</b> может быть выражено одним глаголом или несколькими словами, которые вместе образуют одну глагольную форму.</p>
+<table>
+<tr><th>Способ</th><th>Пример</th><th>Сказуемое</th></tr>
+<tr><td>Глагол в любом времени</td><td>Он прочитал книгу.</td><td><b class="hl">прочитал</b></td></tr>
+<tr><td>Будущее время</td><td>Он будет читать.</td><td><b class="hl">будет читать</b></td></tr>
+<tr><td>Повелительное наклонение</td><td>Пусть он читает.</td><td><b class="hl">пусть читает</b></td></tr>
+<tr><td>Условное наклонение</td><td>Он прочитал бы книгу.</td><td><b class="hl">прочитал бы</b></td></tr>
+<tr><td>Инфинитив</td><td>Курить — здоровью вредить.</td><td><b class="hl">вредить</b></td></tr>
+<tr><td>Фразеологизм</td><td>Он бил баклуши.</td><td><b class="hl">бил баклуши</b></td></tr>
+<tr><td>Глагол + модальная частица</td><td>Он чуть не упал.</td><td><b class="hl">чуть не упал</b></td></tr>
+</table>
+<div class="warn"><b>Не путай:</b> <code>будет читать</code> — одно ПГС, а не два сказуемых. Частицы <code>бы, пусть, давай, чуть не, как будто</code> входят в состав сказуемого.</div>
+</div>
+<div class="task">
+<h4>Практика 4 <span class="tag">найти грамматическую основу</span></h4>
+<div class="instr">Нужно найти: <b>грамматическую основу</b>.</div>
+<div class="text">Он хотел бы поехать в Петербург.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> он хотел бы поехать</label>
+<label><input type="checkbox" data-ok="0"> он хотел</label>
+<label><input type="checkbox" data-ok="0"> поехать</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Он хотел бы поехать.</b><br><b class="hl">Хотел бы поехать</b> — составное глагольное сказуемое: модальный глагол «хотел бы» + инфинитив «поехать».</div>
+</div>
+<div class="nav"><button onclick="prev()">Назад</button><button onclick="next()">Далее</button></div>
+<div class="counter">Слайд 4 из 9</div>
+</div>
+
+<div class="slide">
+<h2>4. Составное глагольное сказуемое</h2>
+<div class="card">
+<p><b>СГС</b> = вспомогательный глагол + инфинитив.</p>
+<div class="rule"><b>Типы вспомогательных глаголов:</b><br>— начало, продолжение, конец действия: <i>начал, продолжил, закончил, стал, перестал</i>;<br>— модальные глаголы: <i>хочу, могу, желаю, люблю, ненавижу, намерен, готов, обещаю</i>;<br>— слова <code>можно, нужно, надо, следует</code>.</div>
+<p>Примеры: <i>Я <b class="hl">начал читать</b>. Я <b class="hl">хочу читать</b>. Мне <b class="hl">нужно читать</b>.</i></p>
+<div class="warn"><b>Инфинитив не всегда входит в сказуемое:</b><br>1) действия выполняют разные лица: <i>Они просили её спеть</i> — основа: <b class="hl">они просили</b>;<br>2) инфинитив обозначает цель при глаголе движения: <i>Он пришёл посмотреть фильм</i> — основа: <b class="hl">он пришёл</b>;<br>3) инфинитив относится к существительному: <i>Желание гулять посетило его</i> — основа: <b class="hl">желание посетило</b>.</div>
+</div>
+<div class="task">
+<h4>Практика 5 <span class="tag">найти грамматическую основу</span></h4>
+<div class="instr">Нужно найти: <b>грамматическую основу</b>.</div>
+<div class="text">Родители разрешили детям погулять в парке.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> родители разрешили</label>
+<label><input type="checkbox" data-ok="0"> родители разрешили погулять</label>
+<label><input type="checkbox" data-ok="0"> дети погулять</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Родители разрешили.</b><br>Инфинитив «погулять» относится к детям, а не к родителям: действия выполняют разные лица.</div>
+</div>
+<div class="task">
+<h4>Практика 6 <span class="tag">найти грамматическую основу</span></h4>
+<div class="instr">Нужно найти: <b>грамматическую основу</b>.</div>
+<div class="text">Он вышел встретить гостей.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> он вышел</label>
+<label><input type="checkbox" data-ok="0"> он вышел встретить</label>
+<label><input type="checkbox" data-ok="0"> вышел встретить гостей</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Он вышел.</b><br>«Встретить» — обстоятельство цели: вышел <i>зачем?</i> — чтобы встретить.</div>
+</div>
+<div class="task">
+<h4>Практика 7 <span class="tag">найти составное глагольное сказуемое</span></h4>
+<div class="instr">Нужно найти: <b>составное глагольное сказуемое</b>.</div>
+<div class="text">Я хочу уехать на море.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> хочу уехать</label>
+<label><input type="checkbox" data-ok="0"> хочу</label>
+<label><input type="checkbox" data-ok="0"> уехать на море</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b class="hl">Хочу уехать</b> — составное глагольное сказуемое.<br>«Хочу» — модальный вспомогательный глагол, «уехать» — инфинитив. «На море» — обстоятельство места. Полная грамматическая основа: <b>я хочу уехать</b>.</div>
+</div>
+<div class="nav"><button onclick="prev()">Назад</button><button onclick="next()">Далее</button></div>
+<div class="counter">Слайд 5 из 9</div>
+</div>
+
+<div class="slide">
+<h2>5. Составное именное сказуемое</h2>
+<div class="card">
+<p><b>СИС</b> = глагол-связка + именная часть.</p>
+<table>
+<tr><th>Связка</th><th>Пример</th><th>Сказуемое</th></tr>
+<tr><td><code>быть, стать, становиться, казаться, являться, называться, бывать</code></td><td>Он стал врачом.</td><td><b class="hl">стал врачом</b></td></tr>
+<tr><td>Нулевая связка в настоящем времени</td><td>Он врач.</td><td><b class="hl">врач</b></td></tr>
+<tr><td>Глагол в бытийном значении</td><td>Она была гордой.</td><td><b class="hl">была гордой</b></td></tr>
+<tr><td>Краткое причастие</td><td>Задача решена.</td><td><b class="hl">решена</b></td></tr>
+</table>
+<div class="rule"><b>Глагол в бытийном значении</b> — это глагол, который не называет конкретное действие, а показывает состояние, признак или положение предмета. Чаще всего это глаголы <code>быть, бывать, оказаться, остаться, стать, казаться, являться</code>.<br>Например: <i>Он <b class="hl">был добрым</b></i> — «был» не означает «совершал действие», а связывает подлежащее с признаком «добрым». Поэтому «был добрым» — СИС.</div>
+<div class="warn"><b>Сравни:</b> <i>Он был здесь</i> — ПГС <b class="hl">был</b> (был = находился). <i>Он был умным</i> — СИС <b class="hl">был умным</b>.</div>
+</div>
+<div class="task">
+<h4>Практика 8 <span class="tag">найти составное именное сказуемое</span></h4>
+<div class="instr">Нужно найти: <b>составное именное сказуемое</b>.</div>
+<div class="text">Этот город был основан в восемнадцатом веке.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> был основан</label>
+<label><input type="checkbox" data-ok="0"> был</label>
+<label><input type="checkbox" data-ok="0"> город был</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b class="hl">Был основан</b> — составное именное сказуемое: связка «был» + краткое причастие «основан».<br>Полная грамматическая основа: <b>город был основан</b>.</div>
+</div>
+<div class="task">
+<h4>Практика 9 <span class="tag">найти грамматическую основу</span></h4>
+<div class="instr">Нужно найти: <b>грамматическую основу</b>.</div>
+<div class="text">Язык — это зеркало культуры.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> язык — зеркало</label>
+<label><input type="checkbox" data-ok="0"> язык — это</label>
+<label><input type="checkbox" data-ok="0"> зеркало культуры</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Язык — зеркало.</b><br>Это СИС с нулевой связкой. Слово «это» здесь не входит в грамматическую основу. «Культуры» — дополнение.</div>
+</div>
+<div class="nav"><button onclick="prev()">Назад</button><button onclick="next()">Далее</button></div>
+<div class="counter">Слайд 6 из 9</div>
+</div>
+
+<div class="slide">
+<h2>6. Сложное предложение</h2>
+<div class="card">
+<p>В сложном предложении столько грамматических основ, сколько частей. Нельзя соединять слова из разных частей.</p>
+<div class="rule"><b>Пример:</b> <i>Когда дождь закончился, мы вышли на улицу.</i><br>Основа 1-й части: <b class="hl">дождь закончился</b>.<br>Основа 2-й части: <b class="hl">мы вышли</b>.</div>
+<div class="bad"><b>Типичные неверные варианты:</b> лишнее зависимое слово; неполная основа; слова из разных частей сложного предложения; деепричастие принято за сказуемое.</div>
+</div>
+<div class="task">
+<h4>Практика 10 <span class="tag">найти обе грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>обе грамматические основы</b> сложного предложения.</div>
+<div class="text">Когда солнце село, в доме зажглись лампы.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="0"> солнце село</label>
+<label><input type="checkbox" data-ok="0"> в доме зажглись лампы</label>
+<label><input type="checkbox" data-ok="1"> солнце село, зажглись лампы</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Верны обе грамматические основы: солнце село, зажглись лампы.</b><br>1-я часть: <b>солнце село</b>;<br>2-я часть: <b>зажглись лампы</b> («в доме» — обстоятельство). Вариант 3 объединяет обе основы сложного предложения.</div>
+</div>
+<div class="task">
+<h4>Практика 11 <span class="tag">найти грамматическую основу</span></h4>
+<div class="instr">Нужно найти: <b>грамматическую основу</b>.</div>
+<div class="text">Сидя на подоконнике, кот наблюдал за птицами.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> кот наблюдал</label>
+<label><input type="checkbox" data-ok="0"> сидя наблюдал</label>
+<label><input type="checkbox" data-ok="0"> кот наблюдал за птицами</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Кот наблюдал.</b><br>«Сидя» — деепричастие, оно не может быть сказуемым. «За птицами» — дополнение.</div>
+</div>
+<div class="nav"><button onclick="prev()">Назад</button><button onclick="next()">Далее: банк сложных заданий</button></div>
+<div class="counter">Слайд 7 из 9</div>
+</div>
+
+<div class="slide">
+<h2>Банк сложных заданий</h2>
+<div class="card">
+<p>Ниже — <b>реальные задания ФИПИ</b> из демонстрационного варианта и открытого банка, а также <b>тренировочные задания в формате открытого банка ФИПИ</b>. В каждом задании нужно выбрать все верные варианты.</p>
+</div>
+
+<div class="task">
+<h4>Задание 1. Реальное задание ФИПИ <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Владимир Иванович Даль говорил, что в русском слове «не менее жизни, как и в самом человеке». (2) Этому живому слову Даль посвятил свою деятельность, все свои силы — его истинным призванием стало служение родному русскому слову, нашей национальной культуре.<br>(3) Автор «Толкового словаря живого великорусского языка» достоин того, чтобы мы больше знали о судьбе этого талантливого человека, об истории создания его замечательного словаря. (4) Мы должны научиться черпать из этой удивительной книги то, что поможет нам общаться с родным словом, как с живым человеком.<br>(5) А узнавая, постигая, разгадывая тайны русского слова, мы глубже познаём особенности национального характера, русской культуры, истории России, через общение с живым словом лучше начинаем узнавать себя.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) Владимир Иванович Даль говорил (предложение 1)</label>
+<label><input type="checkbox" data-ok="0"> 2) служение стало (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) автор достоин (предложение 3)</label>
+<label><input type="checkbox" data-ok="0"> 4) мы должны (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) узнавая, постигая, разгадывая тайны (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 13.</b><br>1) «Владимир Иванович Даль говорил» — верно.<br>2) «Служение стало» — неверно: пропущена именная часть сказуемого. Полная основа: «служение стало призванием» (ср. порядок слов: «призванием стало служение»).<br>3) «Автор достоин» — верно, СИС с нулевой связкой.<br>4) «Мы должны» — неполная основа: нужно «мы должны научиться».<br>5) Деепричастия не входят в грамматическую основу; верно: «мы познаём, начинаем узнавать».</div>
+</div>
+
+<div class="task">
+<h4>Задание 2. Реальное задание из открытого банка ФИПИ <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Искусство читать — это искусство чувствовать и мыслить. (2) А научат этому только те книги, в которых есть настоящая жизнь, благородные чувства, страстные идеи и художественные достоинства.<br>(3) «Вкус развивается не на посредственном, а на самом совершенном материале», — утверждал И. Гёте, великий немецкий писатель.<br>(4) Выходит, что прежде всего надо воспитать в себе культуру чтения, приучиться к целенаправленности, к системе в выборе книг.<br>(5) Нельзя, чтобы мимо современного человека прошли великие произведения Бунина и Диккенса, Стендаля и Бальзака, Хемингуэя и Распутина, Достоевского и Шекспира.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="0"> 1) читать — (это) искусство (предложение 1)</label>
+<label><input type="checkbox" data-ok="0"> 2) научат те (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) утверждал И. Гёте (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) выходит (предложение 4)</label>
+<label><input type="checkbox" data-ok="1"> 5) нельзя (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 345.</b><br>1) неверно: это СИС, основа — «искусство — искусство»; инфинитивы «читать», «чувствовать и мыслить» — определения.<br>2) неверно: «те» — определение; основа — «книги научат».<br>3) верно: «утверждал И. Гёте».<br>4) верно: безличная основа «выходит».<br>5) верно: безличная основа «нельзя».</div>
+</div>
+
+<div class="task">
+<h4>Задание 3 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Когда наступила весна, птицы вернулись в родные края. (2) Они стали вить гнёзда. (3) Многие из перелётных птиц возвращаются каждый год. (4) Наблюдать за ними интересно. (5) Учёные продолжают изучать пути миграции.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) наступила весна (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) они стали вить (предложение 2)</label>
+<label><input type="checkbox" data-ok="0"> 3) многие возвращаются каждый год (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) наблюдать интересно (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) учёные продолжают изучать пути (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 124.</b><br>3) лишнее обстоятельство «каждый год»; верно: «многие возвращаются».<br>5) лишнее дополнение «пути»; верно: «учёные продолжают изучать».</div>
+</div>
+
+<div class="task">
+<h4>Задание 4 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Книга остаётся важным источником знаний. (2) Чтение развивает воображение и учит мыслить. (3) Некоторые из современных подростков предпочитают аудиокниги. (4) Им нравится слушать истории. (5) Однако печатная книга не утратила своего значения.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) книга остаётся источником (предложение 1)</label>
+<label><input type="checkbox" data-ok="0"> 2) чтение развивает воображение (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) некоторые предпочитают (предложение 3)</label>
+<label><input type="checkbox" data-ok="0"> 4) им нравится слушать (предложение 4)</label>
+<label><input type="checkbox" data-ok="1"> 5) книга не утратила (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 135.</b><br>2) «воображение» — дополнение; верно: «чтение развивает».<br>3) подлежащее — «некоторые»; «из современных подростков» — дополнение.<br>4) «им» не может быть подлежащим; это односоставное безличное предложение: «нравится слушать».</div>
+</div>
+
+<div class="task">
+<h4>Задание 5 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) В музее хранятся редкие рукописи. (2) Посетители могут увидеть древние карты. (3) Экскурсовод рассказал об истории здания. (4) Здание было построено в девятнадцатом веке. (5) Многие из экспонатов привлекают внимание детей.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) хранятся рукописи (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) посетители могут увидеть (предложение 2)</label>
+<label><input type="checkbox" data-ok="0"> 3) экскурсовод рассказал об истории (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) здание было построено (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) многие из экспонатов привлекают внимание детей (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 124.</b><br>3) «об истории» — дополнение; верно: «экскурсовод рассказал».<br>5) «внимание детей» — дополнение; верно: «многие привлекают».</div>
+</div>
+
+<div class="task">
+<h4>Задание 6 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Если человек любит своё дело, он добивается успеха. (2) Ему приходится много работать. (3) Труд помогает развивать способности. (4) Некоторые из известных людей начинали с малого. (5) Их путь к цели был трудным.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) человек любит (предложение 1)</label>
+<label><input type="checkbox" data-ok="0"> 2) ему приходится работать (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) труд помогает развивать (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) некоторые начинали (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) их путь был трудным (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 134.</b><br>2) «ему» — не подлежащее; односоставная безличная основа: «приходится работать».<br>4) подлежащее — «некоторые»; «из известных людей» — дополнение.<br>5) «их» — определение, не подлежащее; верно: «путь был трудным».</div>
+</div>
+
+<div class="task">
+<h4>Задание 7 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Когда закончился дождь, над городом появилась радуга. (2) Дети выбежали во двор. (3) Им хотелось рассмотреть её. (4) Радуга казалась удивительной. (5) Мать с ребёнком стояли у окна.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) дождь закончился (предложение 1)</label>
+<label><input type="checkbox" data-ok="0"> 2) дети выбежали во двор (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) хотелось рассмотреть (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) радуга казалась удивительной (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) мать стояли (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 134.</b><br>2) «во двор» — обстоятельство; верно: «дети выбежали».<br>5) сказуемое «стояли» стоит во множественном числе, поэтому верно: «мать с ребёнком стояли».</div>
+</div>
+
+<div class="task">
+<h4>Задание 8 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Учёные изучают климат планеты. (2) Они собирают данные со всего мира. (3) Чтобы предсказать изменения, необходимо анализировать множество факторов. (4) Некоторые из прогнозов вызывают споры. (5) Важно понимать последствия изменений.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) учёные изучают (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) они собирают (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) необходимо анализировать (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) некоторые вызывают (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) важно понимать последствия (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 1234.</b><br>4) верно: подлежащее — «некоторые», сказуемое — «вызывают»; «из прогнозов» и «споры» — дополнения.<br>5) «последствия» — дополнение; верно: «важно понимать».</div>
+</div>
+
+<div class="task">
+<h4>Задание 9 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Художник работал в мастерской. (2) Он хотел написать портрет матери. (3) Картина была закончена к вечеру. (4) Зрители восхищались работой мастера. (5) Многие из них просили показать другие полотна.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) художник работал (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) он хотел написать (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) картина была закончена (предложение 3)</label>
+<label><input type="checkbox" data-ok="0"> 4) зрители восхищались работой (предложение 4)</label>
+<label><input type="checkbox" data-ok="1"> 5) многие просили показать (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 1235.</b><br>4) «работой» — дополнение; верно: «зрители восхищались».<br>5) подлежащее — «многие»; «из них» — дополнение; «показать» — часть СГС: «многие просили показать».</div>
+</div>
+
+<div class="task">
+<h4>Задание 10 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Когда учитель вошёл в класс, ученики замолчали. (2) Он начал объяснять новую тему. (3) Ребятам было интересно слушать. (4) Некоторые из них задавали вопросы. (5) Урок прошёл успешно.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) учитель вошёл (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) он начал объяснять (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) было интересно слушать (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) некоторые задавали (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) урок прошёл успешно (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 1234.</b><br>4) подлежащее — «некоторые»; «из них» — дополнение.<br>5) «успешно» — обстоятельство; верно: «урок прошёл».</div>
+</div>
+
+<div class="task">
+<h4>Задание 11 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) В лесу росли высокие сосны. (2) Под ними прятались грибы. (3) Дети отправились собирать ягоды. (4) Им нравилось бывать на природе. (5) Многие из грибов оказались съедобными.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) росли сосны (предложение 1)</label>
+<label><input type="checkbox" data-ok="0"> 2) под ними прятались грибы (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) дети отправились собирать (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) нравилось бывать (предложение 4)</label>
+<label><input type="checkbox" data-ok="1"> 5) многие оказались съедобными (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 1345.</b><br>2) «под ними» — обстоятельство; верно: «прятались грибы».</div>
+</div>
+
+<div class="task">
+<h4>Задание 12 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Музыка способна передавать чувства. (2) Она помогает человеку выразить радость или грусть. (3) Некоторые из мелодий запоминаются надолго. (4) Слушать хорошую музыку приятно. (5) Музыканты продолжают создавать новые произведения.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) музыка способна передавать (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) она помогает (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) некоторые запоминаются (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) слушать приятно (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) музыканты продолжают создавать произведения (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 1234.</b><br>2) верно: «она помогает». Инфинитив «выразить» относится к «человеку», а не к «она»: действия выполняют разные лица, поэтому «выразить» не входит в сказуемое.<br>5) «произведения» — дополнение; верно: «музыканты продолжают создавать».</div>
+</div>
+
+<div class="task">
+<h4>Задание 13 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Если хочешь понять человека, необходимо внимательно его слушать. (2) Не перебивай собеседника. (3) Умение слушать ценится очень высоко. (4) Некоторые из людей умеют слышать не только слова. (5) Им важно замечать эмоции.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) необходимо слушать (предложение 1)</label>
+<label><input type="checkbox" data-ok="0"> 2) не перебивай собеседника (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) умение ценится (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) некоторые умеют слышать (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) им важно замечать (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 134.</b><br>2) «собеседника» — дополнение; верно: «не перебивай».<br>5) «им» — не подлежащее; верно: «важно замечать».</div>
+</div>
+
+<div class="task">
+<h4>Задание 14 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Наука открывает человеку новые возможности. (2) Учёные стремятся понять законы природы. (3) Для этого им приходится проводить сложные эксперименты. (4) Многие из открытий меняют жизнь людей. (5) Наука должна служить обществу.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) наука открывает (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) учёные стремятся понять (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) приходится проводить (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) многие меняют (предложение 4)</label>
+<label><input type="checkbox" data-ok="1"> 5) наука должна служить (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 12345.</b> Все основы выделены верно.</div>
+</div>
+
+<div class="task">
+<h4>Задание 15 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Когда закончилась экскурсия, туристы отправились в кафе. (2) Им предложили попробовать местные блюда. (3) Некоторые из туристов отказались. (4) Им хотелось отдохнуть. (5) Гид продолжал рассказывать о городе.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) экскурсия закончилась (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) предложили попробовать (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) некоторые отказались (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) хотелось отдохнуть (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) гид продолжал рассказывать о городе (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 1234.</b><br>5) «о городе» — дополнение; верно: «гид продолжал рассказывать».</div>
+</div>
+
+<div class="task">
+<h4>Задание 16 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) В древности люди наблюдали за звёздами. (2) Они хотели понять устройство мира. (3) Астрономия стала одной из первых наук. (4) Некоторые из открытий древних учёных используются до сих пор. (5) Изучать космос интересно.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) люди наблюдали (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) они хотели понять (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) астрономия стала наукой (предложение 3)</label>
+<label><input type="checkbox" data-ok="0"> 4) некоторые используются до сих пор (предложение 4)</label>
+<label><input type="checkbox" data-ok="1"> 5) изучать интересно (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 1235.</b><br>4) «до сих пор» — обстоятельство; верно: «некоторые используются».</div>
+</div>
+
+<div class="task">
+<h4>Задание 17 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Спорт закаляет характер. (2) Он учит человека преодолевать трудности. (3) Тренер должен поддерживать учеников. (4) Им важно верить в свои силы. (5) Многие из спортсменов достигают высоких результатов.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) спорт закаляет (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) он учит преодолевать (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) тренер должен поддерживать (предложение 3)</label>
+<label><input type="checkbox" data-ok="0"> 4) им важно верить (предложение 4)</label>
+<label><input type="checkbox" data-ok="1"> 5) многие достигают (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 1235.</b><br>4) «им» — не подлежащее; верно: «важно верить».</div>
+</div>
+
+<div class="task">
+<h4>Задание 18 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Когда наступили каникулы, школьники разъехались по домам. (2) Некоторые из них уехали к бабушкам. (3) Им хотелось отдохнуть от учёбы. (4) Родители радовались встрече. (5) Лето обещало быть солнечным.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) каникулы наступили (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) некоторые уехали (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) хотелось отдохнуть (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) родители радовались (предложение 4)</label>
+<label><input type="checkbox" data-ok="1"> 5) лето обещало быть солнечным (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 12345.</b> Все варианты верны.<br>5) «обещало быть солнечным» — СГС: «обещало» выражает предположение о признаке, а инфинитив «быть солнечным» относится к тому же подлежащему «лето».</div>
+</div>
+
+<div class="task">
+<h4>Задание 19 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) Человек должен беречь природу. (2) Ему необходимо понимать её ценность. (3) Некоторые из экологических проблем решаются совместными усилиями. (4) Важно участвовать в уборке территорий. (5) Природа благодарит тех, кто заботится о ней.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) человек должен беречь (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) необходимо понимать (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) некоторые решаются (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) важно участвовать (предложение 4)</label>
+<label><input type="checkbox" data-ok="0"> 5) природа благодарит тех (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 1234.</b><br>5) «тех» — дополнение; в придаточной части основа: «кто заботится».</div>
+</div>
+
+<div class="task">
+<h4>Задание 20 <span class="tag">найти верно определённые грамматические основы</span></h4>
+<div class="instr">Нужно найти: <b>все верно определённые грамматические основы</b>.</div>
+<div class="text">(1) В библиотеке царила тишина. (2) Читатели изучали книги. (3) Библиотекарь помогала найти нужный источник. (4) Некоторые из посетителей работали за компьютерами. (5) Им было удобно готовиться к экзаменам.</div>
+<div class="opts">
+<label><input type="checkbox" data-ok="1"> 1) царила тишина (предложение 1)</label>
+<label><input type="checkbox" data-ok="1"> 2) читатели изучали (предложение 2)</label>
+<label><input type="checkbox" data-ok="1"> 3) библиотекарь помогала найти (предложение 3)</label>
+<label><input type="checkbox" data-ok="1"> 4) некоторые работали (предложение 4)</label>
+<label><input type="checkbox" data-ok="1"> 5) было удобно готовиться (предложение 5)</label>
+</div>
+<button onclick="check(this)">Проверить</button><button class="alt" onclick="toggleAnswer(this)">Ответ и разбор</button>
+<div class="answer"><b>Ответ: 12345.</b> Все основы определены верно.</div>
+</div>
+
+<div class="nav"><button onclick="prev()">Назад</button><button onclick="next()">Далее</button></div>
+<div class="counter">Слайд 8 из 9</div>
+</div>
+
+<div class="slide">
+<h2>Мини-чек перед экзаменом</h2>
+<div class="card">
+<ul>
+<li>Найди все части сложного предложения и все основы.</li>
+<li>Проверь, нет ли в варианте лишнего дополнения или обстоятельства.</li>
+<li>Проверь, не пропущена ли часть составного сказуемого.</li>
+<li>Помни: деепричастие не бывает сказуемым.</li>
+<li>«Мне, ему, им» не бывают подлежащими.</li>
+<li>В сочетаниях «многие из нас, некоторые из них» подлежащее — местоимение, а «из …» — дополнение.</li>
+<li>Инфинитив входит в СГС, только если действие выполняет то же лицо, что и подлежащее.</li>
+<li>Не соединяй слова из разных частей сложного предложения.</li>
+</ul>
+</div>
+<div class="nav"><button onclick="prev()">Назад</button><button onclick="go(0)">В начало</button></div>
+<div class="counter">Слайд 9 из 9</div>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+function show(n){slides[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');window.scrollTo(0,0);}
+function next(){show(i+1)}function prev(){show(i-1)}function go(n){show(n)}
+function check(btn){
+  const box=btn.closest('.task');
+  const boxes=[...box.querySelectorAll('input')];
+  const chosen=boxes.filter(b=>b.checked).map(b=>boxes.indexOf(b));
+  const correct=boxes.map((b,i)=>b.dataset.ok==='1'?i:null).filter(x=>x!==null);
+  const ok=chosen.length===correct.length&&chosen.every(x=>correct.includes(x));
+  let msg=box.querySelector('.result');
+  if(!msg){msg=document.createElement('div');msg.className='result';box.appendChild(msg);}
+  msg.style.marginTop='10px';msg.style.fontWeight='700';
+  msg.textContent=ok?'Верно!':'Пока неверно. Проверь количество основ и состав сказуемого.';
+  msg.style.color=ok?'#0f766e':'#b91c1c';
+}
+function toggleAnswer(btn){btn.closest('.task').querySelector('.answer').classList.toggle('show');}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();});
+</script>
+</body>
+</html>

@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОГЭ. Задание 3. Простое предложение (интерактив)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: #f4f1ea; color: #2c2c2c; line-height: 1.6; padding: 20px; display: flex; justify-content: center; min-height: 100vh; }
+        .slide-container { max-width: 1000px; width: 100%; background: #fffcf8; border-radius: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.08); padding: 40px 45px; }
+        .slide { display: none; }
+        .slide.active { display: block; animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.2rem; margin-bottom: 10px; color: #1e3a5f; }
+        h2 { font-size: 1.6rem; margin: 25px 0 15px; color: #1e3a5f; border-bottom: 3px solid #e8b84b; padding-bottom: 6px; }
+        .subtitle { color: #666; font-size: 1.1rem; margin-bottom: 30px; }
+        .theory-block { background: #eef5fb; border-left: 6px solid #2a7ab0; padding: 18px 22px; border-radius: 0 14px 14px 0; margin: 20px 0; }
+        .theory-block p { margin: 8px 0; }
+        .theory-block ul { margin: 8px 0 8px 20px; }
+        .theory-block li { margin: 4px 0; }
+        .compact-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.95rem; }
+        .compact-table th, .compact-table td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; vertical-align: top; }
+        .compact-table th { background: #dbeafe; font-weight: 600; color: #1e3a5f; }
+        .compact-table tr:nth-child(even) { background: #f8fafc; }
+        .practice-block { background: #fdf6e3; border-radius: 16px; padding: 22px 25px; margin: 25px 0; }
+        .practice-block h4 { color: #8a6d1f; margin-bottom: 12px; font-size: 1.1rem; }
+        .task-item { margin: 18px 0; padding-left: 8px; border-bottom: 1px dashed #e2ddd4; padding-bottom: 14px; }
+        .task-item:last-child { border-bottom: none; }
+        .task-item .num { display: inline-block; background: #e8b84b; color: #1e3a5f; font-weight: 700; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; margin-right: 8px; font-size: 0.9rem; }
+        .task-item strong { color: #1e3a5f; }
+        .options { margin-left: 38px; margin-top: 6px; }
+        .options label { display: block; margin: 4px 0; cursor: pointer; }
+        .options input[type="checkbox"], .options input[type="radio"] { margin-right: 6px; transform: scale(1.1); }
+        .check-btn { background: #2a7ab0; color: #fff; border: none; padding: 7px 18px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 10px; margin-left: 38px; transition: 0.2s; }
+        .check-btn:hover { background: #1e5a80; }
+        .result { margin-left: 38px; margin-top: 8px; padding: 8px 12px; border-radius: 8px; font-size: 0.92rem; display: none; }
+        .result.show { display: block; }
+        .result.correct { background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+        .result.incorrect { background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+        .result .correct-answer { font-weight: 700; }
+        .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 35px; padding-top: 20px; border-top: 2px solid #e2ddd4; }
+        .nav button { background: #1e3a5f; color: white; border: none; padding: 12px 28px; border-radius: 40px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .nav button:hover { background: #2a5a7a; }
+        .nav button:disabled { background: #ccc; cursor: default; }
+        .slide-counter { font-size: 0.95rem; color: #888; }
+        .badge { display: inline-block; background: #e8b84b; color: #1e3a5f; padding: 4px 14px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; }
+        .note { background: #fff3cd; border-radius: 10px; padding: 12px 18px; font-size: 0.92rem; margin: 15px 0; border-left: 4px solid #e8b84b; }
+        .text-source { background: #f1f5f9; padding: 16px 20px; border-radius: 12px; margin: 15px 0; font-size: 0.95rem; }
+        .text-source p { margin: 6px 0; }
+        .homework-block { background: #e8f4f8; border-left: 6px solid #2a7ab0; padding: 18px 22px; border-radius: 0 14px 14px 0; margin: 20px 0; }
+        .open-input { width: calc(100% - 40px); margin: 8px 0 0 38px; padding: 10px 14px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; font-family: inherit; resize: vertical; min-height: 44px; transition: 0.2s; }
+        .open-input:focus { outline: none; border-color: #2a7ab0; box-shadow: 0 0 0 3px rgba(42,122,176,0.15); }
+        .open-answer { display: none; margin: 10px 0 0 38px; padding: 10px 14px; background: #d4edda; color: #155724; border-left: 4px solid #28a745; border-radius: 8px; font-size: 0.92rem; }
+        .open-answer.show { display: block; }
+        .prompt { margin: 6px 0 0 38px; font-size: 0.92rem; color: #555; font-style: italic; }
+        @media (max-width: 600px) { .slide-container { padding: 25px 18px; } h1 { font-size: 1.6rem; } h2 { font-size: 1.3rem; } .open-input { margin-left: 0; width: 100%; } .open-answer { margin-left: 0; } .prompt { margin-left: 0; } }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+
+<!-- СЛАЙД 1: Повторение задания 2 — грамматическая основа -->
+<div class="slide active">
+    <span class="badge">Разминка · 10–12 минут</span>
+    <h1>Повторение: задание 2</h1>
+    <p class="subtitle">Грамматическая основа. В каждом тексте выбери варианты, в которых <strong>верно</strong> определена основа. Затем нажми «Проверить».</p>
+
+    <div class="task-item" data-correct="1,3,4">
+        <p><span class="num">1</span> <strong>Текст 1.</strong> (1) Наступило утро. (2) Рыбаки вышли на берег и приготовили снасти. (3) Вода в озере была холодной. (4) В камышах что-то плескалось. (5) Никто не нарушал утренней тишины.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) наступило утро (предложение 1)</label>
+            <label><input type="checkbox" value="2"> 2) рыбаки вышли на берег (предложение 2)</label>
+            <label><input type="checkbox" value="3"> 3) вода была холодной (предложение 3)</label>
+            <label><input type="checkbox" value="4"> 4) что-то плескалось (предложение 4)</label>
+            <label><input type="checkbox" value="5"> 5) никто не нарушал тишины (предложение 5)</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 1, 3, 4. (2) «на берег» — обстоятельство, основа «рыбаки вышли и приготовили». (5) «тишины» — дополнение, основа «никто не нарушал».</div>
+    </div>
+
+    <div class="task-item" data-correct="1,2,5">
+        <p><span class="num">2</span> <strong>Текст 2.</strong> (1) Осенью в лесу особенно красиво. (2) Листья, сорванные ветром, кружатся в воздухе. (3) Пахнет грибами и сырой землёй. (4) Тропинка выводит на поляну, освещённую солнцем. (5) Хочется остановиться и слушать тишину.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) красиво (предложение 1)</label>
+            <label><input type="checkbox" value="2"> 2) листья кружатся (предложение 2)</label>
+            <label><input type="checkbox" value="3"> 3) пахнет грибами (предложение 3)</label>
+            <label><input type="checkbox" value="4"> 4) тропинка выводит на поляну (предложение 4)</label>
+            <label><input type="checkbox" value="5"> 5) хочется остановиться и слушать (предложение 5)</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 1, 2, 5. (3) «грибами» — дополнение, основа «пахнет». (4) «на поляну» — обстоятельство, основа «тропинка выводит».</div>
+    </div>
+
+    <div class="task-item" data-correct="1,3,4">
+        <p><span class="num">3</span> <strong>Текст 3.</strong> (1) Уже совсем стемнело. (2) Ребята быстро собрали палатку и развели костёр. (3) Воздух был свеж и прозрачен. (4) Вокруг стояла тишина, только где-то вдалеке потрескивали сучья. (5) Никто не хотел уходить.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) стемнело (предложение 1)</label>
+            <label><input type="checkbox" value="2"> 2) ребята собрали палатку (предложение 2)</label>
+            <label><input type="checkbox" value="3"> 3) воздух был свеж и прозрачен (предложение 3)</label>
+            <label><input type="checkbox" value="4"> 4) стояла тишина (предложение 4)</label>
+            <label><input type="checkbox" value="5"> 5) никто хотел уходить (предложение 5)</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 1, 3, 4. (2) «палатку» — дополнение, основа «ребята собрали и развели». (5) частица «не» входит в сказуемое: «никто не хотел уходить».</div>
+    </div>
+
+    <div class="task-item" data-correct="3,4,5">
+        <p><span class="num">4</span> <strong>Текст 4.</strong> (1) Зимний лес. (2) Деревья стоят в снежных шапках. (3) Тихо и морозно. (4) Где-то стучит дятел. (5) Снег, упавший с ветки, рассыпается серебряной пылью.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) зимний лес (предложение 1)</label>
+            <label><input type="checkbox" value="2"> 2) деревья стоят в шапках (предложение 2)</label>
+            <label><input type="checkbox" value="3"> 3) тихо и морозно (предложение 3)</label>
+            <label><input type="checkbox" value="4"> 4) стучит дятел (предложение 4)</label>
+            <label><input type="checkbox" value="5"> 5) снег рассыпается (предложение 5)</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 3, 4, 5. (1) «зимний» — определение, основа «лес». (2) «в шапках» — обстоятельство, основа «деревья стоят».</div>
+    </div>
+
+    <div class="task-item" data-correct="1,4,5">
+        <p><span class="num">5</span> <strong>Текст 5.</strong> (1) Вдали показался всадник. (2) Конь его тяжело дышал. (3) Наездник внимательно осматривал окрестности. (4) Внезапно он остановился и прислушался. (5) Где-то вдалеке раздавался протяжный вой.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) показался всадник (предложение 1)</label>
+            <label><input type="checkbox" value="2"> 2) конь тяжело дышал (предложение 2)</label>
+            <label><input type="checkbox" value="3"> 3) наездник осматривал окрестности (предложение 3)</label>
+            <label><input type="checkbox" value="4"> 4) он остановился и прислушался (предложение 4)</label>
+            <label><input type="checkbox" value="5"> 5) раздавался вой (предложение 5)</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 1, 4, 5. (2) «тяжело» — обстоятельство, основа «конь дышал». (3) «окрестности» — дополнение, основа «наездник осматривал».</div>
+    </div>
+
+    <div class="nav">
+        <button disabled>← Назад</button>
+        <span class="slide-counter">Слайд 1 из 9</span>
+        <button onclick="nextSlide()">Вперёд →</button>
+    </div>
+</div>
+
+<!-- СЛАЙД 2: Теория Блок 1 -->
+<div class="slide">
+    <span class="badge">Теория · Блок 1</span>
+    <h2>Характеристика простого предложения</h2>
+    <p>Задание 3 проверяет, умеешь ли ты <strong>узнавать</strong> характеристики предложения. Не нужно разбирать всё подряд — нужно видеть <strong>ключевые признаки</strong>.</p>
+
+    <div class="theory-block">
+        <p><strong>1. По количеству грамматических основ</strong></p>
+        <ul>
+            <li><strong>Простое</strong> — одна основа: <em>Стемнело. Мальчик читает.</em></li>
+            <li><strong>Сложное</strong> — две и более основ: <em>Стемнело, и мальчик зажёг лампу.</em></li>
+        </ul>
+        <p><strong>2. По составу основы</strong></p>
+        <ul>
+            <li><strong>Двусоставное</strong> — есть и подлежащее, и сказуемое: <em>Дождь стучит по крыше.</em></li>
+            <li><strong>Односоставное</strong> — только один главный член (подлежащее или сказуемое).</li>
+        </ul>
+        <p><strong>3. По наличию второстепенных членов</strong></p>
+        <ul>
+            <li><strong>Распространённое</strong> — есть второстепенные члены: <em>Ветер гонит листья.</em></li>
+            <li><strong>Нераспространённое</strong> — только основа: <em>Ветер дует.</em></li>
+        </ul>
+        <p><strong>4. По полноте</strong></p>
+        <ul>
+            <li><strong>Полное</strong> — все члены на месте.</li>
+            <li><strong>Неполное</strong> — пропущен член, который легко восстановить из контекста: <em>«Кто пришёл?» — «Брат».</em> (пропущено «пришёл»)</li>
+        </ul>
+        <p><strong>5. По цели высказывания и интонации</strong></p>
+        <ul>
+            <li>Повествовательное / вопросительное / побудительное.</li>
+            <li>Восклицательное / невосклицательное.</li>
+        </ul>
+    </div>
+
+    <table class="compact-table">
+        <tr><th>Признак</th><th>Что проверить</th><th>Пример-ловушка</th></tr>
+        <tr><td>Простое / сложное</td><td>Сколько основ?</td><td>«Солнце село и стало прохладно» — две основы, сложное.</td></tr>
+        <tr><td>Двусоставное / односоставное</td><td>Есть ли оба главных члена?</td><td>«Мне не спится» — односоставное (безличное).</td></tr>
+        <tr><td>Полное / неполное</td><td>Все ли члены на месте?</td><td>«За окном — сад» — неполное (пропущено «находится»).</td></tr>
+    </table>
+
+    <div class="nav">
+        <button onclick="prevSlide()">← Назад</button>
+        <span class="slide-counter">Слайд 2 из 9</span>
+        <button onclick="nextSlide()">Вперёд →</button>
+    </div>
+</div>
+
+<!-- СЛАЙД 3: Практика к Блоку 1 -->
+<div class="slide">
+    <span class="badge">Практика · Блок 1</span>
+    <h2>Характеристика предложения: 10 упражнений</h2>
+    <p>Выбери верные утверждения и нажми «Проверить».</p>
+
+    <div class="task-item" data-correct="A">
+        <p><span class="num">1</span> <em>Над рекой повис густой туман.</em></p>
+        <div class="options">
+            <label><input type="radio" name="q1" value="A"> А) простое, двусоставное, распространённое</label>
+            <label><input type="radio" name="q1" value="B"> Б) простое, односоставное, нераспространённое</label>
+            <label><input type="radio" name="q1" value="C"> В) сложное, двусоставное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А. Основа «туман повис», есть второстепенные члены.</div>
+    </div>
+    <div class="task-item" data-correct="B">
+        <p><span class="num">2</span> <em>Мне не хотелось уходить.</em></p>
+        <div class="options">
+            <label><input type="radio" name="q2" value="A"> А) двусоставное</label>
+            <label><input type="radio" name="q2" value="B"> Б) односоставное безличное</label>
+            <label><input type="radio" name="q2" value="C"> В) неполное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б. Сказуемое «не хотелось» — безличное.</div>
+    </div>
+    <div class="task-item" data-correct="A,C">
+        <p><span class="num">3</span> <em>«Куда идёшь?» — «В библиотеку».</em></p>
+        <div class="options">
+            <label><input type="checkbox" value="A"> А) второе предложение — неполное</label>
+            <label><input type="checkbox" value="B"> Б) второе предложение — односоставное назывное</label>
+            <label><input type="checkbox" value="C"> В) первое предложение — двусоставное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А, В. «В библиотеку» — неполное; «Куда идёшь?» — двусоставное.</div>
+    </div>
+    <div class="task-item" data-correct="A,C">
+        <p><span class="num">4</span> <em>Тишина. Только где-то скрипнула дверь.</em></p>
+        <div class="options">
+            <label><input type="checkbox" value="A"> А) первое предложение — односоставное назывное</label>
+            <label><input type="checkbox" value="B"> Б) первое предложение — двусоставное</label>
+            <label><input type="checkbox" value="C"> В) второе предложение — простое</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А, В. «Тишина» — назывное; «Скрипнула дверь» — простое двусоставное.</div>
+    </div>
+    <div class="task-item" data-correct="B,C">
+        <p><span class="num">5</span> <em>Вдали что-то грохотало и перекатывалось.</em></p>
+        <div class="options">
+            <label><input type="checkbox" value="A"> А) простое, двусоставное</label>
+            <label><input type="checkbox" value="B"> Б) простое, односоставное безличное</label>
+            <label><input type="checkbox" value="C"> В) осложнено однородными сказуемыми</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б, В.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">6</span> <em>Утро. Над рекой клубится туман.</em></p>
+        <div class="options">
+            <label><input type="radio" name="q6" value="A"> А) первое — назывное, второе — двусоставное</label>
+            <label><input type="radio" name="q6" value="B"> Б) оба — двусоставные</label>
+            <label><input type="radio" name="q6" value="C"> В) первое — безличное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="B">
+        <p><span class="num">7</span> <em>Мне подарили книгу.</em></p>
+        <div class="options">
+            <label><input type="radio" name="q7" value="A"> А) двусоставное</label>
+            <label><input type="radio" name="q7" value="B"> Б) односоставное неопределённо-личное</label>
+            <label><input type="radio" name="q7" value="C"> В) односоставное безличное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">8</span> <em>В комнате было душно.</em></p>
+        <div class="options">
+            <label><input type="radio" name="q8" value="A"> А) односоставное безличное</label>
+            <label><input type="radio" name="q8" value="B"> Б) двусоставное</label>
+            <label><input type="radio" name="q8" value="C"> В) назывное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="A,B">
+        <p><span class="num">9</span> <em>«Ты придёшь?» — «Обязательно».</em></p>
+        <div class="options">
+            <label><input type="checkbox" value="A"> А) первое — двусоставное</label>
+            <label><input type="checkbox" value="B"> Б) второе — неполное</label>
+            <label><input type="checkbox" value="C"> В) второе — односоставное безличное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А, Б.</div>
+    </div>
+    <div class="task-item" data-correct="B">
+        <p><span class="num">10</span> <em>Ветер стих, и наступила тишина.</em></p>
+        <div class="options">
+            <label><input type="radio" name="q10" value="A"> А) простое, осложнённое</label>
+            <label><input type="radio" name="q10" value="B"> Б) сложное, две основы</label>
+            <label><input type="radio" name="q10" value="C"> В) односоставное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б.</div>
+    </div>
+
+    <div class="nav">
+        <button onclick="prevSlide()">← Назад</button>
+        <span class="slide-counter">Слайд 3 из 9</span>
+        <button onclick="nextSlide()">Вперёд →</button>
+    </div>
+</div>
+
+<!-- СЛАЙД 4: Теория Блок 2 -->
+<div class="slide">
+    <span class="badge">Теория · Блок 2</span>
+    <h2>Односоставные предложения: пять видов</h2>
+    <p>В задании 3 часто нужно узнать вид односоставного предложения. Держи таблицу-шпаргалку.</p>
+
+    <table class="compact-table">
+        <tr><th>Вид</th><th>Главный член</th><th>Как узнать</th><th>Пример</th></tr>
+        <tr><td><strong>Определённо-личное</strong></td><td>Сказуемое</td><td>1-е или 2-е лицо: <em>я, ты, мы, вы</em></td><td><em>Люблю грозу в начале мая.</em></td></tr>
+        <tr><td><strong>Неопределённо-личное</strong></td><td>Сказуемое</td><td>3-е лицо мн. ч.: <em>они</em></td><td><em>В дверь постучали.</em></td></tr>
+        <tr><td><strong>Обобщённо-личное</strong></td><td>Сказуемое</td><td>2-е лицо ед. ч. или 3-е мн. ч. в обобщённом смысле</td><td><em>Без труда не вытащишь и рыбку из пруда.</em></td></tr>
+        <tr><td><strong>Безличное</strong></td><td>Сказуемое</td><td>Нет и не может быть подлежащего</td><td><em>Стемнело. Мне не спится.</em></td></tr>
+        <tr><td><strong>Назывное</strong></td><td>Подлежащее</td><td>Только подлежащее, часто с определением</td><td><em>Зимний лес. Тишина.</em></td></tr>
+    </table>
+
+    <div class="theory-block">
+        <p><strong>Ловушки:</strong></p>
+        <ul>
+            <li>«Мне холодно» — <strong>безличное</strong>, а не двусоставное.</li>
+            <li>«Любишь кататься — люби и саночки возить» — <strong>обобщённо-личное</strong>.</li>
+            <li>«Вот и река» — <strong>назывное</strong>.</li>
+        </ul>
+    </div>
+
+    <div class="nav">
+        <button onclick="prevSlide()">← Назад</button>
+        <span class="slide-counter">Слайд 4 из 9</span>
+        <button onclick="nextSlide()">Вперёд →</button>
+    </div>
+</div>
+
+<!-- СЛАЙД 5: Практика к Блоку 2 -->
+<div class="slide">
+    <span class="badge">Практика · Блок 2</span>
+    <h2>Односоставные предложения: 10 упражнений</h2>
+    <p>Определи вид односоставного предложения (или выбери верное утверждение).</p>
+
+    <div class="task-item" data-correct="A">
+        <p><span class="num">1</span> <em>Вечереет. На улицах зажигают фонари.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b1" value="A"> А) первое — безличное, второе — неопределённо-личное</label>
+            <label><input type="radio" name="b1" value="B"> Б) оба — назывные</label>
+            <label><input type="radio" name="b1" value="C"> В) первое — двусоставное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">2</span> <em>Приходи ко мне завтра.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b2" value="A"> А) определённо-личное</label>
+            <label><input type="radio" name="b2" value="B"> Б) безличное</label>
+            <label><input type="radio" name="b2" value="C"> В) назывное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="B">
+        <p><span class="num">3</span> <em>В лесу пахло сыростью и прелой листвой.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b3" value="A"> А) двусоставное</label>
+            <label><input type="radio" name="b3" value="B"> Б) безличное</label>
+            <label><input type="radio" name="b3" value="C"> В) неопределённо-личное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">4</span> <em>Поспешишь — людей насмешишь.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b4" value="A"> А) обобщённо-личное</label>
+            <label><input type="radio" name="b4" value="B"> Б) определённо-личное</label>
+            <label><input type="radio" name="b4" value="C"> В) двусоставное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">5</span> <em>Вот и знакомый поворот. За ним — старый дом.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b5" value="A"> А) первое — назывное, второе — неполное</label>
+            <label><input type="radio" name="b5" value="B"> Б) оба — двусоставные</label>
+            <label><input type="radio" name="b5" value="C"> В) первое — безличное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="B">
+        <p><span class="num">6</span> <em>Тихо. Только слышно, как шумит лес.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b6" value="A"> А) первое — двусоставное</label>
+            <label><input type="radio" name="b6" value="B"> Б) первое — безличное</label>
+            <label><input type="radio" name="b6" value="C"> В) первое — назывное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">7</span> <em>Люблю осенний лес.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b7" value="A"> А) определённо-личное</label>
+            <label><input type="radio" name="b7" value="B"> Б) безличное</label>
+            <label><input type="radio" name="b7" value="C"> В) назывное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="B">
+        <p><span class="num">8</span> <em>Мне не спится.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b8" value="A"> А) определённо-личное</label>
+            <label><input type="radio" name="b8" value="B"> Б) безличное</label>
+            <label><input type="radio" name="b8" value="C"> В) неопределённо-личное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">9</span> <em>Цыплят по осени считают.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b9" value="A"> А) обобщённо-личное</label>
+            <label><input type="radio" name="b9" value="B"> Б) неопределённо-личное</label>
+            <label><input type="radio" name="b9" value="C"> В) безличное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">10</span> <em>Знойный полдень. Тишина.</em></p>
+        <div class="options">
+            <label><input type="radio" name="b10" value="A"> А) оба — назывные</label>
+            <label><input type="radio" name="b10" value="B"> Б) первое — двусоставное</label>
+            <label><input type="radio" name="b10" value="C"> В) второе — безличное</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+
+    <div class="nav">
+        <button onclick="prevSlide()">← Назад</button>
+        <span class="slide-counter">Слайд 5 из 9</span>
+        <button onclick="nextSlide()">Вперёд →</button>
+    </div>
+</div>
+
+<!-- СЛАЙД 6: Теория Блок 3 -->
+<div class="slide">
+    <span class="badge">Теория · Блок 3</span>
+    <h2>Осложнение простого предложения</h2>
+    <p>Осложнение — это «добавки», которые не создают вторую основу, но влияют на пунктуацию и на характеристику в задании 3.</p>
+
+    <div class="theory-block">
+        <p><strong>Что может осложнять простое предложение:</strong></p>
+        <ul>
+            <li><strong>Однородные члены</strong> — отвечают на один вопрос, относятся к одному слову: <em>Купили хлеб, молоко и сыр.</em></li>
+            <li><strong>Обособленные определения</strong> — чаще причастные обороты: <em>Дом, стоящий на холме, был виден издалека.</em></li>
+            <li><strong>Обособленные обстоятельства</strong> — деепричастные обороты и одиночные деепричастия: <em>Он шёл, не оглядываясь.</em></li>
+            <li><strong>Вводные слова и конструкции</strong>: <em>К счастью, дождь прекратился.</em></li>
+            <li><strong>Обращения</strong>: <em>Маша, помоги мне.</em></li>
+            <li><strong>Уточняющие конструкции</strong>: <em>Там, за рекой, начинался лес.</em></li>
+            <li><strong>Сравнительные обороты</strong>: <em>Он бежал, как ветер.</em></li>
+        </ul>
+    </div>
+
+    <div class="note">
+        <strong>Главное для задания 3:</strong> если в предложении есть причастный или деепричастный оборот, вводное слово, обращение или сравнительный оборот — предложение <strong>осложнено</strong>. Но оно остаётся <strong>простым</strong>, если основа одна.
+    </div>
+
+    <table class="compact-table">
+        <tr><th>Осложнение</th><th>Как узнать</th><th>Пример</th></tr>
+        <tr><td>Причастный оборот</td><td>Причастие + зависимые слова, «какой?»</td><td><em>Книга, прочитанная вчера, лежала на столе.</em></td></tr>
+        <tr><td>Деепричастный оборот</td><td>Деепричастие + зависимые слова, «что делая?»</td><td><em>Он говорил, улыбаясь.</em></td></tr>
+        <tr><td>Вводное слово</td><td>Можно убрать без потери смысла</td><td><em>Погода, кажется, улучшается.</em></td></tr>
+        <tr><td>Однородные члены</td><td>Один вопрос, один член предложения</td><td><em>В саду росли яблони и груши.</em></td></tr>
+    </table>
+
+    <div class="nav">
+        <button onclick="prevSlide()">← Назад</button>
+        <span class="slide-counter">Слайд 6 из 9</span>
+        <button onclick="nextSlide()">Вперёд →</button>
+    </div>
+</div>
+
+<!-- СЛАЙД 7: Практика к Блоку 3 -->
+<div class="slide">
+    <span class="badge">Практика · Блок 3</span>
+    <h2>Осложнение: 10 упражнений</h2>
+    <p>Найди, чем осложнено предложение (или выбери верное утверждение).</p>
+
+    <div class="task-item" data-correct="A">
+        <p><span class="num">1</span> <em>Мальчик, увлечённый игрой, не заметил, как стемнело.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o1" value="A"> А) осложнено причастным оборотом</label>
+            <label><input type="radio" name="o1" value="B"> Б) осложнено деепричастным оборотом</label>
+            <label><input type="radio" name="o1" value="C"> В) не осложнено</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="B">
+        <p><span class="num">2</span> <em>Она вышла из комнаты, тихо прикрыв дверь.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o2" value="A"> А) причастный оборот</label>
+            <label><input type="radio" name="o2" value="B"> Б) деепричастный оборот</label>
+            <label><input type="radio" name="o2" value="C"> В) вводное слово</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">3</span> <em>Погода, вероятно, скоро наладится.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o3" value="A"> А) вводное слово</label>
+            <label><input type="radio" name="o3" value="B"> Б) обращение</label>
+            <label><input type="radio" name="o3" value="C"> В) сравнительный оборот</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">4</span> <em>В корзине лежали грибы: подосиновики, белые и лисички.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o4" value="A"> А) осложнено однородными членами с обобщающим словом</label>
+            <label><input type="radio" name="o4" value="B"> Б) осложнено вводным словом</label>
+            <label><input type="radio" name="o4" value="C"> В) не осложнено</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">5</span> <em>Дорога вилась вокруг холма, как серая лента.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o5" value="A"> А) сравнительный оборот</label>
+            <label><input type="radio" name="o5" value="B"> Б) причастный оборот</label>
+            <label><input type="radio" name="o5" value="C"> В) уточняющая конструкция</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="B">
+        <p><span class="num">6</span> <em>Дом, построенный в прошлом веке, требовал ремонта.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o6" value="A"> А) деепричастный оборот</label>
+            <label><input type="radio" name="o6" value="B"> Б) причастный оборот</label>
+            <label><input type="radio" name="o6" value="C"> В) вводное слово</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">7</span> <em>Он бежал, не оглядываясь.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o7" value="A"> А) деепричастный оборот</label>
+            <label><input type="radio" name="o7" value="B"> Б) причастный оборот</label>
+            <label><input type="radio" name="o7" value="C"> В) сравнительный оборот</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">8</span> <em>К счастью, дождь прекратился.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o8" value="A"> А) вводное слово</label>
+            <label><input type="radio" name="o8" value="B"> Б) обращение</label>
+            <label><input type="radio" name="o8" value="C"> В) уточнение</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+    <div class="task-item" data-correct="B">
+        <p><span class="num">9</span> <em>Маша, помоги мне, пожалуйста.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o9" value="A"> А) вводное слово</label>
+            <label><input type="radio" name="o9" value="B"> Б) обращение</label>
+            <label><input type="radio" name="o9" value="C"> В) сравнительный оборот</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: Б.</div>
+    </div>
+    <div class="task-item" data-correct="A">
+        <p><span class="num">10</span> <em>Там, за рекой, начинался лес.</em></p>
+        <div class="options">
+            <label><input type="radio" name="o10" value="A"> А) уточняющая конструкция</label>
+            <label><input type="radio" name="o10" value="B"> Б) вводное слово</label>
+            <label><input type="radio" name="o10" value="C"> В) причастный оборот</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: А.</div>
+    </div>
+
+    <div class="nav">
+        <button onclick="prevSlide()">← Назад</button>
+        <span class="slide-counter">Слайд 7 из 9</span>
+        <button onclick="nextSlide()">Вперёд →</button>
+    </div>
+</div>
+
+<!-- СЛАЙД 8: Итоговая практика (5 текстов) -->
+<div class="slide">
+    <span class="badge">Практика · Формат ОГЭ</span>
+    <h2>Задание 3: итоговые тексты</h2>
+    <p>Работаем в формате реального экзамена: пять утверждений — выбираем верные.</p>
+
+    <div class="task-item" data-correct="1,2,4">
+        <p><strong>Текст 1.</strong> (1) Уже совсем стемнело. (2) Ребята быстро собрали палатку и развели костёр. (3) Воздух был свеж и прозрачен. (4) Вокруг стояла тишина, только где-то вдалеке потрескивали сучья. (5) Никто не хотел уходить.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) Предложение 1 — односоставное безличное.</label>
+            <label><input type="checkbox" value="2"> 2) Предложение 2 — простое, осложнено однородными сказуемыми.</label>
+            <label><input type="checkbox" value="3"> 3) Предложение 3 — двусоставное, осложнено однородными сказуемыми.</label>
+            <label><input type="checkbox" value="4"> 4) Предложение 4 — сложное.</label>
+            <label><input type="checkbox" value="5"> 5) Предложение 5 — односоставное безличное.</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 1, 2, 4.</div>
+    </div>
+
+    <div class="task-item" data-correct="1,2,4,5">
+        <p><strong>Текст 2.</strong> (1) В окнах домов зажглись огни. (2) На улице было тихо и безлюдно. (3) Вдруг где-то хлопнула дверь. (4) Мальчик вздрогнул и обернулся. (5) На крыльце стоял незнакомец в тёмном плаще.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) Предложение 1 — простое двусоставное.</label>
+            <label><input type="checkbox" value="2"> 2) Предложение 2 — односоставное безличное.</label>
+            <label><input type="checkbox" value="3"> 3) Предложение 3 — односоставное неопределённо-личное.</label>
+            <label><input type="checkbox" value="4"> 4) Предложение 4 — простое, осложнено однородными сказуемыми.</label>
+            <label><input type="checkbox" value="5"> 5) Предложение 5 — двусоставное, не осложнено.</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 1, 2, 4, 5.</div>
+    </div>
+
+    <div class="task-item" data-correct="1,2,3">
+        <p><strong>Текст 3.</strong> (1) Осенью в лесу особенно красиво. (2) Листья, сорванные ветром, кружатся в воздухе. (3) Пахнет грибами и сырой землёй. (4) Тропинка выводит на поляну, освещённую солнцем. (5) Хочется остановиться и слушать тишину.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) Предложение 1 — двусоставное.</label>
+            <label><input type="checkbox" value="2"> 2) Предложение 2 — осложнено причастным оборотом.</label>
+            <label><input type="checkbox" value="3"> 3) Предложение 3 — односоставное безличное.</label>
+            <label><input type="checkbox" value="4"> 4) Предложение 4 — не осложнено.</label>
+            <label><input type="checkbox" value="5"> 5) Предложение 5 — двусоставное.</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 1, 2, 3.</div>
+    </div>
+
+    <div class="task-item" data-correct="1,2,3,5">
+        <p><strong>Текст 4.</strong> (1) Наступило утро. (2) Рыбаки вышли на берег и приготовили снасти. (3) Вода в озере была холодной. (4) В камышах что-то плескалось. (5) Никто не нарушал утренней тишины.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) Предложение 1 — двусоставное.</label>
+            <label><input type="checkbox" value="2"> 2) Предложение 2 — простое, осложнено однородными сказуемыми.</label>
+            <label><input type="checkbox" value="3"> 3) Предложение 3 — двусоставное, сказуемое составное именное.</label>
+            <label><input type="checkbox" value="4"> 4) Предложение 4 — односоставное неопределённо-личное.</label>
+            <label><input type="checkbox" value="5"> 5) Предложение 5 — двусоставное.</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 1, 2, 3, 5. (4) — двусоставное.</div>
+    </div>
+
+    <div class="task-item" data-correct="1,2,3,4,5">
+        <p><strong>Текст 5.</strong> (1) Зимний лес. (2) Деревья стоят в снежных шапках. (3) Тихо и морозно. (4) Где-то стучит дятел. (5) Снег, упавший с ветки, рассыпается серебряной пылью.</p>
+        <div class="options">
+            <label><input type="checkbox" value="1"> 1) Предложение 1 — назывное.</label>
+            <label><input type="checkbox" value="2"> 2) Предложение 2 — двусоставное.</label>
+            <label><input type="checkbox" value="3"> 3) Предложение 3 — односоставное безличное.</label>
+            <label><input type="checkbox" value="4"> 4) Предложение 4 — двусоставное.</label>
+            <label><input type="checkbox" value="5"> 5) Предложение 5 — осложнено причастным оборотом.</label>
+        </div>
+        <button class="check-btn" onclick="checkTask(this)">Проверить</button>
+        <div class="result"></div>
+        <div class="correct-answer-text" style="display:none;">Верно: 1, 2, 3, 4, 5.</div>
+    </div>
+
+    <div class="nav">
+        <button onclick="prevSlide()">← Назад</button>
+        <span class="slide-counter">Слайд 8 из 9</span>
+        <button onclick="nextSlide()">Вперёд →</button>
+    </div>
+</div>
+
+<!-- СЛАЙД 9: Закрепляем тему (открытые задания) -->
+<div class="slide">
+    <span class="badge">Закрепление · без вариантов</span>
+    <h2>Закрепляем тему</h2>
+    <p>В каждом задании <strong>жирным</strong> выделено то, что нужно проанализировать. Напиши свой ответ в поле, затем нажми «Показать ответ» и сверь.</p>
+
+    <div class="homework-block">
+        <p><strong>1. Полное или неполное?</strong></p>
+        <div class="task-item">
+            <p><span class="num">1</span> Я люблю апельсины, а <strong>он — мандарины</strong>.</p>
+            <p class="prompt">Определи, полным или неполным является выделенная часть. Если неполное — укажи, какой член пропущен.</p>
+            <textarea class="open-input" placeholder="Твой ответ..."></textarea>
+            <button class="check-btn" onclick="toggleOpenAnswer(this)">Показать ответ</button>
+            <div class="open-answer">Выделенная часть — <strong>двусоставное неполное</strong>. Пропущено сказуемое «любит».</div>
+        </div>
+        <div class="task-item">
+            <p><span class="num">2</span> «Куда ушёл Иван?» — <strong>В парк</strong>.</p>
+            <p class="prompt">Определи, полным или неполным является выделенное предложение.</p>
+            <textarea class="open-input" placeholder="Твой ответ..."></textarea>
+            <button class="check-btn" onclick="toggleOpenAnswer(this)">Показать ответ</button>
+            <div class="open-answer"><strong>Неполное.</strong> Пропущены подлежащее «Иван» и сказуемое «ушёл».</div>
+        </div>
+    </div>
+
+    <div class="homework-block">
+        <p><strong>2. Односоставное или двусоставное?</strong></p>
+        <div class="task-item">
+            <p><span class="num">3</span> <strong>Люблю закаты</strong>.</p>
+            <p class="prompt">Определи, односоставное или двусоставное это предложение. Если односоставное — укажи вид.</p>
+            <textarea class="open-input" placeholder="Твой ответ..."></textarea>
+            <button class="check-btn" onclick="toggleOpenAnswer(this)">Показать ответ</button>
+            <div class="open-answer"><strong>Односоставное определённо-личное</strong> (глагол «люблю» 1-го лица указывает на «я»). Это не неполное предложение — подлежащее не подразумевается, его нет по смыслу.</div>
+        </div>
+        <div class="task-item">
+            <p><span class="num">4</span> Я люблю закаты, а <strong>ты — рассветы</strong>.</p>
+            <p class="prompt">Определи тип выделенной части.</p>
+            <textarea class="open-input" placeholder="Твой ответ..."></textarea>
+            <button class="check-btn" onclick="toggleOpenAnswer(this)">Показать ответ</button>
+            <div class="open-answer"><strong>Двусоставное неполное.</strong> Пропущено сказуемое «любишь».</div>
+        </div>
+    </div>
+
+    <div class="homework-block">
+        <p><strong>3. Вид односоставного предложения.</strong></p>
+        <div class="task-item">
+            <p><span class="num">5</span> <strong>В дверь постучали</strong>.</p>
+            <p class="prompt">Определи вид односоставного предложения.</p>
+            <textarea class="open-input" placeholder="Твой ответ..."></textarea>
+            <button class="check-btn" onclick="toggleOpenAnswer(this)">Показать ответ</button>
+            <div class="open-answer"><strong>Неопределённо-личное</strong> (действующее лицо мыслится как «они»).</div>
+        </div>
+        <div class="task-item">
+            <p><span class="num">6</span> <strong>Мне холодно</strong>.</p>
+            <p class="prompt">Определи вид односоставного предложения.</p>
+            <textarea class="open-input" placeholder="Твой ответ..."></textarea>
+            <button class="check-btn" onclick="toggleOpenAnswer(this)">Показать ответ</button>
+            <div class="open-answer"><strong>Безличное.</strong> Подлежащего нет и быть не может.</div>
+        </div>
+    </div>
+
+    <div class="homework-block">
+        <p><strong>4. Осложнение простого предложения.</strong></p>
+        <div class="task-item">
+            <p><span class="num">7</span> Книга, <strong>прочитанная вчера</strong>, лежала на столе.</p>
+            <p class="prompt">Чем осложнено предложение?</p>
+            <textarea class="open-input" placeholder="Твой ответ..."></textarea>
+            <button class="check-btn" onclick="toggleOpenAnswer(this)">Показать ответ</button>
+            <div class="open-answer"><strong>Обособленным определением</strong> — причастным оборотом «прочитанная вчера».</div>
+        </div>
+        <div class="task-item">
+            <p><span class="num">8</span> Он говорил, <strong>улыбаясь</strong>.</p>
+            <p class="prompt">Чем осложнено предложение?</p>
+            <textarea class="open-input" placeholder="Твой ответ..."></textarea>
+            <button class="check-btn" onclick="toggleOpenAnswer(this)">Показать ответ</button>
+            <div class="open-answer"><strong>Обособленным обстоятельством</strong> — одиночным деепричастием «улыбаясь».</div>
+        </div>
+    </div>
+
+    <div class="nav">
+        <button onclick="prevSlide()">← Назад</button>
+        <span class="slide-counter">Слайд 9 из 9</span>
+        <button disabled>Вперёд →</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+        currentSlide = index;
+    }
+
+    function nextSlide() { if (currentSlide < slides.length - 1) showSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 0) showSlide(currentSlide - 1); }
+
+    function checkTask(btn) {
+        const taskItem = btn.closest('.task-item');
+        const correct = taskItem.dataset.correct.split(',');
+        const inputs = taskItem.querySelectorAll('.options input');
+        const selected = [];
+        inputs.forEach(inp => { if (inp.checked) selected.push(inp.value); });
+        const resultDiv = taskItem.querySelector('.result');
+        const correctText = taskItem.querySelector('.correct-answer-text').innerText;
+        const isCorrect = selected.length === correct.length && selected.every(v => correct.includes(v));
+
+        resultDiv.classList.remove('correct', 'incorrect');
+        if (isCorrect) {
+            resultDiv.classList.add('correct', 'show');
+            resultDiv.innerHTML = '✅ Верно! ' + correctText;
+        } else {
+            resultDiv.classList.add('incorrect', 'show');
+            resultDiv.innerHTML = '❌ Неверно. ' + correctText;
+        }
+    }
+
+    function toggleOpenAnswer(btn) {
+        const answer = btn.nextElementSibling;
+        answer.classList.toggle('show');
+        btn.textContent = answer.classList.contains('show') ? 'Скрыть ответ' : 'Показать ответ';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+</script>
+</body>
+</html>

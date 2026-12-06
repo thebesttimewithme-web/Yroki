@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашнее задание по русскому языку — онлайн-форма</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f0f4f8;
+            color: #1e2b3c;
+            padding: 24px 16px 60px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0, 20, 40, 0.12);
+            padding: 36px 40px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0b2a4a;
+            letter-spacing: -0.5px;
+            border-left: 8px solid #3b7cbf;
+            padding-left: 20px;
+        }
+        .subhead {
+            color: #4a5f73;
+            margin-bottom: 32px;
+            font-size: 1rem;
+            padding-left: 28px;
+        }
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: #1f4973;
+            border-bottom: 2px solid #dbe7f2;
+            padding-bottom: 6px;
+        }
+        .task-block {
+            background: #f9fcff;
+            border: 1px solid #d9e5f0;
+            border-radius: 18px;
+            padding: 22px 24px;
+            margin-bottom: 20px;
+            transition: 0.1s;
+        }
+        .task-block:hover { border-color: #a9c4dd; background: #f7fbff; }
+        .task-label {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #1f3f5e;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .hint {
+            font-size: 0.92rem;
+            color: #4f6b84;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            border: 1.5px solid #cbdae8;
+            border-radius: 12px;
+            background: white;
+            transition: 0.15s;
+            resize: vertical;
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #3b7cbf;
+            box-shadow: 0 0 0 3px rgba(59, 124, 191, 0.15);
+        }
+        textarea { min-height: 70px; }
+        .field-group { margin-bottom: 18px; }
+        .field-group:last-child { margin-bottom: 0; }
+        .btn-submit {
+            background: #1f5f9e;
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+            margin-top: 24px;
+            box-shadow: 0 6px 14px rgba(26, 78, 130, 0.25);
+        }
+        .btn-submit:hover { background: #164a7a; transform: scale(0.99); }
+        .btn-submit:active { background: #0f3a60; }
+        .note { font-size: 0.9rem; color: #5b6f82; margin-top: 12px; text-align: center; }
+        .student-name-block {
+            background: #eef6ff;
+            border: 2px solid #3b7cbf;
+            border-radius: 18px;
+            padding: 22px 24px;
+            margin-bottom: 28px;
+        }
+        .student-name-block .task-label { color: #0b2a4a; font-size: 1.15rem; }
+        @media (max-width: 650px) {
+            .container { padding: 22px 16px; }
+            h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Домашнее задание по русскому языку</h1>
+        <div class="subhead">Сложные предложения, пунктуация и синтаксис. Заполни поля и отправь преподавателю.</div>
+
+        <form action="https://formspree.io/f/xgakqbrq" method="POST">
+
+            <!-- скрытые поля для удобной темы письма -->
+            <input type="hidden" name="_subject" value="Домашнее задание по русскому языку (от ученика)">
+            <input type="hidden" name="_format" value="plain">
+
+            <!-- ============ ИМЯ УЧЕНИКА ============ -->
+            <div class="student-name-block">
+                <span class="task-label">Имя и фамилия учащегося</span>
+                <div class="hint">Обязательно укажи, чтобы преподаватель знал, от кого работа.</div>
+                <div class="field-group">
+                    <input type="text" name="Ученик (имя и фамилия)" placeholder="Например: Иванов Пётр" required>
+                </div>
+            </div>
+
+            <!-- ============ ССП ============ -->
+            <h2>1. Сложносочинённые предложения (ССП)</h2>
+            <div class="task-block">
+                <span class="task-label">Три ССП с разными разрядами союзов</span>
+                <div class="hint">Напиши предложение и укажи союз в скобках.</div>
+                <div class="field-group">
+                    <label>1. ССП — соединительный союз (и, тоже, также, не только… но и)</label>
+                    <input type="text" name="1. ССП — соединительный союз" placeholder="Например: Ветер стих, и на небе показались звёзды. (союз и)" required>
+                </div>
+                <div class="field-group">
+                    <label>1. ССП — противительный союз (но, зато, однако)</label>
+                    <input type="text" name="1. ССП — противительный союз" placeholder="Например: Уже стемнело, но в окнах домов ещё горел свет. (союз но)" required>
+                </div>
+                <div class="field-group">
+                    <label>1. ССП — разделительный союз (или, то… то, не то… не то)</label>
+                    <input type="text" name="1. ССП — разделительный союз" placeholder="Например: То падал снег, то начинался дождь. (союз то… то)" required>
+                </div>
+            </div>
+
+            <!-- ============ СПП ============ -->
+            <h2>2. Сложноподчинённые предложения (СПП)</h2>
+
+            <div class="task-block">
+                <span class="task-label">2. СПП с придаточным определительным</span>
+                <div class="hint">Задай вопрос от главной части к придаточной и укажи тип.</div>
+                <div class="field-group">
+                    <label>2. СПП — определительное: предложение</label>
+                    <input type="text" name="2. СПП — определительное: предложение" placeholder="Например: Дом, который стоит на холме, построен в прошлом веке." required>
+                </div>
+                <div class="field-group">
+                    <label>2. СПП — определительное: вопрос и тип придаточного</label>
+                    <input type="text" name="2. СПП — определительное: вопрос и тип" placeholder="Какой? — придаточное определительное" required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">2. СПП с придаточным изъяснительным</span>
+                <div class="hint">Задай вопрос от главной части к придаточной и укажи тип.</div>
+                <div class="field-group">
+                    <label>2. СПП — изъяснительное: предложение</label>
+                    <input type="text" name="2. СПП — изъяснительное: предложение" placeholder="Например: Я знал, что он придёт вовремя." required>
+                </div>
+                <div class="field-group">
+                    <label>2. СПП — изъяснительное: вопрос и тип придаточного</label>
+                    <input type="text" name="2. СПП — изъяснительное: вопрос и тип" placeholder="Что? — придаточное изъяснительное" required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">2. СПП с придаточным обстоятельственным</span>
+                <div class="hint">Задай вопрос от главной части к придаточной и укажи тип.</div>
+                <div class="field-group">
+                    <label>2. СПП — обстоятельственное: предложение</label>
+                    <input type="text" name="2. СПП — обстоятельственное: предложение" placeholder="Например: Мы остались дома, потому что началась гроза." required>
+                </div>
+                <div class="field-group">
+                    <label>2. СПП — обстоятельственное: вопрос и тип придаточного</label>
+                    <input type="text" name="2. СПП — обстоятельственное: вопрос и тип" placeholder="Почему? — придаточное причины (обстоятельственное)" required>
+                </div>
+            </div>
+
+            <!-- ============ БСП ============ -->
+            <h2>3. Бессоюзные сложные предложения (БСП)</h2>
+
+            <div class="task-block">
+                <span class="task-label">3. БСП с двоеточием</span>
+                <div class="hint">Объясни, почему выбран именно этот знак (причина, пояснение или дополнение).</div>
+                <div class="field-group">
+                    <label>3. БСП с двоеточием: предложение</label>
+                    <input type="text" name="3. БСП с двоеточием: предложение" placeholder="Например: Я не пошёл гулять: на улице шёл сильный дождь." required>
+                </div>
+                <div class="field-group">
+                    <label>3. БСП с двоеточием: объяснение знака</label>
+                    <input type="text" name="3. БСП с двоеточием: объяснение" placeholder="Двоеточие, потому что вторая часть указывает причину." required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">3. БСП с тире</span>
+                <div class="hint">Объясни, почему выбран именно этот знак (противопоставление, следствие, быстрая смена событий или условие).</div>
+                <div class="field-group">
+                    <label>3. БСП с тире: предложение</label>
+                    <input type="text" name="3. БСП с тире: предложение" placeholder="Например: Ветер подул — листья закружились в воздухе." required>
+                </div>
+                <div class="field-group">
+                    <label>3. БСП с тире: объяснение знака</label>
+                    <input type="text" name="3. БСП с тире: объяснение" placeholder="Тире, потому что вторая часть — следствие или быстрая смена событий." required>
+                </div>
+            </div>
+
+            <!-- ============ Стык союзов ============ -->
+            <h2>4. Стык союзов</h2>
+
+            <div class="task-block">
+                <span class="task-label">4. Стык союзов — запятая ставится</span>
+                <div class="hint">Составь предложение со стыком союзов, где запятая нужна. Например: Он сказал, что, если будет дождь, мы останемся дома.</div>
+                <div class="field-group">
+                    <label>4. Стык союзов — запятая ставится: предложение</label>
+                    <input type="text" name="4. Стык союзов — запятая ставится" placeholder="Например: Я знал, что, когда стемнеет, мы пойдём домой." required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">4. Стык союзов — запятая не ставится</span>
+                <div class="hint">Используй то, так или но после придаточного. Например: Он сказал, что если будет дождь, то мы останемся дома.</div>
+                <div class="field-group">
+                    <label>4. Стык союзов — запятая не ставится: предложение</label>
+                    <input type="text" name="4. Стык союзов — запятая не ставится" placeholder="Например: Я знал, что если стемнеет, то мы пойдём домой." required>
+                </div>
+            </div>
+
+            <!-- ============ Виды подчинения ============ -->
+            <h2>5. Виды подчинения (СПП)</h2>
+
+            <div class="task-block">
+                <span class="task-label">5. Последовательное подчинение</span>
+                <div class="field-group">
+                    <label>5. Последовательное подчинение: предложение</label>
+                    <input type="text" name="5. Последовательное подчинение" placeholder="Например: Я знал, что он придёт, когда закончится урок." required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">5. Однородное подчинение</span>
+                <div class="field-group">
+                    <label>5. Однородное подчинение: предложение</label>
+                    <input type="text" name="5. Однородное подчинение" placeholder="Например: Я знал, что он придёт и что мы обо всём поговорим." required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">5. Неоднородное (параллельное) подчинение</span>
+                <div class="field-group">
+                    <label>5. Неоднородное (параллельное) подчинение: предложение</label>
+                    <input type="text" name="5. Неоднородное (параллельное) подчинение" placeholder="Например: Когда я проснулся, я увидел, что солнце уже светит." required>
+                </div>
+            </div>
+
+            <!-- ============ Осложнение простого предложения ============ -->
+            <h2>6. Осложнение простого предложения</h2>
+
+            <div class="task-block">
+                <span class="task-label">6. С обособленным определением (причастный оборот)</span>
+                <div class="field-group">
+                    <label>6. Причастный оборот: предложение (с запятыми)</label>
+                    <input type="text" name="6. Причастный оборот: предложение" placeholder="Например: Книга, прочитанная вчера, лежала на столе." required>
+                </div>
+                <div class="field-group">
+                    <label>6. Причастный оборот: осложняющий компонент</label>
+                    <input type="text" name="6. Причастный оборот: осложняющий компонент" placeholder="прочитанная вчера" required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">6. С обособленным обстоятельством (деепричастный оборот)</span>
+                <div class="field-group">
+                    <label>6. Деепричастный оборот: предложение (с запятыми)</label>
+                    <input type="text" name="6. Деепричастный оборот: предложение" placeholder="Например: Он шёл по улице, весело напевая песню." required>
+                </div>
+                <div class="field-group">
+                    <label>6. Деепричастный оборот: осложняющий компонент</label>
+                    <input type="text" name="6. Деепричастный оборот: осложняющий компонент" placeholder="весело напевая песню" required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">6. С вводным словом</span>
+                <div class="field-group">
+                    <label>6. Вводное слово: предложение (с запятыми)</label>
+                    <input type="text" name="6. Вводное слово: предложение" placeholder="Например: Погода, к счастью, улучшилась." required>
+                </div>
+                <div class="field-group">
+                    <label>6. Вводное слово: осложняющий компонент</label>
+                    <input type="text" name="6. Вводное слово: осложняющий компонент" placeholder="к счастью" required>
+                </div>
+            </div>
+
+            <!-- ============ Прямая / косвенная речь, цитирование ============ -->
+            <h2>7. Прямая / косвенная речь, цитирование</h2>
+
+            <div class="task-block">
+                <span class="task-label">7. Прямая речь</span>
+                <div class="field-group">
+                    <label>7. Прямая речь: предложение</label>
+                    <input type="text" name="7. Прямая речь" placeholder="Например: Он сказал: «Я приду завтра»." required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">7. Косвенная речь (СПП с придаточным изъяснительным)</span>
+                <div class="field-group">
+                    <label>7. Косвенная речь: предложение</label>
+                    <input type="text" name="7. Косвенная речь" placeholder="Например: Он сказал, что придёт завтра." required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">7. Цитирование</span>
+                <div class="field-group">
+                    <label>7. Цитирование: предложение</label>
+                    <input type="text" name="7. Цитирование" placeholder="Например: А.С. Пушкин писал: «Чтение — вот лучшее учение»." required>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <span class="task-label">7. Чем отличается прямая речь от косвенной?</span>
+                <div class="field-group">
+                    <label>7. Прямая речь vs косвенная речь: объяснение</label>
+                    <textarea name="7. Прямая речь vs косвенная речь: объяснение" placeholder="Кратко объясни разницу..." required></textarea>
+                </div>
+            </div>
+
+            <!-- ============ Ловушка: разные виды связи ============ -->
+            <h2>8. «Ловушка» для себя</h2>
+            <div class="task-block">
+                <span class="task-label">8. Сложное предложение с разными видами связи (не менее трёх частей)</span>
+                <div class="hint">Должна быть и сочинительная, и подчинительная связь.</div>
+                <div class="field-group">
+                    <label>8. Разные виды связи: предложение</label>
+                    <input type="text" name="8. Разные виды связи: предложение" placeholder="Например: Я знал, что он придёт, и мы пойдём гулять, когда закончится дождь." required>
+                </div>
+                <div class="field-group">
+                    <label>8. Разные виды связи: основы, виды связи, средства связи</label>
+                    <textarea name="8. Разные виды связи: основы и средства связи" placeholder="Основы: я знал, он придёт, мы пойдём гулять, дождь закончится. Связь: сочинительная (и), подчинительная (что, когда)..." required></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Отправить преподавателю</button>
+            <div class="note">Все ответы будут отправлены через Formspree. Проверь перед отправкой.</div>
+        </form>
+    </div>
+</body>
+</html>
