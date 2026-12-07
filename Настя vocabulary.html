@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vocabulary Homework · Daily Routines, Home & Jobs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bobby+Jones&family=Jua&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f9f4ee;
+      font-family: 'Jua', 'Segoe UI', sans-serif;
+      color: #2d2a24;
+      padding: 2rem 1rem 4rem;
+      line-height: 1.7;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: #fffdf8;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(120, 80, 50, 0.25);
+      padding: 2.5rem 2rem;
+      border: 1px solid #f0e3d5;
+    }
+
+    h1, h2, h3, .title-font {
+      font-family: 'Bobby Jones', 'Georgia', cursive;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      color: #3d2b1a;
+    }
+
+    h1 { font-size: 2.6rem; text-align: center; margin-bottom: 0.25rem; line-height: 1.2; }
+
+    .subhead {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #7a5a3e;
+      margin-bottom: 2.5rem;
+      border-bottom: 2px dashed #e4cfba;
+      padding-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin: 2.2rem 0 1rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 3px dotted #dbbf9b;
+    }
+
+    .exercise {
+      margin-bottom: 2.4rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid #f0e3d5;
+    }
+
+    .exercise p, .exercise li {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.05rem;
+      color: #3a2f25;
+    }
+
+    /* ---------- WORD BANK ---------- */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      background: #f6efe6;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.2rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid #e8d7c4;
+      min-height: 3rem;
+      align-items: center;
+    }
+
+    .word-bank .bank-label {
+      font-size: 0.9rem;
+      color: #8a6d54;
+      font-style: italic;
+      margin-right: 0.5rem;
+    }
+
+    /* ---------- WORD CHIP ---------- */
+    .word-chip {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      background: #fffbf6;
+      border: 2px solid #dbbf9b;
+      font-family: 'Jua', sans-serif;
+      font-size: 1rem;
+      color: #3d2b1a;
+      cursor: grab;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .word-chip:hover {
+      background: #f3e7db;
+      border-color: #b48b63;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(120, 80, 50, 0.15);
+    }
+
+    .word-chip:active { cursor: grabbing; transform: scale(0.97); }
+
+    .word-chip.hidden { display: none !important; }
+
+    .word-chip.locked { pointer-events: none; opacity: 0.65; }
+
+    .word-chip.correct { background: #d4f0dd; border-color: #3a9e5c; }
+    .word-chip.wrong { background: #f8d7d7; border-color: #c94f4f; }
+
+    /* ---------- DROP ZONES ---------- */
+    .drop-zone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 140px;
+      min-height: 2.3rem;
+      padding: 0.15rem 0.5rem;
+      margin: 0 0.15rem;
+      border: 2px dashed #d9c5b0;
+      border-radius: 14px;
+      background: #fefcf9;
+      vertical-align: middle;
+      transition: border 0.2s, background 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      gap: 0.2rem;
+      flex-wrap: wrap;
+    }
+
+    .drop-zone.drag-over {
+      border-color: #b48b63;
+      background: #fdf3e8;
+      box-shadow: 0 0 0 4px rgba(180, 139, 99, 0.15);
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      border-color: #cdb6a2;
+      background: #f3ede6;
+    }
+
+    .drop-zone.correct {
+      border-color: #3a9e5c !important;
+      background: #e4f5e9 !important;
+      box-shadow: 0 0 0 2px rgba(58, 158, 92, 0.2);
+    }
+
+    .drop-zone.wrong {
+      border-color: #c94f4f !important;
+      background: #fce8e8 !important;
+      box-shadow: 0 0 0 2px rgba(201, 79, 79, 0.2);
+    }
+
+    .drop-zone.locked { pointer-events: none; opacity: 0.95; }
+
+    .drop-zone .placeholder {
+      color: #b8a08a;
+      font-style: italic;
+      font-size: 0.85rem;
+    }
+
+    .drop-zone .word-chip {
+      font-size: 0.9rem;
+      padding: 0.15rem 0.6rem;
+      box-shadow: none;
+      border-width: 1.5px;
+      margin: 0;
+    }
+
+    /* ---------- SENTENCE BUILDER (EX 6) ---------- */
+    .sentence-builder {
+      margin-bottom: 1.6rem;
+    }
+
+    .sentence-label {
+      font-family: 'Jua', sans-serif;
+      color: #7a5a3e;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .sentence-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      min-height: 2.8rem;
+      padding: 0.4rem 0.6rem;
+      border: 2px dashed #d9c5b0;
+      border-radius: 14px;
+      background: #fdf9f3;
+      margin-bottom: 0.5rem;
+      align-items: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .sentence-line.correct { border-color: #3a9e5c; background: #e4f5e9; }
+    .sentence-line.wrong { border-color: #c94f4f; background: #fce8e8; }
+    .sentence-line.locked { pointer-events: none; opacity: 0.95; }
+
+    .sentence-line .word-chip {
+      font-size: 0.95rem;
+      padding: 0.2rem 0.7rem;
+    }
+
+    .sentence-line .sentence-placeholder {
+      color: #b8a08a;
+      font-style: italic;
+      font-size: 0.85rem;
+    }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.4rem 0.6rem;
+      min-height: 2.4rem;
+      background: #f6efe6;
+      border-radius: 12px;
+      border: 1px solid #e8d7c4;
+      align-items: center;
+    }
+
+    /* ---------- CHOICE GROUPS ---------- */
+    .choice-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      align-items: center;
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      transition: border 0.2s, background 0.2s;
+      vertical-align: middle;
+    }
+
+    .choice-group.correct { border-color: #3a9e5c; background: #e4f5e9; }
+    .choice-group.wrong { border-color: #c94f4f; background: #fce8e8; }
+    .choice-group.locked { pointer-events: none; opacity: 0.95; }
+
+    .choice-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+      font-family: 'Jua', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .choice-group label:hover { background: #f3ede6; }
+
+    .choice-group input[type="radio"] {
+      accent-color: #b48b63;
+      width: 1rem;
+      height: 1rem;
+      cursor: pointer;
+    }
+
+    /* ---------- MATCH SELECTS ---------- */
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+
+    .match-table td {
+      padding: 0.35rem 0.5rem;
+      vertical-align: middle;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.05rem;
+    }
+
+    .match-table select {
+      font-family: 'Jua', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 10px;
+      border: 2px solid #d9c5b0;
+      background: #fefcf9;
+      outline: none;
+      min-width: 150px;
+    }
+
+    .match-table select:disabled { background: #f3ede6; color: #2a241e; }
+    .match-table select.correct { border-color: #3a9e5c; background: #e4f5e9; }
+    .match-table select.wrong { border-color: #c94f4f; background: #fce8e8; }
+
+    /* ---------- CATEGORISE ---------- */
+    .categorize-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .cat-box {
+      background: #fdf9f3;
+      border-radius: 1.2rem;
+      padding: 0.8rem;
+      border: 2px dashed #efe3d6;
+      min-height: 140px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .cat-box.drag-over { border-color: #b48b63; background: #fdf3e8; }
+
+    .cat-box h4 {
+      font-family: 'Bobby Jones', cursive;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: #4e3a26;
+      text-align: center;
+    }
+
+    .cat-box .word-chip { margin: 0.15rem; font-size: 0.9rem; }
+    .cat-box.locked { pointer-events: none; opacity: 0.95; }
+    .cat-box .word-chip.correct { background: #e4f5e9; border-color: #3a9e5c; }
+    .cat-box .word-chip.wrong { background: #fce8e8; border-color: #c94f4f; }
+
+    /* ---------- TRUE/FALSE ---------- */
+    .true-false {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      align-items: center;
+      padding: 0.3rem 0.6rem;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      margin-bottom: 0.6rem;
+      transition: border 0.2s, background 0.2s;
+    }
+
+    .true-false.correct { border-color: #3a9e5c; background: #e4f5e9; }
+    .true-false.wrong { border-color: #c94f4f; background: #fce8e8; }
+    .true-false.locked { pointer-events: none; opacity: 0.95; }
+
+    .true-false label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      font-family: 'Jua', sans-serif;
+      font-size: 1rem;
+    }
+
+    .true-false input[type="radio"] {
+      accent-color: #b48b63;
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+
+    /* ---------- ODD ONE OUT ---------- */
+    .odd-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .odd-chip {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      background: #f3ede6;
+      border: 2px solid #d9c5b0;
+      font-family: 'Jua', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      user-select: none;
+    }
+
+    .odd-chip:hover { background: #efe3d6; border-color: #b48b63; }
+    .odd-chip.selected { background: #ffe0b3; border-color: #c99b5e; font-weight: 600; }
+    .odd-chip.correct { background: #d4f0dd !important; border-color: #3a9e5c !important; }
+    .odd-chip.wrong { background: #f8d7d7 !important; border-color: #c94f4f !important; }
+    .odd-chip.locked { pointer-events: none; opacity: 0.9; }
+
+    /* ---------- BUTTONS ---------- */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    .btn {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.1rem;
+      padding: 0.65rem 1.8rem;
+      border: none;
+      border-radius: 50px;
+      background: #dbbf9b;
+      color: #2d1e10;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 6px 0 #b69570;
+      letter-spacing: 0.5px;
+      touch-action: manipulation;
+    }
+
+    .btn:hover { background: #e8cfb2; transform: translateY(-2px); box-shadow: 0 8px 0 #b69570; }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b69570; }
+    .btn:disabled { opacity: 0.5; pointer-events: none; transform: none; box-shadow: 0 4px 0 #b69570; }
+
+    .btn-send { background: #7aa87b; color: #f5fff5; box-shadow: 0 6px 0 #568356; }
+    .btn-send:hover { background: #8fbc90; box-shadow: 0 8px 0 #568356; }
+
+    .btn-check {
+      background: #b48b63;
+      color: #fff8f0;
+      box-shadow: 0 6px 0 #8e6b47;
+      font-size: 1rem;
+      padding: 0.5rem 1.6rem;
+    }
+
+    .btn-check:hover { background: #c49e76; box-shadow: 0 8px 0 #8e6b47; }
+
+    /* ---------- EXPLANATION / RESULTS ---------- */
+    .explanation {
+      font-size: 0.85rem;
+      color: #6b4d32;
+      background: #fcf6ef;
+      padding: 0.3rem 0.8rem;
+      border-radius: 10px;
+      margin: 0.15rem 0 0.4rem;
+      border-left: 4px solid #dbbf9b;
+      font-family: 'Jua', sans-serif;
+      display: inline-block;
+    }
+
+    .result-box {
+      background: #f5ede3;
+      border-radius: 2rem;
+      padding: 1.5rem 2rem;
+      margin-top: 1rem;
+      border: 2px dashed #dbbf9b;
+      text-align: center;
+      font-size: 1.2rem;
+      display: none;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score {
+      font-family: 'Bobby Jones', cursive;
+      font-size: 2.2rem;
+      color: #4e3a26;
+    }
+
+    .exercise-result {
+      font-family: 'Bobby Jones', cursive;
+      font-size: 1.6rem;
+      color: #4e3a26;
+      margin-bottom: 0.3rem;
+    }
+
+    .hint {
+      font-size: 0.9rem;
+      color: #8a6d54;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    ol { padding-left: 1.6rem; }
+    li { margin-bottom: 1rem; }
+
+    @media (max-width: 700px) {
+      .page { padding: 1.5rem 1rem; }
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+      .btn { font-size: 1rem; padding: 0.6rem 1.2rem; }
+      .word-chip { font-size: 0.9rem; padding: 0.25rem 0.7rem; }
+      .categorize-grid { grid-template-columns: 1fr; }
+      .drop-zone { min-width: 100px; }
+      .match-table select { min-width: 110px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Vocabulary Homework<br />Daily Routines · Home & Location · Jobs</h1>
+    <div class="subhead">Units 16 · 17 · 35 · Revision & Consolidation</div>
+
+    <!-- ============================================================
+         EXERCISE 1 — DRAG & DROP
+    ============================================================ -->
+    <div class="exercise" id="ex1">
+      <h2>1. Complete the daily routine sentences. Drag the correct phrase into each gap.</h2>
+      <p class="hint">Drag a phrase into a gap, or tap a phrase then tap a gap. Tap a placed phrase to send it back.</p>
+      <div class="word-bank" id="bankEx1">
+        <span class="bank-label">Word bank:</span>
+      </div>
+      <ol>
+        <li>I usually <span class="drop-zone" id="e1_1" data-answer="wake up"><span class="placeholder">drop here</span></span> at about 7.30, but I don't <span class="drop-zone" id="e1_2" data-answer="get up"><span class="placeholder">drop here</span></span> until 7.45.</li>
+        <li>In the morning I <span class="drop-zone" id="e1_3" data-answer="have a shower"><span class="placeholder">drop here</span></span> and then <span class="drop-zone" id="e1_4" data-answer="brush my teeth"><span class="placeholder">drop here</span></span> before breakfast.</li>
+        <li>If I <span class="drop-zone" id="e1_5" data-answer="have a late night"><span class="placeholder">drop here</span></span>, I sometimes <span class="drop-zone" id="e1_6" data-answer="have a sleep"><span class="placeholder">drop here</span></span> in the afternoon.</li>
+        <li>I usually <span class="drop-zone" id="e1_7" data-answer="go to bed"><span class="placeholder">drop here</span></span> around 10.30 and fall asleep straight away.</li>
+        <li>When I get home from college, I only have time to <span class="drop-zone" id="e1_8" data-answer="have a wash"><span class="placeholder">drop here</span></span> before dinner.</li>
+      </ol>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx1">✓ Check Exercise 1</button>
+      </div>
+      <div class="result-box" id="resultEx1">
+        <div class="exercise-result" id="scoreEx1">0 / 8</div>
+        <div id="detailsEx1" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 2 — MATCHING
+    ============================================================ -->
+    <div class="exercise" id="ex2">
+      <h2>2. Match the two halves to make collocations from the unit.</h2>
+      <p class="hint">Choose the correct ending for each beginning.</p>
+      <table class="match-table">
+        <tr><td>1. have a light</td><td><select id="e2_1" data-answer="lunch"><option value="">—</option></select></td></tr>
+        <tr><td>2. feed</td><td><select id="e2_2" data-answer="the cat"><option value="">—</option></select></td></tr>
+        <tr><td>3. get a</td><td><select id="e2_3" data-answer="a takeaway"><option value="">—</option></select></td></tr>
+        <tr><td>4. make</td><td><select id="e2_4" data-answer="my bed"><option value="">—</option></select></td></tr>
+        <tr><td>5. do</td><td><select id="e2_5" data-answer="the shopping"><option value="">—</option></select></td></tr>
+      </table>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx2">✓ Check Exercise 2</button>
+      </div>
+      <div class="result-box" id="resultEx2">
+        <div class="exercise-result" id="scoreEx2">0 / 5</div>
+        <div id="detailsEx2" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 3 — CATEGORISE
+    ============================================================ -->
+    <div class="exercise" id="ex3">
+      <h2>3. Drag each word into the correct category.</h2>
+      <p class="hint">Drag a word into a box, or tap a word then tap a box. Tap a placed word to move it back.</p>
+      <div class="word-bank" id="bankEx3">
+        <span class="bank-label">Word bank:</span>
+      </div>
+      <div class="categorize-grid">
+        <div class="cat-box" id="catLoc" data-category="catLoc"><h4>Location</h4></div>
+        <div class="cat-box" id="catBuild" data-category="catBuild"><h4>Building / Features</h4></div>
+        <div class="cat-box" id="catAction" data-category="catAction"><h4>Things you do / can do</h4></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx3">✓ Check Exercise 3</button>
+      </div>
+      <div class="result-box" id="resultEx3">
+        <div class="exercise-result" id="scoreEx3">0 / 12</div>
+        <div id="detailsEx3" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 4 — DRAG & DROP
+    ============================================================ -->
+    <div class="exercise" id="ex4">
+      <h2>4. Complete the sentences with the correct job. Drag the words into the gaps.</h2>
+      <p class="hint">Drag a word into a gap, or tap a word then tap a gap. Tap a placed word to send it back.</p>
+      <div class="word-bank" id="bankEx4">
+        <span class="bank-label">Word bank:</span>
+      </div>
+      <ol>
+        <li>Someone who designs buildings is an <span class="drop-zone" id="e4_1" data-answer="architect"><span class="placeholder">drop here</span></span>.</li>
+        <li>Someone who repairs water pipes is a <span class="drop-zone" id="e4_2" data-answer="plumber"><span class="placeholder">drop here</span></span>.</li>
+        <li>Someone who operates on people in hospital is a <span class="drop-zone" id="e4_3" data-answer="surgeon"><span class="placeholder">drop here</span></span>.</li>
+        <li>Someone who treats sick animals is a <span class="drop-zone" id="e4_4" data-answer="vet"><span class="placeholder">drop here</span></span>.</li>
+        <li>Someone who repairs cars is a <span class="drop-zone" id="e4_5" data-answer="mechanic"><span class="placeholder">drop here</span></span>.</li>
+        <li>Someone who installs lights and sockets is an <span class="drop-zone" id="e4_6" data-answer="electrician"><span class="placeholder">drop here</span></span>.</li>
+        <li>Someone who looks after your teeth is a <span class="drop-zone" id="e4_7" data-answer="dentist"><span class="placeholder">drop here</span></span>.</li>
+        <li>Someone who controls the financial situation of a company is an <span class="drop-zone" id="e4_8" data-answer="accountant"><span class="placeholder">drop here</span></span>.</li>
+        <li>Someone who puts out fires is a <span class="drop-zone" id="e4_9" data-answer="firefighter"><span class="placeholder">drop here</span></span>.</li>
+        <li>Someone who represents people with legal problems is a <span class="drop-zone" id="e4_10" data-answer="lawyer"><span class="placeholder">drop here</span></span>.</li>
+      </ol>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx4">✓ Check Exercise 4</button>
+      </div>
+      <div class="result-box" id="resultEx4">
+        <div class="exercise-result" id="scoreEx4">0 / 10</div>
+        <div id="detailsEx4" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 5 — TRUE/FALSE
+    ============================================================ -->
+    <div class="exercise" id="ex5">
+      <h2>5. True or false? Decide if each sentence is true or false according to the unit.</h2>
+      <div id="tfContainer"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx5">✓ Check Exercise 5</button>
+      </div>
+      <div class="result-box" id="resultEx5">
+        <div class="exercise-result" id="scoreEx5">0 / 8</div>
+        <div id="detailsEx5" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 6 — SENTENCE BUILDER (click to build)
+    ============================================================ -->
+    <div class="exercise" id="ex6">
+      <h2>6. Put the words in the correct order to make daily routine sentences.</h2>
+      <p class="hint">Click a word in the bank to add it to the sentence. Click a word in the sentence to return it to the bank.</p>
+      <div id="builderContainer"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx6">✓ Check Exercise 6</button>
+      </div>
+      <div class="result-box" id="resultEx6">
+        <div class="exercise-result" id="scoreEx6">0 / 4</div>
+        <div id="detailsEx6" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 7 — MULTIPLE CHOICE
+    ============================================================ -->
+    <div class="exercise" id="ex7">
+      <h2>7. Choose the correct word or phrase to complete each sentence.</h2>
+      <ol>
+        <li>I usually <span class="choice-group" id="cg_e7_1"><label><input type="radio" name="e7_1" value="do" /> do</label><label><input type="radio" name="e7_1" value="make" /> make</label></span> my bed before I leave the house.</li>
+        <li>We live on the <span class="choice-group" id="cg_e7_2"><label><input type="radio" name="e7_2" value="outskirts" /> outskirts</label><label><input type="radio" name="e7_2" value="centre" /> centre</label></span> of town, so it's quiet.</li>
+        <li>The <span class="choice-group" id="cg_e7_3"><label><input type="radio" name="e7_3" value="architect" /> architect</label><label><input type="radio" name="e7_3" value="accountant" /> accountant</label></span> designed our new house.</li>
+        <li>She's a <span class="choice-group" id="cg_e7_4"><label><input type="radio" name="e7_4" value="vet" /> vet</label><label><input type="radio" name="e7_4" value="surgeon" /> surgeon</label></span> – she looks after animals, not people.</li>
+        <li>My dad <span class="choice-group" id="cg_e7_5"><label><input type="radio" name="e7_5" value="does" /> does</label><label><input type="radio" name="e7_5" value="makes" /> makes</label></span> the washing every Sunday.</li>
+        <li>We don't have <span class="choice-group" id="cg_e7_6"><label><input type="radio" name="e7_6" value="central heating" /> central heating</label><label><input type="radio" name="e7_6" value="a balcony" /> a balcony</label></span>, so the house is cold in winter.</li>
+        <li>The <span class="choice-group" id="cg_e7_7"><label><input type="radio" name="e7_7" value="plumber" /> plumber</label><label><input type="radio" name="e7_7" value="electrician" /> electrician</label></span> fixed the broken pipe in the bathroom.</li>
+        <li>I <span class="choice-group" id="cg_e7_8"><label><input type="radio" name="e7_8" value="rent" /> rent</label><label><input type="radio" name="e7_8" value="own" /> own</label></span> my flat – I pay the landlord every month.</li>
+      </ol>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx7">✓ Check Exercise 7</button>
+      </div>
+      <div class="result-box" id="resultEx7">
+        <div class="exercise-result" id="scoreEx7">0 / 8</div>
+        <div id="detailsEx7" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 8 — DRAG & DROP
+    ============================================================ -->
+    <div class="exercise" id="ex8">
+      <h2>8. Drag the word that matches each definition.</h2>
+      <p class="hint">Drag a word into a gap, or tap a word then tap a gap. Tap a placed word to send it back.</p>
+      <div class="word-bank" id="bankEx8">
+        <span class="bank-label">Word bank:</span>
+      </div>
+      <ol>
+        <li>A small, old, attractive house in the country: <span class="drop-zone" id="e8_1" data-answer="cottage"><span class="placeholder">drop here</span></span></li>
+        <li>A machine that takes people up or down a floor: <span class="drop-zone" id="e8_2" data-answer="lift"><span class="placeholder">drop here</span></span></li>
+        <li>The area at the edge of a town: <span class="drop-zone" id="e8_3" data-answer="outskirts"><span class="placeholder">drop here</span></span></li>
+        <li>To pay money every month to use a flat: <span class="drop-zone" id="e8_4" data-answer="rent"><span class="placeholder">drop here</span></span></li>
+        <li>A system that keeps the air cool: <span class="drop-zone" id="e8_5" data-answer="air conditioning"><span class="placeholder">drop here</span></span></li>
+        <li>A person who repairs cars: <span class="drop-zone" id="e8_6" data-answer="mechanic"><span class="placeholder">drop here</span></span></li>
+        <li>A doctor who operates on people: <span class="drop-zone" id="e8_7" data-answer="surgeon"><span class="placeholder">drop here</span></span></li>
+        <li>The things you can see from a place: <span class="drop-zone" id="e8_8" data-answer="views"><span class="placeholder">drop here</span></span></li>
+        <li>A building with many flats in it: <span class="drop-zone" id="e8_9" data-answer="block of flats"><span class="placeholder">drop here</span></span></li>
+        <li>A person who designs buildings: <span class="drop-zone" id="e8_10" data-answer="architect"><span class="placeholder">drop here</span></span></li>
+      </ol>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx8">✓ Check Exercise 8</button>
+      </div>
+      <div class="result-box" id="resultEx8">
+        <div class="exercise-result" id="scoreEx8">0 / 10</div>
+        <div id="detailsEx8" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 9 — ODD ONE OUT
+    ============================================================ -->
+    <div class="exercise" id="ex9">
+      <h2>9. Odd one out. In each group, one word does not belong. Click the odd word.</h2>
+      <div id="oddContainer"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx9">✓ Check Exercise 9</button>
+      </div>
+      <div class="result-box" id="resultEx9">
+        <div class="exercise-result" id="scoreEx9">0 / 5</div>
+        <div id="detailsEx9" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 10 — DRAG & DROP
+    ============================================================ -->
+    <div class="exercise" id="ex10">
+      <h2>10. Complete the text. Drag the phrases into the gaps.</h2>
+      <p class="hint">Drag a phrase into a gap, or tap a phrase then tap a gap. Tap a placed phrase to send it back.</p>
+      <div class="word-bank" id="bankEx10">
+        <span class="bank-label">Word bank:</span>
+      </div>
+      <p>
+        On weekdays I usually <span class="drop-zone" id="e10_1" data-answer="wake up"><span class="placeholder">drop here</span></span> at 7.00, but I don't
+        <span class="drop-zone" id="e10_2" data-answer="get up"><span class="placeholder">drop here</span></span> until 7.15. First I
+        <span class="drop-zone" id="e10_3" data-answer="have a shower"><span class="placeholder">drop here</span></span> and
+        <span class="drop-zone" id="e10_4" data-answer="brush my teeth"><span class="placeholder">drop here</span></span>. Then I
+        <span class="drop-zone" id="e10_5" data-answer="have breakfast"><span class="placeholder">drop here</span></span> before I leave for school.
+        In the afternoon, if I'm tired, I <span class="drop-zone" id="e10_6" data-answer="have a sleep"><span class="placeholder">drop here</span></span> for half an hour.
+        I usually <span class="drop-zone" id="e10_7" data-answer="go to bed"><span class="placeholder">drop here</span></span> at about 10.30.
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx10">✓ Check Exercise 10</button>
+      </div>
+      <div class="result-box" id="resultEx10">
+        <div class="exercise-result" id="scoreEx10">0 / 7</div>
+        <div id="detailsEx10" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         GLOBAL SEND BUTTON
+    ============================================================ -->
+    <div class="btn-row" style="margin-top:2.5rem;">
+      <button class="btn btn-send" id="sendBtn" disabled>✉ Send all results to teacher</button>
+    </div>
+
+    <div class="result-box" id="globalResultBox">
+      <div class="result-score" id="globalScoreDisplay">0 / 0</div>
+      <div id="globalResultDetails" style="margin-top:0.6rem; font-size:1rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ============================================================
+      //  CONFIG
+      // ============================================================
+      const FORMSPREE_URL = 'https://formspree.io/f/xgakqbrq';
+      const checkedExercises = {};
+      const exerciseScores = {};
+      const exerciseTotals = { ex1: 8, ex2: 5, ex3: 12, ex4: 10, ex5: 8, ex6: 4, ex7: 8, ex8: 10, ex9: 5, ex10: 7 };
+      const allErrors = [];
+      const allMissed = [];
+
+      // ============================================================
+      //  HELPERS
+      // ============================================================
+      function normalize(str) {
+        return str.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').replace(/[.,!?;]/g, '').trim();
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function makeChip(text, word, exId) {
+        const el = document.createElement('span');
+        el.className = 'word-chip';
+        el.textContent = text;
+        el.dataset.word = word;
+        el.dataset.ex = exId;
+        return el;
+      }
+
+      // ============================================================
+      //  DRAG & DROP ENGINE
+      //  Uses global variables + drop event on zones.
+      // ============================================================
+      let dragData = null; // { chip, fromBank, exId }
+
+      function attachDrag(chip, exId) {
+        chip.draggable = true;
+        chip.addEventListener('dragstart', function(e) {
+          if (checkedExercises[exId]) { e.preventDefault(); return; }
+          dragData = { chip: this, exId };
+          e.dataTransfer.setData('text/plain', this.dataset.word);
+          e.dataTransfer.effectAllowed = 'move';
+          this.style.opacity = '0.4';
+        });
+        chip.addEventListener('dragend', function() {
+          this.style.opacity = '';
+          dragData = null;
+        });
+      }
+
+      function attachDropZone(zone, exId, bank) {
+        zone.addEventListener('dragover', function(e) {
+          if (checkedExercises[exId]) return;
+          e.preventDefault();
+          this.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', function() {
+          this.classList.remove('drag-over');
+        });
+        zone.addEventListener('drop', function(e) {
+          e.preventDefault();
+          this.classList.remove('drag-over');
+          if (checkedExercises[exId]) return;
+          if (!dragData || dragData.exId !== exId) return;
+          const chip = dragData.chip;
+          // Remove existing chip from this zone
+          this.querySelectorAll('.word-chip').forEach(c => {
+            c.remove();
+          });
+          // Remove placeholder
+          const ph = this.querySelector('.placeholder');
+          if (ph) ph.remove();
+          // Add chip
+          this.appendChild(chip);
+          this.classList.add('filled');
+          chip.style.opacity = '';
+        });
+        // Click to return to bank
+        zone.addEventListener('click', function(e) {
+          if (checkedExercises[exId]) return;
+          const chip = e.target.closest('.word-chip');
+          if (chip) {
+            bank.appendChild(chip);
+            this.classList.remove('filled');
+            if (!this.querySelector('.word-chip')) {
+              const ph = document.createElement('span');
+              ph.className = 'placeholder';
+              ph.textContent = 'drop here';
+              this.appendChild(ph);
+            }
+          }
+        });
+      }
+
+      // ============================================================
+      //  EXERCISE 1
+      // ============================================================
+      (function buildEx1() {
+        const bank = document.getElementById('bankEx1');
+        const words = ['wake up', 'get up', 'have a shower', 'brush my teeth', 'have a late night', 'have a sleep', 'go to bed', 'have a wash'];
+        shuffle(words).forEach(w => {
+          const chip = makeChip(w, w, 'ex1');
+          attachDrag(chip, 'ex1');
+          bank.appendChild(chip);
+        });
+        document.querySelectorAll('.drop-zone[id^="e1_"]').forEach(z => attachDropZone(z, 'ex1', bank));
+      })();
+
+      // ============================================================
+      //  EXERCISE 3
+      // ============================================================
+      (function buildEx3() {
+        const bank = document.getElementById('bankEx3');
+        const words = ['outskirts', 'balcony', 'central heating', 'lift', 'rent', 'air conditioning', 'front door', 'own', 'top floor', 'views', 'cottage', 'move'];
+        shuffle(words).forEach(w => {
+          const chip = makeChip(w, w, 'ex3');
+          attachDrag(chip, 'ex3');
+          bank.appendChild(chip);
+        });
+        ['catLoc', 'catBuild', 'catAction'].forEach(id => {
+          const box = document.getElementById(id);
+          box.addEventListener('dragover', e => {
+            if (checkedExercises.ex3) return;
+            e.preventDefault();
+            box.classList.add('drag-over');
+          });
+          box.addEventListener('dragleave', () => box.classList.remove('drag-over'));
+          box.addEventListener('drop', e => {
+            e.preventDefault();
+            box.classList.remove('drag-over');
+            if (checkedExercises.ex3) return;
+            if (dragData && dragData.exId === 'ex3') {
+              box.appendChild(dragData.chip);
+              dragData.chip.style.opacity = '';
+            }
+          });
+          box.addEventListener('click', e => {
+            if (checkedExercises.ex3) return;
+            const chip = e.target.closest('.word-chip');
+            if (chip) bank.appendChild(chip);
+          });
+        });
+      })();
+
+      // ============================================================
+      //  EXERCISE 4
+      // ============================================================
+      (function buildEx4() {
+        const bank = document.getElementById('bankEx4');
+        const words = ['architect', 'lawyer', 'plumber', 'surgeon', 'vet', 'mechanic', 'electrician', 'accountant', 'dentist', 'firefighter'];
+        shuffle(words).forEach(w => {
+          const chip = makeChip(w, w, 'ex4');
+          attachDrag(chip, 'ex4');
+          bank.appendChild(chip);
+        });
+        document.querySelectorAll('.drop-zone[id^="e4_"]').forEach(z => attachDropZone(z, 'ex4', bank));
+      })();
+
+      // ============================================================
+      //  EXERCISE 8
+      // ============================================================
+      (function buildEx8() {
+        const bank = document.getElementById('bankEx8');
+        const words = ['cottage', 'lift', 'outskirts', 'rent', 'air conditioning', 'mechanic', 'surgeon', 'views', 'block of flats', 'architect'];
+        shuffle(words).forEach(w => {
+          const chip = makeChip(w, w, 'ex8');
+          attachDrag(chip, 'ex8');
+          bank.appendChild(chip);
+        });
+        document.querySelectorAll('.drop-zone[id^="e8_"]').forEach(z => attachDropZone(z, 'ex8', bank));
+      })();
+
+      // ============================================================
+      //  EXERCISE 10
+      // ============================================================
+      (function buildEx10() {
+        const bank = document.getElementById('bankEx10');
+        const words = ['wake up', 'get up', 'have a shower', 'brush my teeth', 'have breakfast', 'have a sleep', 'go to bed'];
+        shuffle(words).forEach(w => {
+          const chip = makeChip(w, w, 'ex10');
+          attachDrag(chip, 'ex10');
+          bank.appendChild(chip);
+        });
+        document.querySelectorAll('.drop-zone[id^="e10_"]').forEach(z => attachDropZone(z, 'ex10', bank));
+      })();
+
+      // ============================================================
+      //  EXERCISE 2 — MATCHING
+      // ============================================================
+      (function buildEx2() {
+        const endings = ['lunch', 'the cat', 'a takeaway', 'my bed', 'the shopping'];
+        for (let i = 1; i <= 5; i++) {
+          const sel = document.getElementById('e2_' + i);
+          shuffle(endings).forEach(o => {
+            const opt = document.createElement('option');
+            opt.value = o;
+            opt.textContent = o;
+            sel.appendChild(opt);
+          });
+        }
+      })();
+
+      // ============================================================
+      //  EXERCISE 5 — TRUE/FALSE
+      // ============================================================
+      const EX5_ITEMS = [
+        { text: 'A cottage is a small, old house in the country.', answer: 'true' },
+        { text: 'A balcony is inside the flat.', answer: 'false' },
+        { text: 'If you rent a flat, you own it.', answer: 'false' },
+        { text: 'The outskirts are at the edge of town.', answer: 'true' },
+        { text: 'Central heating keeps the whole house warm.', answer: 'true' },
+        { text: 'A lift takes people up and down floors.', answer: 'true' },
+        { text: 'A surgeon treats animals.', answer: 'false' },
+        { text: 'A plumber repairs water pipes.', answer: 'true' },
+      ];
+
+      (function buildEx5() {
+        const container = document.getElementById('tfContainer');
+        EX5_ITEMS.forEach((item, idx) => {
+          const div = document.createElement('div');
+          div.className = 'true-false';
+          div.id = 'tf_ex5_' + idx;
+          div.innerHTML = `<span style="font-family:'Jua',sans-serif;">${idx + 1}. ${item.text}</span>
+            <label><input type="radio" name="ex5_${idx}" value="true" /> True</label>
+            <label><input type="radio" name="ex5_${idx}" value="false" /> False</label>`;
+          container.appendChild(div);
+        });
+      })();
+
+      // ============================================================
+      //  EXERCISE 6 — SENTENCE BUILDER
+      // ============================================================
+      const EX6_ITEMS = [
+        { words: ['I', 'usually', 'at', 'wake up', '7.30'], correct: 'I usually wake up at 7.30.' },
+        { words: ['She', 'a', 'every', 'has', 'morning', 'shower'], correct: 'She has a shower every morning.' },
+        { words: ['We', 'the', 'live', 'on', 'of', 'outskirts', 'town'], correct: 'We live on the outskirts of town.' },
+        { words: ['My', 'is', 'a', 'father', 'plumber'], correct: 'My father is a plumber.' },
+      ];
+
+      (function buildEx6() {
+        const container = document.getElementById('builderContainer');
+        EX6_ITEMS.forEach((item, idx) => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'sentence-builder';
+          wrapper.dataset.idx = idx;
+
+          const label = document.createElement('div');
+          label.className = 'sentence-label';
+          label.innerHTML = `<strong>${idx + 1}.</strong>`;
+
+          // Sentence line (where words go)
+          const line = document.createElement('div');
+          line.className = 'sentence-line';
+          line.id = 'line_ex6_' + idx;
+          line.innerHTML = '<span class="sentence-placeholder">click words below to build your sentence…</span>';
+
+          // Bank row
+          const bankRow = document.createElement('div');
+          bankRow.className = 'chip-bank';
+          bankRow.id = 'bank_ex6_' + idx;
+
+          const shuffled = shuffle(item.words);
+          shuffled.forEach(w => {
+            const chip = document.createElement('span');
+            chip.className = 'word-chip';
+            chip.textContent = w;
+            chip.dataset.word = w;
+            chip.dataset.ex = 'ex6';
+            chip.dataset.item = idx;
+
+            chip.addEventListener('click', function() {
+              if (checkedExercises.ex6) return;
+              const currentParent = this.parentElement;
+              if (currentParent === bankRow) {
+                // Move to line
+                const ph = line.querySelector('.sentence-placeholder');
+                if (ph) ph.remove();
+                line.appendChild(this);
+              } else {
+                // Move back to bank
+                bankRow.appendChild(this);
+                if (!line.querySelector('.word-chip')) {
+                  line.innerHTML = '<span class="sentence-placeholder">click words below to build your sentence…</span>';
+                }
+              }
+            });
+
+            bankRow.appendChild(chip);
+          });
+
+          // Allow drag into line
+          line.addEventListener('dragover', e => {
+            if (checkedExercises.ex6) return;
+            e.preventDefault();
+            line.style.borderColor = '#b48b63';
+          });
+          line.addEventListener('dragleave', () => {
+            line.style.borderColor = '';
+          });
+          line.addEventListener('drop', e => {
+            e.preventDefault();
+            line.style.borderColor = '';
+            if (checkedExercises.ex6) return;
+            if (dragData && dragData.exId === 'ex6') {
+              const ph = line.querySelector('.sentence-placeholder');
+              if (ph) ph.remove();
+              line.appendChild(dragData.chip);
+              dragData.chip.style.opacity = '';
+            }
+          });
+          // Allow drag back to bank
+          bankRow.addEventListener('dragover', e => {
+            if (checkedExercises.ex6) return;
+            e.preventDefault();
+          });
+          bankRow.addEventListener('drop', e => {
+            e.preventDefault();
+            if (checkedExercises.ex6) return;
+            if (dragData && dragData.exId === 'ex6') {
+              bankRow.appendChild(dragData.chip);
+              dragData.chip.style.opacity = '';
+              if (!line.querySelector('.word-chip')) {
+                line.innerHTML = '<span class="sentence-placeholder">click words below to build your sentence…</span>';
+              }
+            }
+          });
+
+          wrapper.appendChild(label);
+          wrapper.appendChild(line);
+          wrapper.appendChild(bankRow);
+          container.appendChild(wrapper);
+        });
+      })();
+
+      // ============================================================
+      //  EXERCISE 7 — MULTIPLE CHOICE
+      // ============================================================
+      const ANS_EX7 = {
+        e7_1: 'make', e7_2: 'outskirts', e7_3: 'architect', e7_4: 'vet',
+        e7_5: 'does', e7_6: 'central heating', e7_7: 'plumber', e7_8: 'rent'
+      };
+
+      // ============================================================
+      //  EXERCISE 9 — ODD ONE OUT
+      // ============================================================
+      const EX9_ITEMS = [
+        { words: ['wake up', 'get up', 'go to bed', 'make my bed'], odd: 'make my bed' },
+        { words: ['balcony', 'lift', 'front door', 'plumber'], odd: 'plumber' },
+        { words: ['architect', 'lawyer', 'cottage', 'accountant'], odd: 'cottage' },
+        { words: ['outskirts', 'centre', 'views', 'top floor'], odd: 'views' },
+        { words: ['have a shower', 'have a wash', 'brush my teeth', 'do the shopping'], odd: 'do the shopping' },
+      ];
+
+      (function buildEx9() {
+        const container = document.getElementById('oddContainer');
+        EX9_ITEMS.forEach((item, idx) => {
+          const div = document.createElement('div');
+          div.style.marginBottom = '1rem';
+          div.innerHTML = `<div style="font-family:'Jua',sans-serif; margin-bottom:0.3rem;"><strong>${idx + 1}.</strong> Which is the odd one out?</div>`;
+          const chipRow = document.createElement('div');
+          chipRow.style.display = 'flex';
+          chipRow.style.flexWrap = 'wrap';
+          chipRow.style.gap = '0.5rem';
+          item.words.forEach(w => {
+            const chip = document.createElement('span');
+            chip.className = 'odd-chip';
+            chip.textContent = w;
+            chip.dataset.word = w;
+            chip.addEventListener('click', function() {
+              if (checkedExercises.ex9) return;
+              const parent = this.parentElement;
+              parent.querySelectorAll('.odd-chip').forEach(c => c.classList.remove('selected'));
+              this.classList.add('selected');
+            });
+            chipRow.appendChild(chip);
+          });
+          div.appendChild(chipRow);
+          container.appendChild(div);
+        });
+      })();
+
+      // ============================================================
+      //  ANSWER MAPS
+      // ============================================================
+      const ANS_EX1 = {
+        e1_1: ['wake up'], e1_2: ['get up'], e1_3: ['have a shower'], e1_4: ['brush my teeth', 'clean my teeth'],
+        e1_5: ['have a late night'], e1_6: ['have a sleep'], e1_7: ['go to bed'], e1_8: ['have a wash']
+      };
+
+      const ANS_EX2 = { e2_1: 'lunch', e2_2: 'the cat', e2_3: 'a takeaway', e2_4: 'my bed', e2_5: 'the shopping' };
+
+      const EX3_CORRECT = {
+        catLoc: ['outskirts', 'views', 'move'],
+        catBuild: ['balcony', 'central heating', 'lift', 'air conditioning', 'front door', 'top floor', 'cottage'],
+        catAction: ['rent', 'own']
+      };
+
+      const ANS_EX4 = {
+        e4_1: ['architect'], e4_2: ['plumber'], e4_3: ['surgeon'], e4_4: ['vet'], e4_5: ['mechanic'],
+        e4_6: ['electrician'], e4_7: ['dentist'], e4_8: ['accountant'], e4_9: ['firefighter', 'fireman'], e4_10: ['lawyer']
+      };
+
+      const ANS_EX8 = {
+        e8_1: ['cottage'], e8_2: ['lift'], e8_3: ['outskirts'], e8_4: ['rent'], e8_5: ['air conditioning'],
+        e8_6: ['mechanic'], e8_7: ['surgeon'], e8_8: ['views'], e8_9: ['block of flats'], e8_10: ['architect']
+      };
+
+      const ANS_EX10 = {
+        e10_1: ['wake up'], e10_2: ['get up'], e10_3: ['have a shower'], e10_4: ['brush my teeth', 'clean my teeth'],
+        e10_5: ['have breakfast'], e10_6: ['have a sleep'], e10_7: ['go to bed']
+      };
+
+      // ============================================================
+      //  CHECK FUNCTIONS
+      // ============================================================
+      function addExp(el, text) {
+        let exp = el.nextElementSibling;
+        if (!exp || !exp.classList.contains('explanation')) {
+          exp = document.createElement('span');
+          exp.className = 'explanation';
+          el.parentNode.insertBefore(exp, el.nextSibling);
+        }
+        exp.textContent = text;
+        exp.style.display = 'inline-block';
+      }
+
+      function checkExercise(exNum) {
+        if (checkedExercises[exNum]) return;
+        checkedExercises[exNum] = true;
+
+        let correctCount = 0;
+        let totalCount = 0;
+        const errors = [];
+        const missed = [];
+
+        // ---- DRAG & DROP (1, 4, 8, 10) ----
+        if ([1, 4, 8, 10].includes(exNum)) {
+          const ansMap = { 1: ANS_EX1, 4: ANS_EX4, 8: ANS_EX8, 10: ANS_EX10 }[exNum];
+          const prefix = 'e' + exNum + '_';
+          const zones = document.querySelectorAll(`.drop-zone[id^="${prefix}"]`);
+          totalCount = zones.length;
+          zones.forEach(zone => {
+            const id = zone.id;
+            const userWord = zone.querySelector('.word-chip')?.dataset.word || '';
+            const variants = ansMap[id] || [];
+            const isCorrect = variants.some(v => normalize(v) === normalize(userWord));
+            zone.classList.add('locked');
+            zone.querySelectorAll('.word-chip').forEach(c => {
+              c.classList.add('locked');
+              c.draggable = false;
+            });
+            if (userWord === '') {
+              missed.push({ ex: exNum, id });
+              zone.classList.add('wrong');
+              addExp(zone, ' ⚠️ Missed. Correct: ' + variants[0]);
+            } else if (isCorrect) {
+              correctCount++;
+              zone.classList.add('correct');
+            } else {
+              errors.push({ ex: exNum, id, userVal: userWord, correct: variants[0] });
+              zone.classList.add('wrong');
+              addExp(zone, ` ❌ You wrote "${userWord}". Correct: "${variants[0]}"`);
+            }
+          });
+        }
+
+        // ---- EXERCISE 2 ----
+        if (exNum === 2) {
+          totalCount = 5;
+          for (let i = 1; i <= 5; i++) {
+            const sel = document.getElementById('e2_' + i);
+            const id = 'e2_' + i;
+            const userVal = sel.value;
+            const correct = ANS_EX2[id];
+            sel.disabled = true;
+            if (!userVal) {
+              missed.push({ ex: 2, id: 'Ex2 item ' + i });
+              sel.classList.add('wrong');
+              addExp(sel, ' ⚠️ Missed. Correct: ' + correct);
+            } else if (userVal === correct) {
+              correctCount++;
+              sel.classList.add('correct');
+            } else {
+              errors.push({ ex: 2, id: 'Ex2 item ' + i, userVal, correct });
+              sel.classList.add('wrong');
+              addExp(sel, ` ❌ You chose "${userVal}". Correct: "${correct}"`);
+            }
+          }
+        }
+
+        // ---- EXERCISE 3 ----
+        if (exNum === 3) {
+          const boxes = { catLoc: document.getElementById('catLoc'), catBuild: document.getElementById('catBuild'), catAction: document.getElementById('catAction') };
+          Object.keys(boxes).forEach(key => {
+            boxes[key].classList.add('locked');
+            boxes[key].querySelectorAll('.word-chip').forEach(chip => {
+              chip.classList.add('locked');
+              chip.draggable = false;
+              const word = chip.dataset.word;
+              if (EX3_CORRECT[key].includes(word)) {
+                correctCount++;
+                chip.classList.add('correct');
+              } else {
+                errors.push({ ex: 3, id: 'Ex3: ' + word, userVal: 'wrong category', correct: 'check category' });
+                chip.classList.add('wrong');
+                addExp(chip, ' ❌ Wrong category');
+              }
+            });
+          });
+          document.querySelectorAll('#bankEx3 .word-chip').forEach(chip => {
+            chip.classList.add('locked');
+            missed.push({ ex: 3, id: 'Ex3: ' + chip.dataset.word });
+          });
+          totalCount = 12;
+        }
+
+        // ---- EXERCISE 5 ----
+        if (exNum === 5) {
+          totalCount = EX5_ITEMS.length;
+          EX5_ITEMS.forEach((item, idx) => {
+            const container = document.getElementById('tf_ex5_' + idx);
+            const selected = document.querySelector(`input[name="ex5_${idx}"]:checked`);
+            container.classList.add('locked');
+            container.querySelectorAll('input').forEach(inp => inp.disabled = true);
+            if (!selected) {
+              missed.push({ ex: 5, id: 'Ex5 item ' + (idx + 1) });
+              container.classList.add('wrong');
+              addExp(container, ' ⚠️ Missed. Correct: ' + item.answer);
+            } else if (selected.value === item.answer) {
+              correctCount++;
+              container.classList.add('correct');
+            } else {
+              errors.push({ ex: 5, id: 'Ex5 item ' + (idx + 1), userVal: selected.value, correct: item.answer });
+              container.classList.add('wrong');
+              addExp(container, ` ❌ You chose "${selected.value}". Correct: "${item.answer}"`);
+            }
+          });
+        }
+
+        // ---- EXERCISE 6 ----
+        if (exNum === 6) {
+          totalCount = EX6_ITEMS.length;
+          for (let i = 0; i < EX6_ITEMS.length; i++) {
+            const line = document.getElementById('line_ex6_' + i);
+            const chips = line.querySelectorAll('.word-chip');
+            const userSentence = Array.from(chips).map(c => c.textContent).join(' ').replace(/\s+\./g, '.').trim();
+            const correct = EX6_ITEMS[i].correct;
+            const isCorrect = normalize(userSentence) === normalize(correct);
+            line.classList.add('locked');
+            line.style.pointerEvents = 'none';
+            line.querySelectorAll('.word-chip').forEach(c => c.classList.add('locked'));
+            if (chips.length === 0) {
+              missed.push({ ex: 6, id: 'Ex6 item ' + (i + 1) });
+              line.classList.add('wrong');
+              addExp(line, ' ⚠️ Missed. Correct: ' + correct);
+            } else if (isCorrect) {
+              correctCount++;
+              line.classList.add('correct');
+            } else {
+              errors.push({ ex: 6, id: 'Ex6 item ' + (i + 1), userVal: userSentence, correct });
+              line.classList.add('wrong');
+              addExp(line, ` ❌ You wrote "${userSentence}". Correct: "${correct}"`);
+            }
+          }
+        }
+
+        // ---- EXERCISE 7 ----
+        if (exNum === 7) {
+          totalCount = 8;
+          for (let i = 1; i <= 8; i++) {
+            const name = 'e7_' + i;
+            const group = document.getElementById('cg_' + name);
+            const selected = document.querySelector(`input[name="${name}"]:checked`);
+            const correct = ANS_EX7[name];
+            group.classList.add('locked');
+            group.querySelectorAll('input').forEach(inp => inp.disabled = true);
+            if (!selected) {
+              missed.push({ ex: 7, id: 'Ex7 item ' + i });
+              group.classList.add('wrong');
+              addExp(group, ' ⚠️ Missed. Correct: ' + correct);
+            } else if (selected.value === correct) {
+              correctCount++;
+              group.classList.add('correct');
+            } else {
+              errors.push({ ex: 7, id: 'Ex7 item ' + i, userVal: selected.value, correct });
+              group.classList.add('wrong');
+              addExp(group, ` ❌ You chose "${selected.value}". Correct: "${correct}"`);
+            }
+          }
+        }
+
+        // ---- EXERCISE 9 ----
+        if (exNum === 9) {
+          totalCount = EX9_ITEMS.length;
+          EX9_ITEMS.forEach((item, idx) => {
+            const container = document.querySelectorAll('#oddContainer > div')[idx];
+            const chips = container.querySelectorAll('.odd-chip');
+            const selected = container.querySelector('.odd-chip.selected');
+            chips.forEach(c => c.classList.add('locked'));
+            container.style.pointerEvents = 'none';
+            container.style.opacity = '0.9';
+            if (!selected) {
+              missed.push({ ex: 9, id: 'Ex9 item ' + (idx + 1) });
+              addExp(container, ' ⚠️ Missed. Correct: ' + item.odd);
+            } else if (selected.dataset.word === item.odd) {
+              correctCount++;
+              selected.classList.add('correct');
+            } else {
+              errors.push({ ex: 9, id: 'Ex9 item ' + (idx + 1), userVal: selected.dataset.word, correct: item.odd });
+              selected.classList.add('wrong');
+              addExp(container, ` ❌ You chose "${selected.dataset.word}". Correct: "${item.odd}"`);
+            }
+          });
+        }
+
+        // Store results
+        exerciseScores[exNum] = correctCount;
+        errors.forEach(e => allErrors.push(e));
+        missed.forEach(m => allMissed.push(m));
+
+        const scoreEl = document.getElementById('scoreEx' + exNum);
+        const detailsEl = document.getElementById('detailsEx' + exNum);
+        const resultBox = document.getElementById('resultEx' + exNum);
+        resultBox.classList.add('show');
+        scoreEl.textContent = correctCount + ' / ' + totalCount;
+
+        let detailsHtml = '';
+        if (errors.length > 0) {
+          detailsHtml += '<div style="text-align:left;"><strong>Errors:</strong><ul>';
+          errors.forEach(e => {
+            detailsHtml += `<li>${e.id}: you wrote "${e.userVal}" → correct: "${e.correct}"</li>`;
+          });
+          detailsHtml += '</ul></div>';
+        } else {
+          detailsHtml += '<div style="color:#3a9e5c;">All correct! Great job! 🎉</div>';
+        }
+        if (missed.length > 0) {
+          detailsHtml += '<div style="text-align:left; margin-top:0.4rem;"><strong>Missed:</strong><ul>';
+          missed.forEach(m => {
+            detailsHtml += `<li>${m.id} (not answered)</li>`;
+          });
+          detailsHtml += '</ul></div>';
+        }
+        detailsEl.innerHTML = detailsHtml;
+
+        document.getElementById('checkEx' + exNum).disabled = true;
+        updateGlobalSendButton();
+      }
+
+      function updateGlobalSendButton() {
+        const allChecked = ['ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8','ex9','ex10'].every(k => checkedExercises[k]);
+        document.getElementById('sendBtn').disabled = !allChecked;
+      }
+
+      // ============================================================
+      //  SEND RESULTS
+      // ============================================================
+      function sendResults() {
+        let totalCorrect = 0;
+        let totalItems = 0;
+        ['ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8','ex9','ex10'].forEach(k => {
+          totalCorrect += exerciseScores[k] || 0;
+          totalItems += exerciseTotals[k];
+        });
+
+        let message = `Score: ${totalCorrect} / ${totalItems}\n\n`;
+        if (allErrors.length > 0) {
+          message += 'Errors:\n';
+          allErrors.forEach(e => {
+            message += `- ${e.id}: you wrote "${e.userVal}" → correct: "${e.correct}"\n`;
+          });
+          message += '\n';
+        }
+        if (allMissed.length > 0) {
+          message += 'Missed:\n';
+          allMissed.forEach(m => { message += `- ${m.id}\n`; });
+        }
+        if (allErrors.length === 0 && allMissed.length === 0) {
+          message += 'All correct! 🎉';
+        }
+
+        const globalBox = document.getElementById('globalResultBox');
+        const globalScore = document.getElementById('globalScoreDisplay');
+        const globalDetails = document.getElementById('globalResultDetails');
+        globalBox.classList.add('show');
+        globalScore.textContent = totalCorrect + ' / ' + totalItems;
+
+        let detailsHtml = '';
+        if (allErrors.length > 0 || allMissed.length > 0) {
+          detailsHtml += '<div style="text-align:left; font-size:0.95rem; margin-top:0.5rem;"><strong>Details:</strong><ul>';
+          allErrors.forEach(e => { detailsHtml += `<li>${e.id}: "${e.userVal}" → "${e.correct}"</li>`; });
+          allMissed.forEach(m => { detailsHtml += `<li>${m.id}: not answered</li>`; });
+          detailsHtml += '</ul></div>';
+        } else {
+          detailsHtml += '<div style="color:#3a9e5c;">All correct! 🎉</div>';
+        }
+        globalDetails.innerHTML = detailsHtml;
+
+        fetch(FORMSPREE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            subject: 'Vocabulary Homework Results',
+            message: message,
+            score: `${totalCorrect} / ${totalItems}`,
+            errors: allErrors,
+            missed: allMissed,
+          }),
+        })
+          .then(response => {
+            if (response.ok) {
+              alert('✅ Results sent to teacher!');
+              document.getElementById('sendBtn').disabled = true;
+            } else {
+              alert('❌ Something went wrong. Please try again.');
+            }
+          })
+          .catch(() => {
+            alert('❌ Network error. Please check your connection.');
+          });
+      }
+
+      // ============================================================
+      //  EVENT LISTENERS
+      // ============================================================
+      ['ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8','ex9','ex10'].forEach((k, i) => {
+        document.getElementById('checkEx' + (i + 1)).addEventListener('click', () => checkExercise(i + 1));
+      });
+      document.getElementById('sendBtn').addEventListener('click', sendResults);
+
+    })();
+  </script>
+</body>
+</html>
