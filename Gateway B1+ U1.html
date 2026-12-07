@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Challenge · B1+ Present Tenses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bobby+Jones&family=Jua&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- GLOBAL ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f9f4ee;
+      font-family: 'Jua', 'Segoe UI', sans-serif;
+      color: #2d2a24;
+      padding: 2rem 1rem 4rem;
+      line-height: 1.7;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fffdf8;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(120, 80, 50, 0.25);
+      padding: 2.5rem 2rem;
+      border: 1px solid #f0e3d5;
+    }
+
+    /* ---------- HEADINGS (Bobby Jones) ---------- */
+    h1, h2, h3, .title-font {
+      font-family: 'Bobby Jones', 'Georgia', cursive;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      color: #3d2b1a;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      text-align: center;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .subhead {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #7a5a3e;
+      margin-bottom: 2.5rem;
+      font-family: 'Jua', sans-serif;
+      border-bottom: 2px dashed #e4cfba;
+      padding-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      margin: 2.2rem 0 1rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 3px dotted #dbbf9b;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.5rem 0 0.75rem;
+      color: #4e3a26;
+    }
+
+    /* ---------- EXERCISE BLOCKS ---------- */
+    .exercise {
+      margin-bottom: 2.2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #f0e3d5;
+    }
+
+    .exercise p,
+    .exercise li {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.05rem;
+      color: #3a2f25;
+    }
+
+    /* ---------- INPUTS ---------- */
+    .gap {
+      display: inline-block;
+      min-width: 150px;
+      padding: 0.2rem 0.6rem;
+      margin: 0 0.15rem;
+      border: 2px solid #d9c5b0;
+      border-radius: 14px;
+      background: #fefcf9;
+      font-family: 'Jua', sans-serif;
+      font-size: 0.98rem;
+      color: #2a241e;
+      transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+      text-align: center;
+      outline: none;
+    }
+
+    .gap:focus {
+      border-color: #b48b63;
+      box-shadow: 0 0 0 4px rgba(180, 139, 99, 0.15);
+      background: #fffdfa;
+    }
+
+    .gap.locked {
+      pointer-events: none;
+      opacity: 0.95;
+      background: #f3ede6;
+      border-color: #cdb6a2;
+    }
+
+    .gap.correct {
+      border-color: #3a9e5c !important;
+      background: #e4f5e9 !important;
+      box-shadow: 0 0 0 2px rgba(58, 158, 92, 0.2);
+    }
+
+    .gap.wrong {
+      border-color: #c94f4f !important;
+      background: #fce8e8 !important;
+      box-shadow: 0 0 0 2px rgba(201, 79, 79, 0.2);
+    }
+
+    /* ---------- CLICKABLE WORDS (Ex.4) ---------- */
+    .clickword {
+      display: inline;
+      padding: 0.1rem 0.3rem;
+      margin: 0 0.05rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.05rem;
+      color: #3a2f25;
+      border: 1.5px solid transparent;
+      line-height: 2.2;
+    }
+
+    .clickword:hover {
+      background: #f3e7db;
+      border-color: #dbbf9b;
+    }
+
+    .clickword.selected {
+      background: #ffe0b3;
+      border-color: #c99b5e;
+      box-shadow: 0 0 0 2px rgba(201, 155, 94, 0.25);
+      font-weight: 600;
+    }
+
+    .clickword.locked {
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .clickword.correct-pick {
+      background: #d4f0dd !important;
+      border-color: #3a9e5c !important;
+      box-shadow: 0 0 0 2px rgba(58, 158, 92, 0.2);
+    }
+
+    .clickword.wrong-pick {
+      background: #f8d7d7 !important;
+      border-color: #c94f4f !important;
+      box-shadow: 0 0 0 2px rgba(201, 79, 79, 0.2);
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    .btn {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.15rem;
+      padding: 0.7rem 2rem;
+      border: none;
+      border-radius: 50px;
+      background: #dbbf9b;
+      color: #2d1e10;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 6px 0 #b69570;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      background: #e8cfb2;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #b69570;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b69570;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      transform: none;
+      box-shadow: 0 4px 0 #b69570;
+    }
+
+    .btn-primary {
+      background: #c99b5e;
+      color: #fff8f0;
+      box-shadow: 0 6px 0 #a07a42;
+    }
+
+    .btn-primary:hover {
+      background: #dbb277;
+      box-shadow: 0 8px 0 #a07a42;
+    }
+
+    .btn-send {
+      background: #7aa87b;
+      color: #f5fff5;
+      box-shadow: 0 6px 0 #568356;
+    }
+
+    .btn-send:hover {
+      background: #8fbc90;
+      box-shadow: 0 8px 0 #568356;
+    }
+
+    .btn-check {
+      background: #b48b63;
+      color: #fff8f0;
+      box-shadow: 0 6px 0 #8e6b47;
+      font-size: 1rem;
+      padding: 0.5rem 1.6rem;
+    }
+
+    .btn-check:hover {
+      background: #c49e76;
+      box-shadow: 0 8px 0 #8e6b47;
+    }
+
+    /* ---------- FEEDBACK ---------- */
+    .feedback {
+      font-size: 0.9rem;
+      margin-top: 0.15rem;
+      margin-bottom: 0.25rem;
+      color: #c94f4f;
+      font-family: 'Jua', sans-serif;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .explanation {
+      font-size: 0.85rem;
+      color: #6b4d32;
+      background: #fcf6ef;
+      padding: 0.3rem 0.8rem;
+      border-radius: 10px;
+      margin: 0.1rem 0 0.4rem;
+      border-left: 4px solid #dbbf9b;
+      font-family: 'Jua', sans-serif;
+    }
+
+    /* ---------- RESULTS ---------- */
+    .result-box {
+      background: #f5ede3;
+      border-radius: 2rem;
+      padding: 1.5rem 2rem;
+      margin-top: 1rem;
+      border: 2px dashed #dbbf9b;
+      text-align: center;
+      font-size: 1.2rem;
+      display: none;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-score {
+      font-family: 'Bobby Jones', cursive;
+      font-size: 2.2rem;
+      color: #4e3a26;
+    }
+
+    .exercise-result {
+      font-family: 'Bobby Jones', cursive;
+      font-size: 1.6rem;
+      color: #4e3a26;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ---------- TEXT BLOCK ---------- */
+    .text-block {
+      background: #fdf9f3;
+      padding: 1.5rem 1.8rem;
+      border-radius: 1.5rem;
+      border: 1px solid #efe3d6;
+      font-size: 1.05rem;
+      line-height: 2.4;
+    }
+
+    .text-block .clickword {
+      line-height: 2.4;
+    }
+
+    /* ---------- MISC ---------- */
+    .hint {
+      font-size: 0.9rem;
+      color: #8a6d54;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    ol {
+      padding-left: 1.6rem;
+    }
+
+    li {
+      margin-bottom: 0.75rem;
+    }
+
+    .inline-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .inline-list li {
+      margin-bottom: 0.8rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      background: #f6efe6;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.2rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      border: 1px solid #e8d7c4;
+    }
+
+    .word-bank span {
+      background: #fffbf6;
+      padding: 0.1rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid #dbbf9b;
+      color: #3d2b1a;
+    }
+
+    .small-note {
+      font-size: 0.85rem;
+      color: #8a6d54;
+      margin-top: 0.25rem;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .page {
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      .gap {
+        min-width: 110px;
+        font-size: 0.9rem;
+      }
+      .btn {
+        font-size: 1rem;
+        padding: 0.6rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Present simple & continuous<br />Adverbs of frequency · State / action verbs</h1>
+    <div class="subhead">B1+ Extra Grammar Practice · Challenge</div>
+
+    <!-- ============================================================
+         EXERCISE 1
+    ============================================================ -->
+    <div class="exercise" id="ex1">
+      <h2>1. Complete with the present simple or the present continuous.</h2>
+
+      <ol>
+        <li>
+          I <input class="gap" id="e1_1" data-answer="am doing" placeholder="(do)" /> a lot of physical exercise at the moment because they say it
+          <input class="gap" id="e1_2" data-answer="helps" placeholder="(help)" /> reduce stress, but it
+          <input class="gap" id="e1_3" data-answer="doesn't work" placeholder="(not work)" /> with me!
+        </li>
+        <li>
+          She normally <input class="gap" id="e1_4" data-answer="wears" placeholder="(wear)" /> her hair short – she says it
+          <input class="gap" id="e1_5" data-answer="looks" placeholder="(look)" /> tidier.
+        </li>
+        <li>
+          These days my team and I <input class="gap" id="e1_6" data-answer="are training" placeholder="(train)" /> for four hours a day to prepare for the school football finals which
+          <input class="gap" id="e1_7" data-answer="take place" placeholder="(take place)" /> every year in June.
+        </li>
+        <li>
+          I <input class="gap" id="e1_8" data-answer="feel" placeholder="(feel)" /> really pleased today because my teacher says I
+          <input class="gap" id="e1_9" data-answer="am making" placeholder="(make)" /> great progress with my English.
+        </li>
+        <li>
+          My little sister <input class="gap" id="e1_10" data-answer="needs" placeholder="(need)" /> encouragement – she's very clever but she
+          <input class="gap" id="e1_11" data-answer="doesn't show" placeholder="(not show)" /> it.
+        </li>
+        <li>
+          She <input class="gap" id="e1_12" data-answer="is always complaining" placeholder="(always/complain)" /> about everything, and I
+          <input class="gap" id="e1_13" data-answer="am becoming" placeholder="(become)" /> more and more annoyed with it.
+        </li>
+      </ol>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx1">✓ Check Exercise 1</button>
+      </div>
+
+      <div class="result-box" id="resultEx1">
+        <div class="exercise-result" id="scoreEx1">0 / 13</div>
+        <div id="detailsEx1" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 2
+    ============================================================ -->
+    <div class="exercise" id="ex2">
+      <h2>2. Complete with an adverb of frequency.</h2>
+      <div class="word-bank">
+        <span>always (×2)</span> <span>occasionally</span> <span>rarely</span> <span>sometimes</span> <span>usually</span>
+      </div>
+      <ol>
+        <li>
+          We <input class="gap" id="e2_1" data-answer="occasionally" placeholder="adverb" /> eat out on Sundays, but not more than once a month.
+        </li>
+        <li>
+          He's definitely very clever, but he can <input class="gap" id="e2_2" data-answer="sometimes" placeholder="adverb" /> be a bit arrogant.
+        </li>
+        <li>
+          Our teachers don't <input class="gap" id="e2_3" data-answer="usually" placeholder="adverb" /> give us homework over the weekend, only when we have a test on a Monday.
+        </li>
+        <li>
+          My grandmother <input class="gap" id="e2_4" data-answer="always" placeholder="adverb" /> looks happy to see my cousins and me.
+        </li>
+        <li>
+          My friend <input class="gap" id="e2_5" data-answer="always" placeholder="adverb" /> asks me if she looks trendy because she reads that fashion blog every day.
+        </li>
+        <li>
+          Dad <input class="gap" id="e2_6" data-answer="rarely" placeholder="adverb" /> has time to relax in the evening – he usually has work to finish.
+        </li>
+      </ol>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx2">✓ Check Exercise 2</button>
+      </div>
+
+      <div class="result-box" id="resultEx2">
+        <div class="exercise-result" id="scoreEx2">0 / 6</div>
+        <div id="detailsEx2" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 3
+    ============================================================ -->
+    <div class="exercise" id="ex3">
+      <h2>3. Complete with the correct form of the verbs given.</h2>
+      <ol>
+        <li>
+          I <input class="gap" id="e3_1" data-answer="think" placeholder="(think)" /> long hair looks terrible on me.
+        </li>
+        <li>
+          She <input class="gap" id="e3_2" data-answer="isn't working" placeholder="(not work)" /> at the moment, she's on holiday.
+        </li>
+        <li>
+          What's in this milkshake? It <input class="gap" id="e3_3" data-answer="tastes" placeholder="(taste)" /> delicious.
+        </li>
+        <li>
+          We <input class="gap" id="e3_4" data-answer="are thinking" placeholder="(think)" /> of going to the cinema this weekend.
+        </li>
+        <li>
+          He can't come to the phone – he <input class="gap" id="e3_5" data-answer="is having" placeholder="(have)" /> a shower at the moment.
+        </li>
+        <li>
+          She's young but she <input class="gap" id="e3_6" data-answer="has" placeholder="(have)" /> a very strong personality.
+        </li>
+        <li>
+          Who's the first person you <input class="gap" id="e3_7" data-answer="see" placeholder="(see)" /> when you wake up in the morning?
+        </li>
+      </ol>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx3">✓ Check Exercise 3</button>
+      </div>
+
+      <div class="result-box" id="resultEx3">
+        <div class="exercise-result" id="scoreEx3">0 / 7</div>
+        <div id="detailsEx3" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 4  (clickable words)
+    ============================================================ -->
+    <div class="exercise" id="ex4">
+      <h2>4. Find and correct the five mistakes.</h2>
+      <p class="hint">Click on the five words that are written with a mistake. (No correction needed – just click the wrong word.)</p>
+
+      <div class="text-block" id="textEx4">
+        <span class="clickword" data-word="having">Sylvia is having</span>
+        <span class="clickword" data-word="many">many</span>
+        <span class="clickword" data-word="qualities">qualities,</span>
+        <span class="clickword" data-word="but">but</span>
+        <span class="clickword" data-word="she's">she's</span>
+        <span class="clickword" data-word="a">a</span>
+        <span class="clickword" data-word="bit">bit</span>
+        <span class="clickword" data-word="too">too</span>
+        <span class="clickword" data-word="shy">shy.</span>
+        <span class="clickword" data-word="She's">She's</span>
+        <span class="clickword" data-word="more">more</span>
+        <span class="clickword" data-word="intelligent">intelligent</span>
+        <span class="clickword" data-word="than">than</span>
+        <span class="clickword" data-word="she">she</span>
+        <span class="clickword" data-word="thinks">thinks.</span>
+        <span class="clickword" data-word="She's">She's</span>
+        <span class="clickword" data-word="quite">quite</span>
+        <span class="clickword" data-word="a">a</span>
+        <span class="clickword" data-word="good">good</span>
+        <span class="clickword" data-word="student">student</span>
+        <span class="clickword" data-word="and">and</span>
+        <span class="clickword" data-word="she">she</span>
+        <span class="clickword" data-word="knows">knows</span>
+        <span class="clickword" data-word="French">French</span>
+        <span class="clickword" data-word="and">and</span>
+        <span class="clickword" data-word="Spanish">Spanish</span>
+        <span class="clickword" data-word="well">well,</span>
+        <span class="clickword" data-word="but">but</span>
+        <span class="clickword" data-word="she's">she's</span>
+        <span class="clickword" data-word="poor">poor</span>
+        <span class="clickword" data-word="at">at</span>
+        <span class="clickword" data-word="maths">maths.</span>
+        <span class="clickword" data-word="In">In</span>
+        <span class="clickword" data-word="fact">fact,</span>
+        <span class="clickword" data-word="she">she</span>
+        <span class="clickword" data-word="gets">gets</span>
+        <span class="clickword" data-word="very">very</span>
+        <span class="clickword" data-word="low">low</span>
+        <span class="clickword" data-word="marks">marks</span>
+        <span class="clickword" data-word="in">in</span>
+        <span class="clickword" data-word="algebra">algebra</span>
+        <span class="clickword" data-word="at">at</span>
+        <span class="clickword" data-word="the">the</span>
+        <span class="clickword" data-word="moment">moment.</span>
+        <span class="clickword" data-word="Sylvia">Sylvia</span>
+        <span class="clickword" data-word="badly">badly</span>
+        <span class="clickword" data-word="needs">needs</span>
+        <span class="clickword" data-word="extra">extra</span>
+        <span class="clickword" data-word="lessons">lessons</span>
+        <span class="clickword" data-word="and">and</span>
+        <span class="clickword" data-word="looks">looks</span>
+        <span class="clickword" data-word="for">for</span>
+        <span class="clickword" data-word="a">a</span>
+        <span class="clickword" data-word="private">private</span>
+        <span class="clickword" data-word="teacher">teacher.</span>
+        <span class="clickword" data-word="She's">She's</span>
+        <span class="clickword" data-word="my">my</span>
+        <span class="clickword" data-word="best">best</span>
+        <span class="clickword" data-word="friend">friend</span>
+        <span class="clickword" data-word="and">and</span>
+        <span class="clickword" data-word="we">we</span>
+        <span class="clickword" data-word="are">are</span>
+        <span class="clickword" data-word="having">having</span>
+        <span class="clickword" data-word="a">a</span>
+        <span class="clickword" data-word="great">great</span>
+        <span class="clickword" data-word="time">time</span>
+        <span class="clickword" data-word="when">when</span>
+        <span class="clickword" data-word="we">we</span>
+        <span class="clickword" data-word="hang">hang</span>
+        <span class="clickword" data-word="out">out</span>
+        <span class="clickword" data-word="together">together.</span>
+        <span class="clickword" data-word="And">And</span>
+        <span class="clickword" data-word="we">we</span>
+        <span class="clickword" data-word="love">love</span>
+        <span class="clickword" data-word="going">going</span>
+        <span class="clickword" data-word="window-shopping">window-shopping,</span>
+        <span class="clickword" data-word="we">we</span>
+        <span class="clickword" data-word="are">are</span>
+        <span class="clickword" data-word="looking">looking</span>
+        <span class="clickword" data-word="at">at</span>
+        <span class="clickword" data-word="clothes">clothes,</span>
+        <span class="clickword" data-word="or">or</span>
+        <span class="clickword" data-word="smell">smell</span>
+        <span class="clickword" data-word="perfumes">perfumes,</span>
+        <span class="clickword" data-word="but">but</span>
+        <span class="clickword" data-word="we">we</span>
+        <span class="clickword" data-word="never">never</span>
+        <span class="clickword" data-word="buy">buy</span>
+        <span class="clickword" data-word="anything">anything.</span>
+      </div>
+      <div class="feedback" id="fb_ex4" style="margin-top:0.5rem;"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx4">✓ Check Exercise 4</button>
+      </div>
+
+      <div class="result-box" id="resultEx4">
+        <div class="exercise-result" id="scoreEx4">0 / 5</div>
+        <div id="detailsEx4" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 5
+    ============================================================ -->
+    <div class="exercise" id="ex5">
+      <h2>5. Complete with the present simple or the present continuous.</h2>
+      <p>
+        Maya Polar Bear is one of the internet's favourite dogs and she
+        <input class="gap" id="e5_1" data-answer="is getting" placeholder="(get)" /> more followers all the time.
+        Maya is a beautiful white Samoyed dog who
+        <input class="gap" id="e5_2" data-answer="is always" placeholder="(always/be)" /> friendly and easy-going.
+        She's very cute and funny in the photos and videos which her owner Karen
+        <input class="gap" id="e5_3" data-answer="posts" placeholder="(post/once a week)" />.
+        Karen <input class="gap" id="e5_4" data-answer="usually adds" placeholder="(add/usually)" /> writing to show what Maya is thinking.
+        In one of her most popular videos, Karen
+        <input class="gap" id="e5_5" data-answer="is hugging" placeholder="(hug)" /> Maya and Maya
+        <input class="gap" id="e5_6" data-answer="is making" placeholder="(make)" /> funny faces.
+        <input class="gap" id="e5_7" data-answer="Is Maya smiling" placeholder="(Maya/smile)" /> in the video? Maybe she is!
+        <input class="gap" id="e5_8" data-answer="Do you want" placeholder="(you/want)" /> a dog like Maya?
+        If so, you should think about whether a Samoyed is right for you. Samoyed dogs
+        <input class="gap" id="e5_9" data-answer="are" placeholder="(be)" /> affectionate and energetic, and they
+        <input class="gap" id="e5_10" data-answer="like" placeholder="(like)" /> playing.
+        However, they <input class="gap" id="e5_11" data-answer="are always making" placeholder="(always/make)" /> noise, which can be annoying!
+      </p>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx5">✓ Check Exercise 5</button>
+      </div>
+
+      <div class="result-box" id="resultEx5">
+        <div class="exercise-result" id="scoreEx5">0 / 11</div>
+        <div id="detailsEx5" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         GLOBAL SEND BUTTON
+    ============================================================ -->
+    <div class="btn-row" style="margin-top:2.5rem;">
+      <button class="btn btn-send" id="sendBtn" disabled>✉ Send all results to teacher</button>
+    </div>
+
+    <div class="result-box" id="globalResultBox">
+      <div class="result-score" id="globalScoreDisplay">0 / 0</div>
+      <div id="globalResultDetails" style="margin-top:0.6rem; font-size:1rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- CONFIG ----------
+      const FORMSPREE_URL = 'https://formspree.io/f/xgakqbrq';
+
+      // ---------- STATE ----------
+      const checkedExercises = {};   // ex1..ex5
+      const exerciseScores = {};     // correct counts per ex
+      const exerciseTotals = { ex1: 13, ex2: 6, ex3: 7, ex4: 5, ex5: 11 };
+      const allErrors = [];          // { ex, id, userVal, correct }
+      const allMissed = [];          // { ex, id }
+      let selectedWords = new Set(); // for Ex4
+
+      // ---------- HELPERS ----------
+      function normalize(str) {
+        return str
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ')
+          .replace(/\s*\/\s*/g, '/')
+          .trim();
+      }
+
+      // Accept a set of correct variants per gap
+      const ANSWER_MAP = {
+        // Exercise 1
+        e1_1: ['am doing', 'i am doing', "i'm doing"],
+        e1_2: ['helps'],
+        e1_3: ["doesn't work", 'does not work'],
+        e1_4: ['wears'],
+        e1_5: ['looks'],
+        e1_6: ['are training', 'we are training'],
+        e1_7: ['take place'],
+        e1_8: ['feel'],
+        e1_9: ['am making', 'i am making', "i'm making"],
+        e1_10: ['needs'],
+        e1_11: ["doesn't show", 'does not show'],
+        e1_12: ['is always complaining', 'always complains', 'always is complaining'],
+        e1_13: ['am becoming', 'i am becoming', "i'm becoming"],
+
+        // Exercise 2
+        e2_1: ['occasionally'],
+        e2_2: ['sometimes'],
+        e2_3: ['usually'],
+        e2_4: ['always'],
+        e2_5: ['always'],
+        e2_6: ['rarely'],
+
+        // Exercise 3
+        e3_1: ['think'],
+        e3_2: ["isn't working", 'is not working'],
+        e3_3: ['tastes'],
+        e3_4: ['are thinking', 'we are thinking'],
+        e3_5: ['is having', 'he is having'],
+        e3_6: ['has'],
+        e3_7: ['see'],
+
+        // Exercise 5
+        e5_1: ['is getting', 'she is getting', "she's getting"],
+        e5_2: ['is always', 'always is'],
+        e5_3: ['posts'],
+        e5_4: ['usually adds', 'adds usually'],
+        e5_5: ['is hugging', 'karen is hugging'],
+        e5_6: ['is making', 'maya is making'],
+        e5_7: ['is maya smiling', 'maya is smiling'],
+        e5_8: ['do you want', 'you want'],
+        e5_9: ['are'],
+        e5_10: ['like'],
+        e5_11: ['are always making', 'always are making'],
+      };
+
+      // ---------- EXERCISE 4 SETUP ----------
+      const clickwords = document.querySelectorAll('.clickword');
+      clickwords.forEach((el, idx) => { el.dataset.index = idx; });
+
+      // Determine correct indices by matching the wrong words in the passage.
+      const wrongIndices = [];
+      clickwords.forEach((el, idx) => {
+        const w = el.dataset.word;
+        if (w === 'having' && idx === 0) wrongIndices.push(idx);
+        if (w === 'gets') wrongIndices.push(idx);
+        if (w === 'looks') wrongIndices.push(idx);
+        if (w === 'are having') wrongIndices.push(idx);
+        if (w === 'are looking') wrongIndices.push(idx);
+      });
+      console.log('Wrong word indices:', wrongIndices, 'words:', wrongIndices.map(i => clickwords[i].dataset.word));
+
+      // Click handler for Ex4
+      clickwords.forEach(el => {
+        el.addEventListener('click', function() {
+          if (checkedExercises.ex4) return;
+          const idx = parseInt(this.dataset.index);
+          if (selectedWords.has(idx)) {
+            selectedWords.delete(idx);
+            this.classList.remove('selected');
+          } else {
+            selectedWords.add(idx);
+            this.classList.add('selected');
+          }
+        });
+      });
+
+      // ---------- PER-EXERCISE CHECK FUNCTIONS ----------
+      function checkExercise(exNum) {
+        if (checkedExercises[exNum]) return;
+        checkedExercises[exNum] = true;
+
+        let correctCount = 0;
+        let totalCount = 0;
+        const errors = [];
+        const missed = [];
+
+        // Determine gap prefix
+        const prefix = 'e' + exNum + '_';
+
+        if (exNum !== 4) {
+          // Process gap inputs for this exercise
+          const gaps = document.querySelectorAll(`.gap[id^="${prefix}"]`);
+          gaps.forEach(gap => {
+            const id = gap.id;
+            const userVal = gap.value.trim();
+            const correctVariants = ANSWER_MAP[id] || [];
+            const isCorrect = correctVariants.some(v => normalize(v) === normalize(userVal));
+            totalCount++;
+
+            if (userVal === '') {
+              missed.push({ ex: exNum, id });
+              gap.classList.add('wrong');
+              gap.classList.add('locked');
+              gap.disabled = true;
+              let exp = gap.nextElementSibling;
+              if (!exp || !exp.classList.contains('explanation')) {
+                exp = document.createElement('span');
+                exp.className = 'explanation';
+                gap.parentNode.insertBefore(exp, gap.nextSibling);
+              }
+              exp.textContent = ' ⚠️ Missed. Correct: ' + correctVariants[0];
+              exp.style.display = 'inline';
+            } else if (isCorrect) {
+              correctCount++;
+              gap.classList.add('correct');
+              gap.classList.add('locked');
+              gap.disabled = true;
+            } else {
+              errors.push({ ex: exNum, id, userVal, correct: correctVariants[0] });
+              gap.classList.add('wrong');
+              gap.classList.add('locked');
+              gap.disabled = true;
+              let exp = gap.nextElementSibling;
+              if (!exp || !exp.classList.contains('explanation')) {
+                exp = document.createElement('span');
+                exp.className = 'explanation';
+                gap.parentNode.insertBefore(exp, gap.nextSibling);
+              }
+              exp.textContent = ' ❌ You wrote "' + userVal + '". Correct: ' + correctVariants[0];
+              exp.style.display = 'inline';
+            }
+          });
+        } else {
+          // Exercise 4 – clickwords
+          totalCount = 5;
+          const ex4Errors = [];
+
+          clickwords.forEach((el, idx) => {
+            el.classList.add('locked');
+            const isCorrectPick = wrongIndices.includes(idx);
+            const wasPicked = selectedWords.has(idx);
+
+            if (isCorrectPick && wasPicked) {
+              el.classList.add('correct-pick');
+              correctCount++;
+            } else if (isCorrectPick && !wasPicked) {
+              el.classList.add('wrong-pick');
+              ex4Errors.push('Missed: ' + el.dataset.word);
+            } else if (!isCorrectPick && wasPicked) {
+              el.classList.add('wrong-pick');
+              ex4Errors.push('Incorrect pick: ' + el.dataset.word);
+            }
+          });
+
+          if (ex4Errors.length > 0) {
+            const fb = document.getElementById('fb_ex4');
+            fb.classList.add('show');
+            fb.textContent = '❌ Mistakes found: ' + ex4Errors.join('; ');
+            ex4Errors.forEach(e => errors.push({ ex: 4, id: 'Ex4', userVal: e, correct: '—' }));
+          }
+        }
+
+        // Update exercise score
+        exerciseScores[exNum] = correctCount;
+
+        // Store errors & missed globally
+        errors.forEach(e => allErrors.push(e));
+        missed.forEach(m => allMissed.push(m));
+
+        // Display result for this exercise
+        const scoreEl = document.getElementById('scoreEx' + exNum);
+        const detailsEl = document.getElementById('detailsEx' + exNum);
+        const resultBox = document.getElementById('resultEx' + exNum);
+        resultBox.classList.add('show');
+        scoreEl.textContent = correctCount + ' / ' + totalCount;
+
+        let detailsHtml = '';
+        if (errors.length > 0) {
+          detailsHtml += '<div style="text-align:left;"><strong>Errors:</strong><ul>';
+          errors.forEach(e => {
+            if (e.ex === 4) {
+              detailsHtml += `<li>Ex4: ${e.userVal}</li>`;
+            } else {
+              detailsHtml += `<li>${e.id}: you wrote "${e.userVal}" → correct: "${e.correct}"</li>`;
+            }
+          });
+          detailsHtml += '</ul></div>';
+        } else {
+          detailsHtml += '<div style="color:#3a9e5c;">All correct! Great job! 🎉</div>';
+        }
+
+        if (missed.length > 0) {
+          detailsHtml += '<div style="text-align:left; margin-top:0.4rem;"><strong>Missed:</strong><ul>';
+          missed.forEach(m => {
+            detailsHtml += `<li>${m.id} (not answered)</li>`;
+          });
+          detailsHtml += '</ul></div>';
+        }
+
+        detailsEl.innerHTML = detailsHtml;
+
+        // Disable the check button for this exercise
+        document.getElementById('checkEx' + exNum).disabled = true;
+
+        // Enable global send button if all exercises checked
+        updateGlobalSendButton();
+      }
+
+      // ---------- GLOBAL SEND BUTTON STATE ----------
+      function updateGlobalSendButton() {
+        const allChecked = ['ex1','ex2','ex3','ex4','ex5'].every(k => checkedExercises[k]);
+        document.getElementById('sendBtn').disabled = !allChecked;
+      }
+
+      // ---------- SEND RESULTS ----------
+      function sendResults() {
+        // Compute global score
+        let totalCorrect = 0;
+        let totalItems = 0;
+        ['ex1','ex2','ex3','ex4','ex5'].forEach(k => {
+          totalCorrect += exerciseScores[k] || 0;
+          totalItems += exerciseTotals[k];
+        });
+
+        let message = `Score: ${totalCorrect} / ${totalItems}\n\n`;
+
+        if (allErrors.length > 0) {
+          message += 'Errors:\n';
+          allErrors.forEach(e => {
+            if (e.ex === 4) {
+              message += `- Ex4: ${e.userVal}\n`;
+            } else {
+              message += `- ${e.id}: you wrote "${e.userVal}" → correct: "${e.correct}"\n`;
+            }
+          });
+          message += '\n';
+        }
+
+        if (allMissed.length > 0) {
+          message += 'Missed:\n';
+          allMissed.forEach(m => {
+            message += `- ${m.id}\n`;
+          });
+        }
+
+        if (allErrors.length === 0 && allMissed.length === 0) {
+          message += 'All correct! 🎉';
+        }
+
+        // Show global result
+        const globalBox = document.getElementById('globalResultBox');
+        const globalScore = document.getElementById('globalScoreDisplay');
+        const globalDetails = document.getElementById('globalResultDetails');
+        globalBox.classList.add('show');
+        globalScore.textContent = totalCorrect + ' / ' + totalItems;
+
+        let detailsHtml = '';
+        if (allErrors.length > 0 || allMissed.length > 0) {
+          detailsHtml += '<div style="text-align:left; font-size:0.95rem; margin-top:0.5rem;"><strong>Details:</strong><ul>';
+          allErrors.forEach(e => {
+            if (e.ex === 4) {
+              detailsHtml += `<li>Ex4: ${e.userVal}</li>`;
+            } else {
+              detailsHtml += `<li>${e.id}: "${e.userVal}" → "${e.correct}"</li>`;
+            }
+          });
+          allMissed.forEach(m => {
+            detailsHtml += `<li>${m.id}: not answered</li>`;
+          });
+          detailsHtml += '</ul></div>';
+        } else {
+          detailsHtml += '<div style="color:#3a9e5c;">All correct! 🎉</div>';
+        }
+        globalDetails.innerHTML = detailsHtml;
+
+        // Send via fetch
+        fetch(FORMSPREE_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            subject: 'Grammar Challenge Results',
+            message: message,
+            score: `${totalCorrect} / ${totalItems}`,
+            errors: allErrors,
+            missed: allMissed,
+          }),
+        })
+          .then(response => {
+            if (response.ok) {
+              alert('✅ Results sent to teacher!');
+              document.getElementById('sendBtn').disabled = true;
+            } else {
+              alert('❌ Something went wrong. Please try again.');
+            }
+          })
+          .catch(() => {
+            alert('❌ Network error. Please check your connection.');
+          });
+      }
+
+      // ---------- EVENT LISTENERS ----------
+      document.getElementById('checkEx1').addEventListener('click', () => checkExercise(1));
+      document.getElementById('checkEx2').addEventListener('click', () => checkExercise(2));
+      document.getElementById('checkEx3').addEventListener('click', () => checkExercise(3));
+      document.getElementById('checkEx4').addEventListener('click', () => checkExercise(4));
+      document.getElementById('checkEx5').addEventListener('click', () => checkExercise(5));
+      document.getElementById('sendBtn').addEventListener('click', sendResults);
+
+    })();
+  </script>
+</body>
+</html>

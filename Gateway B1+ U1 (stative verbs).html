@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Reinforcement · B1+ Present Tenses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bobby+Jones&family=Jua&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- GLOBAL ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f9f4ee;
+      font-family: 'Jua', 'Segoe UI', sans-serif;
+      color: #2d2a24;
+      padding: 2rem 1rem 4rem;
+      line-height: 1.7;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fffdf8;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(120, 80, 50, 0.25);
+      padding: 2.5rem 2rem;
+      border: 1px solid #f0e3d5;
+    }
+
+    /* ---------- HEADINGS (Bobby Jones) ---------- */
+    h1, h2, h3, .title-font {
+      font-family: 'Bobby Jones', 'Georgia', cursive;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      color: #3d2b1a;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      text-align: center;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .subhead {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #7a5a3e;
+      margin-bottom: 2.5rem;
+      font-family: 'Jua', sans-serif;
+      border-bottom: 2px dashed #e4cfba;
+      padding-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      margin: 2.2rem 0 1rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 3px dotted #dbbf9b;
+    }
+
+    /* ---------- EXERCISE BLOCKS ---------- */
+    .exercise {
+      margin-bottom: 2.2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #f0e3d5;
+    }
+
+    .exercise p,
+    .exercise li {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.05rem;
+      color: #3a2f25;
+    }
+
+    /* ---------- INPUTS ---------- */
+    .gap {
+      display: inline-block;
+      min-width: 150px;
+      padding: 0.2rem 0.6rem;
+      margin: 0 0.15rem;
+      border: 2px solid #d9c5b0;
+      border-radius: 14px;
+      background: #fefcf9;
+      font-family: 'Jua', sans-serif;
+      font-size: 0.98rem;
+      color: #2a241e;
+      transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+      text-align: center;
+      outline: none;
+    }
+
+    .gap:focus {
+      border-color: #b48b63;
+      box-shadow: 0 0 0 4px rgba(180, 139, 99, 0.15);
+      background: #fffdfa;
+    }
+
+    .gap.locked {
+      pointer-events: none;
+      opacity: 0.95;
+      background: #f3ede6;
+      border-color: #cdb6a2;
+    }
+
+    .gap.correct {
+      border-color: #3a9e5c !important;
+      background: #e4f5e9 !important;
+      box-shadow: 0 0 0 2px rgba(58, 158, 92, 0.2);
+    }
+
+    .gap.wrong {
+      border-color: #c94f4f !important;
+      background: #fce8e8 !important;
+      box-shadow: 0 0 0 2px rgba(201, 79, 79, 0.2);
+    }
+
+    /* ---------- SELECT / RADIO STYLES ---------- */
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      align-items: center;
+      padding: 0.4rem 0.8rem;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      transition: border 0.2s, background 0.2s;
+    }
+
+    .choice-group.correct {
+      border-color: #3a9e5c;
+      background: #e4f5e9;
+    }
+
+    .choice-group.wrong {
+      border-color: #c94f4f;
+      background: #fce8e8;
+    }
+
+    .choice-group.locked {
+      pointer-events: none;
+      opacity: 0.95;
+    }
+
+    .choice-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.05rem;
+    }
+
+    .choice-group input[type="radio"] {
+      accent-color: #b48b63;
+      width: 1.1rem;
+      height: 1.1rem;
+      cursor: pointer;
+    }
+
+    .choice-group input[type="radio"]:disabled {
+      cursor: not-allowed;
+    }
+
+    /* ---------- ORDERING BLOCKS ---------- */
+    .order-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .word-chip {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      background: #f3ede6;
+      border: 2px solid #d9c5b0;
+      font-family: 'Jua', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      user-select: none;
+    }
+
+    .word-chip:hover {
+      background: #efe3d6;
+      border-color: #b48b63;
+    }
+
+    .word-chip.selected {
+      background: #ffe0b3;
+      border-color: #c99b5e;
+      font-weight: 600;
+    }
+
+    .word-chip.placed {
+      background: #e4f5e9;
+      border-color: #3a9e5c;
+    }
+
+    .word-chip.locked {
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .order-drop {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      min-height: 2.5rem;
+      padding: 0.4rem 0.6rem;
+      border: 2px dashed #d9c5b0;
+      border-radius: 14px;
+      background: #fdf9f3;
+      margin-bottom: 0.4rem;
+    }
+
+    .order-drop.correct {
+      border-color: #3a9e5c;
+      background: #e4f5e9;
+    }
+
+    .order-drop.wrong {
+      border-color: #c94f4f;
+      background: #fce8e8;
+    }
+
+    /* ---------- UNSCRAMBLE INPUTS ---------- */
+    .unscramble-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .unscramble-num {
+      font-weight: 600;
+      color: #7a5a3e;
+      min-width: 1.5rem;
+    }
+
+    .unscramble-row .gap {
+      min-width: 140px;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    .btn {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.15rem;
+      padding: 0.7rem 2rem;
+      border: none;
+      border-radius: 50px;
+      background: #dbbf9b;
+      color: #2d1e10;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 6px 0 #b69570;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      background: #e8cfb2;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #b69570;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b69570;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      transform: none;
+      box-shadow: 0 4px 0 #b69570;
+    }
+
+    .btn-primary {
+      background: #c99b5e;
+      color: #fff8f0;
+      box-shadow: 0 6px 0 #a07a42;
+    }
+
+    .btn-primary:hover {
+      background: #dbb277;
+      box-shadow: 0 8px 0 #a07a42;
+    }
+
+    .btn-send {
+      background: #7aa87b;
+      color: #f5fff5;
+      box-shadow: 0 6px 0 #568356;
+    }
+
+    .btn-send:hover {
+      background: #8fbc90;
+      box-shadow: 0 8px 0 #568356;
+    }
+
+    .btn-check {
+      background: #b48b63;
+      color: #fff8f0;
+      box-shadow: 0 6px 0 #8e6b47;
+      font-size: 1rem;
+      padding: 0.5rem 1.6rem;
+    }
+
+    .btn-check:hover {
+      background: #c49e76;
+      box-shadow: 0 8px 0 #8e6b47;
+    }
+
+    /* ---------- FEEDBACK ---------- */
+    .explanation {
+      font-size: 0.85rem;
+      color: #6b4d32;
+      background: #fcf6ef;
+      padding: 0.3rem 0.8rem;
+      border-radius: 10px;
+      margin: 0.1rem 0 0.4rem;
+      border-left: 4px solid #dbbf9b;
+      font-family: 'Jua', sans-serif;
+      display: inline-block;
+    }
+
+    /* ---------- RESULTS ---------- */
+    .result-box {
+      background: #f5ede3;
+      border-radius: 2rem;
+      padding: 1.5rem 2rem;
+      margin-top: 1rem;
+      border: 2px dashed #dbbf9b;
+      text-align: center;
+      font-size: 1.2rem;
+      display: none;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-score {
+      font-family: 'Bobby Jones', cursive;
+      font-size: 2.2rem;
+      color: #4e3a26;
+    }
+
+    .exercise-result {
+      font-family: 'Bobby Jones', cursive;
+      font-size: 1.6rem;
+      color: #4e3a26;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ---------- TEXT BLOCK ---------- */
+    .text-block {
+      background: #fdf9f3;
+      padding: 1.5rem 1.8rem;
+      border-radius: 1.5rem;
+      border: 1px solid #efe3d6;
+      font-size: 1.05rem;
+      line-height: 2.2;
+    }
+
+    /* ---------- MISC ---------- */
+    .hint {
+      font-size: 0.9rem;
+      color: #8a6d54;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    ol {
+      padding-left: 1.6rem;
+    }
+
+    li {
+      margin-bottom: 0.9rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      background: #f6efe6;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.2rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      border: 1px solid #e8d7c4;
+    }
+
+    .word-bank span {
+      background: #fffbf6;
+      padding: 0.1rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid #dbbf9b;
+      color: #3d2b1a;
+    }
+
+    .small-note {
+      font-size: 0.85rem;
+      color: #8a6d54;
+      margin-top: 0.25rem;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .page {
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      .gap {
+        min-width: 110px;
+        font-size: 0.9rem;
+      }
+      .btn {
+        font-size: 1rem;
+        padding: 0.6rem 1.2rem;
+      }
+      .word-chip {
+        font-size: 0.9rem;
+        padding: 0.2rem 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Present simple & continuous<br />Adverbs of frequency · State / action verbs</h1>
+    <div class="subhead">B1+ Extra Grammar Practice · Reinforcement</div>
+
+    <!-- ============================================================
+         EXERCISE 1
+    ============================================================ -->
+    <div class="exercise" id="ex1">
+      <h2>1. Complete with the present simple or the present continuous.</h2>
+
+      <ol>
+        <li>
+          She normally <input class="gap" id="e1_1" data-answer="wears" placeholder="(wear)" /> her hair short, she says it looks tidier!
+        </li>
+        <li>
+          Hurry up – it <input class="gap" id="e1_2" data-answer="is getting" placeholder="(get)" /> late.
+        </li>
+        <li>
+          At the moment my team and I <input class="gap" id="e1_3" data-answer="are training" placeholder="(train)" /> for four hours a day to prepare for the school football finals.
+        </li>
+        <li>
+          I'm very pleased today because my teacher says I <input class="gap" id="e1_4" data-answer="am making" placeholder="(make)" /> great progress with my English.
+        </li>
+        <li>
+          My little sister is really clever but she <input class="gap" id="e1_5" data-answer="doesn't work" placeholder="(not work)" /> very hard.
+        </li>
+        <li>
+          You <input class="gap" id="e1_6" data-answer="are always complaining" placeholder="(always/complain)" /> about everything – it's so annoying!
+        </li>
+      </ol>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx1">✓ Check Exercise 1</button>
+      </div>
+
+      <div class="result-box" id="resultEx1">
+        <div class="exercise-result" id="scoreEx1">0 / 6</div>
+        <div id="detailsEx1" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 2 — Put words in correct order
+    ============================================================ -->
+    <div class="exercise" id="ex2">
+      <h2>2. Put these words in the correct order.</h2>
+      <p class="hint">Click a word chip to add it to the sentence. Click a placed chip to remove it.</p>
+
+      <div class="order-container" id="orderContainer">
+        <!-- dynamically built -->
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx2">✓ Check Exercise 2</button>
+      </div>
+
+      <div class="result-box" id="resultEx2">
+        <div class="exercise-result" id="scoreEx2">0 / 6</div>
+        <div id="detailsEx2" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 3 — Unscramble state verbs
+    ============================================================ -->
+    <div class="exercise" id="ex3">
+      <h2>3. Unscramble these words to find 12 state verbs.</h2>
+
+      <div class="unscramble-list" id="unscrambleList">
+        <!-- dynamically built -->
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx3">✓ Check Exercise 3</button>
+      </div>
+
+      <div class="result-box" id="resultEx3">
+        <div class="exercise-result" id="scoreEx3">0 / 12</div>
+        <div id="detailsEx3" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 4 — Circle the correct alternative
+    ============================================================ -->
+    <div class="exercise" id="ex4">
+      <h2>4. Circle the correct alternative.</h2>
+      <p class="hint">Choose the correct option in each gap.</p>
+
+      <div class="text-block" id="textEx4">
+        Sylvia <span class="choice-group" id="cg_e4_1">
+          <label><input type="radio" name="e4_1" value="has" /> has</label>
+          <label><input type="radio" name="e4_1" value="is having" /> is having</label>
+        </span> many qualities, but she's a bit too shy. She's more intelligent than she
+        <span class="choice-group" id="cg_e4_2">
+          <label><input type="radio" name="e4_2" value="thinks" /> thinks</label>
+          <label><input type="radio" name="e4_2" value="is thinking" /> is thinking</label>
+        </span>. She's quite a good student and she
+        <span class="choice-group" id="cg_e4_3">
+          <label><input type="radio" name="e4_3" value="knows" /> knows</label>
+          <label><input type="radio" name="e4_3" value="is knowing" /> is knowing</label>
+        </span> French and Spanish well, but she's poor at maths. In fact, she
+        <span class="choice-group" id="cg_e4_4">
+          <label><input type="radio" name="e4_4" value="gets" /> gets</label>
+          <label><input type="radio" name="e4_4" value="is getting" /> is getting</label>
+        </span> very low marks in algebra at the moment. Sylvia badly
+        <span class="choice-group" id="cg_e4_5">
+          <label><input type="radio" name="e4_5" value="needs" /> needs</label>
+          <label><input type="radio" name="e4_5" value="is needing" /> is needing</label>
+        </span> extra lessons and
+        <span class="choice-group" id="cg_e4_6">
+          <label><input type="radio" name="e4_6" value="looks" /> looks</label>
+          <label><input type="radio" name="e4_6" value="is looking" /> is looking</label>
+        </span> for a private teacher. She's my best friend and we
+        <span class="choice-group" id="cg_e4_7">
+          <label><input type="radio" name="e4_7" value="have" /> have</label>
+          <label><input type="radio" name="e4_7" value="are having" /> are having</label>
+        </span> a great time when we hang out together. And we
+        <span class="choice-group" id="cg_e4_8">
+          <label><input type="radio" name="e4_8" value="love" /> love</label>
+          <label><input type="radio" name="e4_8" value="are loving" /> are loving</label>
+        </span> going window-shopping – we
+        <span class="choice-group" id="cg_e4_9">
+          <label><input type="radio" name="e4_9" value="look" /> look</label>
+          <label><input type="radio" name="e4_9" value="are looking" /> are looking</label>
+        </span> at clothes, or
+        <span class="choice-group" id="cg_e4_10">
+          <label><input type="radio" name="e4_10" value="smell" /> smell</label>
+          <label><input type="radio" name="e4_10" value="are smelling" /> are smelling</label>
+        </span> the new perfumes, but we rarely buy anything.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx4">✓ Check Exercise 4</button>
+      </div>
+
+      <div class="result-box" id="resultEx4">
+        <div class="exercise-result" id="scoreEx4">0 / 10</div>
+        <div id="detailsEx4" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EXERCISE 5 — Choose the best answers
+    ============================================================ -->
+    <div class="exercise" id="ex5">
+      <h2>5. Choose the best answers to complete the text.</h2>
+      <p>
+        Maya Polar Bear is one of the internet's favourite dogs and she
+        <span class="choice-group" id="cg_e5_1">
+          <label><input type="radio" name="e5_1" value="get" /> A get</label>
+          <label><input type="radio" name="e5_1" value="gets" /> B gets</label>
+          <label><input type="radio" name="e5_1" value="is getting" /> C is getting</label>
+        </span> more followers all the time.
+        Maya is a beautiful white Samoyed dog who
+        <span class="choice-group" id="cg_e5_2">
+          <label><input type="radio" name="e5_2" value="always is" /> A always is</label>
+          <label><input type="radio" name="e5_2" value="is always" /> B is always</label>
+          <label><input type="radio" name="e5_2" value="is always being" /> C is always being</label>
+        </span> friendly and easy-going.
+        She's very cute and funny in the photos and videos which her owner Karen
+        <span class="choice-group" id="cg_e5_3">
+          <label><input type="radio" name="e5_3" value="posts once a week" /> A posts once a week</label>
+          <label><input type="radio" name="e5_3" value="once a week posts" /> B once a week posts</label>
+          <label><input type="radio" name="e5_3" value="is posting once a week" /> C is posting once a week</label>
+        </span>.
+        Karen
+        <span class="choice-group" id="cg_e5_4">
+          <label><input type="radio" name="e5_4" value="adds usually" /> A adds usually</label>
+          <label><input type="radio" name="e5_4" value="usually adds" /> B usually adds</label>
+          <label><input type="radio" name="e5_4" value="is usually adding" /> C is usually adding</label>
+        </span> words to show what Maya is thinking.
+        In one of her most popular videos, Karen
+        <span class="choice-group" id="cg_e5_5">
+          <label><input type="radio" name="e5_5" value="hugs" /> A hugs</label>
+          <label><input type="radio" name="e5_5" value="hug" /> B hug</label>
+          <label><input type="radio" name="e5_5" value="is hugging" /> C is hugging</label>
+        </span> Maya, and Maya
+        <span class="choice-group" id="cg_e5_6">
+          <label><input type="radio" name="e5_6" value="make" /> A make</label>
+          <label><input type="radio" name="e5_6" value="is making" /> B is making</label>
+          <label><input type="radio" name="e5_6" value="are making" /> C are making</label>
+        </span> funny faces.
+        <span class="choice-group" id="cg_e5_7">
+          <label><input type="radio" name="e5_7" value="Does Maya smile" /> A Does Maya smile</label>
+          <label><input type="radio" name="e5_7" value="Maya is smiling" /> B Maya is smiling</label>
+          <label><input type="radio" name="e5_7" value="Is Maya smiling" /> C Is Maya smiling</label>
+        </span> in the video? Maybe she is!
+        <span class="choice-group" id="cg_e5_8">
+          <label><input type="radio" name="e5_8" value="Do you want" /> A Do you want</label>
+          <label><input type="radio" name="e5_8" value="You want" /> B You want</label>
+          <label><input type="radio" name="e5_8" value="Are you wanting" /> C Are you wanting</label>
+        </span> a dog like Maya?
+        If so, you should think about whether a Samoyed is right for you. Samoyed dogs
+        <span class="choice-group" id="cg_e5_9">
+          <label><input type="radio" name="e5_9" value="is" /> A is</label>
+          <label><input type="radio" name="e5_9" value="are" /> B are</label>
+          <label><input type="radio" name="e5_9" value="are being" /> C are being</label>
+        </span> affectionate and energetic, and they
+        <span class="choice-group" id="cg_e5_10">
+          <label><input type="radio" name="e5_10" value="like" /> A like</label>
+          <label><input type="radio" name="e5_10" value="likes" /> B likes</label>
+          <label><input type="radio" name="e5_10" value="are liking" /> C are liking</label>
+        </span> playing.
+        However, they
+        <span class="choice-group" id="cg_e5_11">
+          <label><input type="radio" name="e5_11" value="make always" /> A make always</label>
+          <label><input type="radio" name="e5_11" value="always make" /> B always make</label>
+          <label><input type="radio" name="e5_11" value="are always making" /> C are always making</label>
+        </span> noise, which can be annoying!
+      </p>
+
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkEx5">✓ Check Exercise 5</button>
+      </div>
+
+      <div class="result-box" id="resultEx5">
+        <div class="exercise-result" id="scoreEx5">0 / 11</div>
+        <div id="detailsEx5" style="font-size:0.95rem; text-align:left; margin-top:0.4rem;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         GLOBAL SEND BUTTON
+    ============================================================ -->
+    <div class="btn-row" style="margin-top:2.5rem;">
+      <button class="btn btn-send" id="sendBtn" disabled>✉ Send all results to teacher</button>
+    </div>
+
+    <div class="result-box" id="globalResultBox">
+      <div class="result-score" id="globalScoreDisplay">0 / 0</div>
+      <div id="globalResultDetails" style="margin-top:0.6rem; font-size:1rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- CONFIG ----------
+      const FORMSPREE_URL = 'https://formspree.io/f/xgakqbrq';
+
+      // ---------- STATE ----------
+      const checkedExercises = {};
+      const exerciseScores = {};
+      const exerciseTotals = { ex1: 6, ex2: 6, ex3: 12, ex4: 10, ex5: 11 };
+      const allErrors = [];
+      const allMissed = [];
+
+      // ---------- HELPERS ----------
+      function normalize(str) {
+        return str
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ')
+          .replace(/[.,!?;]/g, '')
+          .trim();
+      }
+
+      // ============================================================
+      //  EXERCISE 1 — gap fill
+      // ============================================================
+      const ANSWER_MAP_EX1 = {
+        e1_1: ['wears'],
+        e1_2: ['is getting', "it's getting", 'it is getting'],
+        e1_3: ['are training', 'we are training'],
+        e1_4: ['am making', 'i am making', "i'm making"],
+        e1_5: ["doesn't work", 'does not work'],
+        e1_6: ['are always complaining', 'always are complaining'],
+      };
+
+      // ============================================================
+      //  EXERCISE 2 — word ordering
+      // ============================================================
+      const EX2_ITEMS = [
+        {
+          words: ['out', 'We', 'occasionally', 'eat', 'on', 'Sundays', '.'],
+          correct: 'We occasionally eat out on Sundays.',
+        },
+        {
+          words: ['blue', 'wearing', 'T-shirt', 'at', 'my', 'the', 'moment', "I'm", '.'],
+          correct: "I'm wearing my blue T-shirt at the moment.",
+        },
+        {
+          words: ['the', 'weekend', 'give', "don't", 'usually', 'over', 'homework', 'us', 'teachers', 'Our', '.'],
+          correct: "Our teachers don't usually give us homework over the weekend.",
+        },
+        {
+          words: ['Granny', 'she', 'sees', 'looks', 'her', 'grandchildren', 'when', 'cheerful', 'always', '.'],
+          correct: 'Granny always looks cheerful when she sees her grandchildren.',
+        },
+        {
+          words: ['asking', 'friend', 'my', 'clothes', 'to', 'borrow', 'My', 'is', 'always', 'me', '.'],
+          correct: 'My friend is always asking me to borrow clothes.',
+        },
+        {
+          words: ['finishing', 'but', 'today', 'Dad', 'the', 'evening', 'usually', 'in', 'some', 'relaxes', "he's", 'work', '.'],
+          correct: "Dad usually relaxes in the evening, but today he's finishing some work.",
+        },
+      ];
+
+      // ============================================================
+      //  EXERCISE 3 — unscramble state verbs
+      // ============================================================
+      const EX3_ITEMS = [
+        { scrambled: 'dnsou', answer: 'sound' },
+        { scrambled: 'ebmremer', answer: 'remember' },
+        { scrambled: 'esem', answer: 'seem' },
+        { scrambled: 'etah', answer: 'hate' },
+        { scrambled: 'lebevie', answer: 'believe' },
+        { scrambled: 'mesll', answer: 'smell' },
+        { scrambled: 'name', answer: 'mean' },
+        { scrambled: 'now', answer: 'own' },
+        { scrambled: 'obglne', answer: 'belong' },
+        { scrambled: 'pparea', answer: 'appear' },
+        { scrambled: 'rpefer', answer: 'prefer' },
+        { scrambled: 'surneddant', answer: 'understand' },
+      ];
+
+      // ============================================================
+      //  EXERCISE 4 — circle correct alternative
+      // ============================================================
+      const EX4_ANSWERS = {
+        e4_1: 'has',
+        e4_2: 'thinks',
+        e4_3: 'knows',
+        e4_4: 'is getting',
+        e4_5: 'needs',
+        e4_6: 'is looking',
+        e4_7: 'have',
+        e4_8: 'love',
+        e4_9: 'look',
+        e4_10: 'smell',
+      };
+
+      // ============================================================
+      //  EXERCISE 5 — choose best answers
+      // ============================================================
+      const EX5_ANSWERS = {
+        e5_1: 'is getting',
+        e5_2: 'is always',
+        e5_3: 'posts once a week',
+        e5_4: 'usually adds',
+        e5_5: 'is hugging',
+        e5_6: 'is making',
+        e5_7: 'Is Maya smiling',
+        e5_8: 'Do you want',
+        e5_9: 'are',
+        e5_10: 'like',
+        e5_11: 'are always making',
+      };
+
+      // ============================================================
+      //  BUILD EXERCISE 2
+      // ============================================================
+      (function buildEx2() {
+        const container = document.getElementById('orderContainer');
+        EX2_ITEMS.forEach((item, idx) => {
+          const wrapper = document.createElement('div');
+          wrapper.style.marginBottom = '1.4rem';
+          wrapper.dataset.idx = idx;
+
+          const label = document.createElement('div');
+          label.innerHTML = `<strong>${idx + 1}.</strong>`;
+          label.style.marginBottom = '0.3rem';
+          label.style.fontFamily = "'Jua', sans-serif";
+          label.style.color = '#7a5a3e';
+
+          // Drop zone
+          const drop = document.createElement('div');
+          drop.className = 'order-drop';
+          drop.id = 'drop_ex2_' + idx;
+          drop.dataset.placed = '[]';
+
+          // Word chips
+          const chipContainer = document.createElement('div');
+          chipContainer.style.display = 'flex';
+          chipContainer.style.flexWrap = 'wrap';
+          chipContainer.style.gap = '0.5rem';
+          chipContainer.style.marginTop = '0.4rem';
+
+          // Shuffle
+          const shuffled = [...item.words].sort(() => Math.random() - 0.5);
+          shuffled.forEach(w => {
+            const chip = document.createElement('span');
+            chip.className = 'word-chip';
+            chip.textContent = w;
+            chip.dataset.word = w;
+            chip.dataset.ex = 'ex2';
+            chip.dataset.item = idx;
+            chip.addEventListener('click', function() {
+              if (checkedExercises.ex2) return;
+              const dropEl = document.getElementById('drop_ex2_' + idx);
+              const placed = JSON.parse(dropEl.dataset.placed || '[]');
+              if (this.classList.contains('placed')) {
+                // remove from drop
+                const pos = placed.indexOf(w);
+                if (pos > -1) placed.splice(pos, 1);
+                dropEl.dataset.placed = JSON.stringify(placed);
+                this.classList.remove('placed');
+                this.style.display = '';
+                // remove chip from drop
+                const existing = dropEl.querySelector(`[data-word="${w}"]`);
+                if (existing) existing.remove();
+              } else {
+                // add to drop
+                placed.push(w);
+                dropEl.dataset.placed = JSON.stringify(placed);
+                this.classList.add('placed');
+                this.style.display = 'none';
+                // add clone chip to drop
+                const clone = document.createElement('span');
+                clone.className = 'word-chip placed';
+                clone.textContent = w;
+                clone.dataset.word = w;
+                clone.dataset.clone = 'true';
+                clone.style.cursor = 'pointer';
+                clone.addEventListener('click', function() {
+                  if (checkedExercises.ex2) return;
+                  const p = JSON.parse(dropEl.dataset.placed || '[]');
+                  const pos2 = p.indexOf(w);
+                  if (pos2 > -1) p.splice(pos2, 1);
+                  dropEl.dataset.placed = JSON.stringify(p);
+                  this.remove();
+                  // show original chip again
+                  const orig = chipContainer.querySelector(`[data-word="${w}"]`);
+                  if (orig) {
+                    orig.classList.remove('placed');
+                    orig.style.display = '';
+                  }
+                });
+                dropEl.appendChild(clone);
+              }
+            });
+            chipContainer.appendChild(chip);
+          });
+
+          wrapper.appendChild(label);
+          wrapper.appendChild(drop);
+          wrapper.appendChild(chipContainer);
+          container.appendChild(wrapper);
+        });
+      })();
+
+      // ============================================================
+      //  BUILD EXERCISE 3
+      // ============================================================
+      (function buildEx3() {
+        const container = document.getElementById('unscrambleList');
+        EX3_ITEMS.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'unscramble-row';
+          row.innerHTML = `
+            <span class="unscramble-num">${idx + 1}.</span>
+            <span style="font-family:'Jua',sans-serif; color:#7a5a3e; min-width:120px;">${item.scrambled}</span>
+            <input class="gap" id="e3_${idx+1}" data-answer="${item.answer}" placeholder="state verb" />
+          `;
+          container.appendChild(row);
+        });
+      })();
+
+      // ============================================================
+      //  PER-EXERCISE CHECK
+      // ============================================================
+      function checkExercise(exNum) {
+        if (checkedExercises[exNum]) return;
+        checkedExercises[exNum] = true;
+
+        let correctCount = 0;
+        let totalCount = 0;
+        const errors = [];
+        const missed = [];
+
+        // --- Ex1: gap inputs ---
+        if (exNum === 1) {
+          totalCount = 6;
+          for (let i = 1; i <= 6; i++) {
+            const gap = document.getElementById('e1_' + i);
+            const id = gap.id;
+            const userVal = gap.value.trim();
+            const correctVariants = ANSWER_MAP_EX1[id] || [];
+            const isCorrect = correctVariants.some(v => normalize(v) === normalize(userVal));
+            gap.classList.add('locked');
+            gap.disabled = true;
+
+            if (userVal === '') {
+              missed.push({ ex: 1, id });
+              gap.classList.add('wrong');
+              addExplanation(gap, ' ⚠️ Missed. Correct: ' + correctVariants[0]);
+            } else if (isCorrect) {
+              correctCount++;
+              gap.classList.add('correct');
+            } else {
+              errors.push({ ex: 1, id, userVal, correct: correctVariants[0] });
+              gap.classList.add('wrong');
+              addExplanation(gap, ` ❌ You wrote "${userVal}". Correct: "${correctVariants[0]}"`);
+            }
+          }
+        }
+
+        // --- Ex2: word ordering ---
+        if (exNum === 2) {
+          totalCount = 6;
+          for (let i = 0; i < 6; i++) {
+            const drop = document.getElementById('drop_ex2_' + i);
+            const placed = JSON.parse(drop.dataset.placed || '[]');
+            const userSentence = placed.join(' ').replace(/\s+\./g, '.').trim();
+            const correct = EX2_ITEMS[i].correct;
+            const isCorrect = normalize(userSentence) === normalize(correct);
+            drop.classList.add('locked');
+
+            if (placed.length === 0) {
+              missed.push({ ex: 2, id: 'Ex2 item ' + (i+1) });
+              drop.classList.add('wrong');
+              addExplanation(drop, ' ⚠️ Missed. Correct: ' + correct);
+            } else if (isCorrect) {
+              correctCount++;
+              drop.classList.add('correct');
+            } else {
+              errors.push({ ex: 2, id: 'Ex2 item ' + (i+1), userVal: userSentence, correct });
+              drop.classList.add('wrong');
+              addExplanation(drop, ` ❌ You wrote "${userSentence}". Correct: "${correct}"`);
+            }
+            // lock chips in this item
+            drop.querySelectorAll('.word-chip').forEach(c => c.classList.add('locked'));
+            const chipContainer = drop.parentElement.querySelector('div:last-child');
+            if (chipContainer) chipContainer.querySelectorAll('.word-chip').forEach(c => c.classList.add('locked'));
+          }
+        }
+
+        // --- Ex3: unscramble ---
+        if (exNum === 3) {
+          totalCount = 12;
+          for (let i = 1; i <= 12; i++) {
+            const gap = document.getElementById('e3_' + i);
+            if (!gap) continue;
+            const id = gap.id;
+            const userVal = gap.value.trim();
+            const correct = EX3_ITEMS[i-1].answer;
+            const isCorrect = normalize(userVal) === normalize(correct);
+            gap.classList.add('locked');
+            gap.disabled = true;
+
+            if (userVal === '') {
+              missed.push({ ex: 3, id: 'Ex3 item ' + i });
+              gap.classList.add('wrong');
+              addExplanation(gap, ' ⚠️ Missed. Correct: ' + correct);
+            } else if (isCorrect) {
+              correctCount++;
+              gap.classList.add('correct');
+            } else {
+              errors.push({ ex: 3, id: 'Ex3 item ' + i, userVal, correct });
+              gap.classList.add('wrong');
+              addExplanation(gap, ` ❌ You wrote "${userVal}". Correct: "${correct}"`);
+            }
+          }
+        }
+
+        // --- Ex4: radio choices ---
+        if (exNum === 4) {
+          totalCount = 10;
+          for (let i = 1; i <= 10; i++) {
+            const name = 'e4_' + i;
+            const group = document.getElementById('cg_' + name);
+            const selected = document.querySelector(`input[name="${name}"]:checked`);
+            const correct = EX4_ANSWERS[name];
+            group.classList.add('locked');
+            group.querySelectorAll('input').forEach(inp => inp.disabled = true);
+
+            if (!selected) {
+              missed.push({ ex: 4, id: 'Ex4 item ' + i });
+              group.classList.add('wrong');
+              addExplanation(group, ' ⚠️ Missed. Correct: ' + correct);
+            } else if (selected.value === correct) {
+              correctCount++;
+              group.classList.add('correct');
+            } else {
+              errors.push({ ex: 4, id: 'Ex4 item ' + i, userVal: selected.value, correct });
+              group.classList.add('wrong');
+              addExplanation(group, ` ❌ You chose "${selected.value}". Correct: "${correct}"`);
+            }
+          }
+        }
+
+        // --- Ex5: radio choices ---
+        if (exNum === 5) {
+          totalCount = 11;
+          for (let i = 1; i <= 11; i++) {
+            const name = 'e5_' + i;
+            const group = document.getElementById('cg_' + name);
+            const selected = document.querySelector(`input[name="${name}"]:checked`);
+            const correct = EX5_ANSWERS[name];
+            group.classList.add('locked');
+            group.querySelectorAll('input').forEach(inp => inp.disabled = true);
+
+            if (!selected) {
+              missed.push({ ex: 5, id: 'Ex5 item ' + i });
+              group.classList.add('wrong');
+              addExplanation(group, ' ⚠️ Missed. Correct: ' + correct);
+            } else if (selected.value === correct) {
+              correctCount++;
+              group.classList.add('correct');
+            } else {
+              errors.push({ ex: 5, id: 'Ex5 item ' + i, userVal: selected.value, correct });
+              group.classList.add('wrong');
+              addExplanation(group, ` ❌ You chose "${selected.value}". Correct: "${correct}"`);
+            }
+          }
+        }
+
+        // Store results
+        exerciseScores[exNum] = correctCount;
+        errors.forEach(e => allErrors.push(e));
+        missed.forEach(m => allMissed.push(m));
+
+        // Display
+        const scoreEl = document.getElementById('scoreEx' + exNum);
+        const detailsEl = document.getElementById('detailsEx' + exNum);
+        const resultBox = document.getElementById('resultEx' + exNum);
+        resultBox.classList.add('show');
+        scoreEl.textContent = correctCount + ' / ' + totalCount;
+
+        let detailsHtml = '';
+        if (errors.length > 0) {
+          detailsHtml += '<div style="text-align:left;"><strong>Errors:</strong><ul>';
+          errors.forEach(e => {
+            detailsHtml += `<li>${e.id}: you wrote "${e.userVal}" → correct: "${e.correct}"</li>`;
+          });
+          detailsHtml += '</ul></div>';
+        } else {
+          detailsHtml += '<div style="color:#3a9e5c;">All correct! Great job! 🎉</div>';
+        }
+        if (missed.length > 0) {
+          detailsHtml += '<div style="text-align:left; margin-top:0.4rem;"><strong>Missed:</strong><ul>';
+          missed.forEach(m => {
+            detailsHtml += `<li>${m.id} (not answered)</li>`;
+          });
+          detailsHtml += '</ul></div>';
+        }
+        detailsEl.innerHTML = detailsHtml;
+
+        document.getElementById('checkEx' + exNum).disabled = true;
+        updateGlobalSendButton();
+      }
+
+      function addExplanation(el, text) {
+        // place explanation after the element
+        let exp = el.nextElementSibling;
+        if (!exp || !exp.classList.contains('explanation')) {
+          exp = document.createElement('span');
+          exp.className = 'explanation';
+          el.parentNode.insertBefore(exp, el.nextSibling);
+        }
+        exp.textContent = text;
+        exp.style.display = 'inline-block';
+      }
+
+      // ---------- GLOBAL SEND BUTTON STATE ----------
+      function updateGlobalSendButton() {
+        const allChecked = ['ex1','ex2','ex3','ex4','ex5'].every(k => checkedExercises[k]);
+        document.getElementById('sendBtn').disabled = !allChecked;
+      }
+
+      // ---------- SEND RESULTS ----------
+      function sendResults() {
+        let totalCorrect = 0;
+        let totalItems = 0;
+        ['ex1','ex2','ex3','ex4','ex5'].forEach(k => {
+          totalCorrect += exerciseScores[k] || 0;
+          totalItems += exerciseTotals[k];
+        });
+
+        let message = `Score: ${totalCorrect} / ${totalItems}\n\n`;
+
+        if (allErrors.length > 0) {
+          message += 'Errors:\n';
+          allErrors.forEach(e => {
+            message += `- ${e.id}: you wrote "${e.userVal}" → correct: "${e.correct}"\n`;
+          });
+          message += '\n';
+        }
+
+        if (allMissed.length > 0) {
+          message += 'Missed:\n';
+          allMissed.forEach(m => {
+            message += `- ${m.id}\n`;
+          });
+        }
+
+        if (allErrors.length === 0 && allMissed.length === 0) {
+          message += 'All correct! 🎉';
+        }
+
+        // Show global result
+        const globalBox = document.getElementById('globalResultBox');
+        const globalScore = document.getElementById('globalScoreDisplay');
+        const globalDetails = document.getElementById('globalResultDetails');
+        globalBox.classList.add('show');
+        globalScore.textContent = totalCorrect + ' / ' + totalItems;
+
+        let detailsHtml = '';
+        if (allErrors.length > 0 || allMissed.length > 0) {
+          detailsHtml += '<div style="text-align:left; font-size:0.95rem; margin-top:0.5rem;"><strong>Details:</strong><ul>';
+          allErrors.forEach(e => {
+            detailsHtml += `<li>${e.id}: "${e.userVal}" → "${e.correct}"</li>`;
+          });
+          allMissed.forEach(m => {
+            detailsHtml += `<li>${m.id}: not answered</li>`;
+          });
+          detailsHtml += '</ul></div>';
+        } else {
+          detailsHtml += '<div style="color:#3a9e5c;">All correct! 🎉</div>';
+        }
+        globalDetails.innerHTML = detailsHtml;
+
+        // Send via fetch
+        fetch(FORMSPREE_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            subject: 'Grammar Reinforcement Results',
+            message: message,
+            score: `${totalCorrect} / ${totalItems}`,
+            errors: allErrors,
+            missed: allMissed,
+          }),
+        })
+          .then(response => {
+            if (response.ok) {
+              alert('✅ Results sent to teacher!');
+              document.getElementById('sendBtn').disabled = true;
+            } else {
+              alert('❌ Something went wrong. Please try again.');
+            }
+          })
+          .catch(() => {
+            alert('❌ Network error. Please check your connection.');
+          });
+      }
+
+      // ---------- EVENT LISTENERS ----------
+      document.getElementById('checkEx1').addEventListener('click', () => checkExercise(1));
+      document.getElementById('checkEx2').addEventListener('click', () => checkExercise(2));
+      document.getElementById('checkEx3').addEventListener('click', () => checkExercise(3));
+      document.getElementById('checkEx4').addEventListener('click', () => checkExercise(4));
+      document.getElementById('checkEx5').addEventListener('click', () => checkExercise(5));
+      document.getElementById('sendBtn').addEventListener('click', sendResults);
+
+    })();
+  </script>
+</body>
+</html>
