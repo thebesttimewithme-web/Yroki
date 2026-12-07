@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок: Причастие — понятие, признаки, склонение (§12–14)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #eef3f8; color: #22303f; }
+  .slide { display: none; max-width: 900px; margin: 24px auto; background: #fff; border-radius: 16px;
+           padding: 32px 40px; box-shadow: 0 4px 18px rgba(30,60,100,.12); min-height: 70vh; }
+  .slide.active { display: block; }
+  h1 { color: #1a5fa8; font-size: 30px; margin-bottom: 14px; }
+  h2 { color: #1a5fa8; font-size: 24px; margin-bottom: 16px; }
+  p, li { font-size: 17px; line-height: 1.55; margin-bottom: 8px; }
+  ul, ol { margin: 8px 0 12px 24px; }
+  .nav { display: flex; justify-content: space-between; max-width: 900px; margin: 0 auto 30px; gap: 10px; }
+  .nav button { padding: 10px 26px; font-size: 16px; border: none; border-radius: 10px; cursor: pointer; background: #1a5fa8; color: #fff; }
+  .nav button:disabled { background: #b9c8d8; cursor: default; }
+  .timer { text-align:center; font-size: 15px; color: #55677a; margin-bottom: 8px; }
+  table { border-collapse: collapse; margin: 12px 0; width: 100%; }
+  th, td { border: 1px solid #b9c8d8; padding: 8px 12px; text-align: center; font-size: 16px; }
+  th { background: #dce9f5; }
+  .rule-box { background: #e8f4ea; border-left: 5px solid #2c7a3f; padding: 14px 18px; border-radius: 8px; margin: 12px 0; }
+  .algo { background: #eef4fb; border-left: 5px solid #1a5fa8; padding: 14px 18px; border-radius: 8px; margin: 12px 0; }
+  .oral { background: #fff8e6; border-left: 5px solid #e0a800; padding: 14px 18px; border-radius: 8px; margin: 12px 0; }
+  .warn { background: #fdeeee; border-left: 5px solid #c0392b; padding: 14px 18px; border-radius: 8px; margin: 12px 0; }
+  .problem { background: #f3eafc; border-left: 5px solid #7b4fb5; padding: 14px 18px; border-radius: 8px; margin: 12px 0; }
+  .q { background: #f7f9fc; border: 1px solid #d5e0ec; border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+  .opt { display: inline-block; margin: 6px 8px 6px 0; padding: 9px 18px; border: 2px solid #b9c8d8; border-radius: 10px; cursor: pointer; font-size: 16px; background: #fff; user-select: none; }
+  .opt:hover { border-color: #1a5fa8; }
+  .opt.correct { background: #d4f2d9; border-color: #2c7a3f; color: #1c5c2c; }
+  .opt.wrong { background: #fbdcdc; border-color: #c0392b; color: #8c2318; }
+  .q input[type=text] { padding: 6px 10px; font-size: 16px; border: 2px solid #b9c8d8; border-radius: 8px; width: 90px; }
+  .check-btn { margin-top: 10px; padding: 9px 22px; background: #2c7a3f; color: #fff; border: none; border-radius: 10px; cursor: pointer; font-size: 15px; }
+  .check-btn:hover { background: #256b36; }
+  .check-btn:disabled { background: #9db8a5; cursor: default; }
+  .feedback { margin-top: 8px; font-size: 15px; font-weight: 600; min-height: 20px; }
+  .feedback.ok { color: #2c7a3f; }
+  .feedback.bad { color: #c0392b; }
+  .checkbox-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+  .cb { padding: 9px 16px; border: 2px solid #b9c8d8; border-radius: 10px; cursor: pointer; background: #fff; font-size: 16px; }
+  .cb.selected { background: #dce9f5; border-color: #1a5fa8; }
+  .cb.correct { background: #d4f2d9; border-color: #2c7a3f; }
+  .cb.wrong { background: #fbdcdc; border-color: #c0392b; }
+  .cb.locked { cursor: default; }
+  .badge { display:inline-block; background:#1a5fa8; color:#fff; border-radius:20px; padding:3px 14px; font-size:14px; margin-bottom:10px; }
+  .badge.hw { background:#b35c00; }
+  .hw { background:#fdf3e7; border-left:5px solid #d97b29; padding:14px 18px; border-radius:8px; }
+  .hw-text { background:#fff; border:1px dashed #d97b29; border-radius:8px; padding:14px 18px; font-size:17px; line-height:1.9; margin:10px 0; }
+  .score-big { font-size: 26px; font-weight: 700; color: #1a5fa8; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<div class="slide active">
+  <span class="badge">Русский язык · 7 класс · §12–14 · Морфология</span>
+  <h1>Причастие: понятие, признаки, склонение</h1>
+  <p><b>План урока (60 минут):</b></p>
+  <ol>
+    <li>Орфографическая минутка — <i>5 минут</i></li>
+    <li>Проблемная ситуация: два листа — <i>6 минут</i></li>
+    <li>Открытие нового: что такое причастие (§12) — <i>8 минут</i></li>
+    <li>Теория: признаки причастия (§13) — <i>8 минут</i></li>
+    <li>Теория: склонение причастий и падежные окончания (§14) — <i>9 минут</i></li>
+    <li>Разбор примера и устное задание — <i>6 минут</i></li>
+    <li>Задание 1. Найди причастия — <i>5 минут</i></li>
+    <li>Задание 2. Причастие или прилагательное? — <i>6 минут</i></li>
+    <li>Задание 3. Вставь гласную в окончание — <i>6 минут</i></li>
+    <li>Задание 4. Найди причастие в предложении — <i>5 минут</i></li>
+    <li>Задание 5. Итоговый контроль — <i>4 минуты</i></li>
+    <li>Домашнее задание — <i>в конце файла</i></li>
+  </ol>
+  <div class="rule-box">💡 Кнопки «Назад» и «Далее» внизу листают слайды. Правильный ответ подсвечивается <b>зелёным</b>, неправильный — <b>красным</b>. <b>Ответ фиксируется после первого нажатия</b> — подумай, прежде чем отвечать!</div>
+</div>
+
+<div class="slide">
+  <h2>Орфографическая минутка</h2>
+  <div class="oral">
+    <p>✏️ Впиши пропущенную орфограмму в словарные слова. Внимание: на месте точек может быть <b>одна буква или две</b> (двойная согласная)! Нажми «Проверить» у каждого слова.</p>
+  </div>
+  <div class="q"><p><b>1. а..орд</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="кк" style="width:70px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. ба..ейн</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="сс" style="width:70px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. вин..грет</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="е" style="width:70px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. гал..рея</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="е" style="width:70px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>5. д..серт</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="е" style="width:70px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>6. ко..екция</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="лл" style="width:70px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>7. комб..незон</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="и" style="width:70px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>8. п..еса</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="ь" style="width:70px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>9. р..кзак</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="ю" style="width:70px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>10. ..скалатор</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="2" data-answer="э" style="width:70px;"></span><div class="feedback"></div></div>
+</div>
+
+<div class="slide">
+  <h2>Проблемная ситуация: два листа</h2>
+  <div class="problem">
+    <p>🍂 Посмотри на два словосочетания:</p>
+    <p style="font-size:22px; text-align:center; margin:14px 0;"><b>жёлтый лист</b> — <b>пожелтевший лист</b></p>
+    <p>Оба слова говорят о признаке листа. Но есть ли разница? Ответь на вопросы — это подведёт нас к теме урока.</p>
+  </div>
+  <div class="q"><p><b>1. Слово «жёлтый» обозначает признак...</b></p>
+    <span class="opt" data-ok="1">постоянный, он есть у листа всегда</span><span class="opt" data-ok="0">который возник от действия</span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. Слово «пожелтевший» обозначает признак...</b></p>
+    <span class="opt" data-ok="0">постоянный, он есть у листа всегда</span><span class="opt" data-ok="1">который возник ПО ДЕЙСТВИЮ: лист пожелтел (действие), и теперь он какой? — пожелтевший</span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. От какого слова образовано «пожелтевший»?</b></p>
+    <span class="opt" data-ok="0">От прилагательного «жёлтый»</span><span class="opt" data-ok="1">От глагола «пожелтеть»</span><span class="opt" data-ok="0">От существительного «желтизна»</span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. «Пожелтевший» изменяется как...</b></p>
+    <span class="opt" data-ok="0">глагол (по лицам)</span><span class="opt" data-ok="1">прилагательное (по родам, числам, падежам)</span><div class="feedback"></div></div>
+  <div class="rule-box">🤔 Получается: слово <b>образовано от глагола</b>, но <b>изменяется как прилагательное</b> и <b>обозначает признак предмета по действию</b>. Это особая часть речи — <b>ПРИЧАСТИЕ</b>. Это тема нашего урока!</div>
+</div>
+
+<div class="slide">
+  <h2>Открытие нового: что такое причастие (§12)</h2>
+  <div class="rule-box">
+    <p><b>Причастие</b> — это <b>самостоятельная часть речи</b>, которая обозначает <b>признак предмета по действию</b> и отвечает на вопросы <b>какой? какая? какое? какие?</b></p>
+    <p>Примеры: <i>бегущий мальчик (тот, кто бежит), прочитанная книга (та, которую прочитали), засохший цветок (тот, который засох)</i>.</p>
+  </div>
+  <div class="algo">
+    <p><b>Причастие совмещает признаки двух частей речи:</b></p>
+    <ul>
+      <li>Как <b>прилагательное</b>: обозначает <b>признак предмета</b>, отвечает на вопрос <b>какой?</b>, изменяется (склоняется) по <b>родам, числам и падежам</b>, согласуется с существительным, в предложении бывает <b>определением</b>.</li>
+      <li>Как <b>глагол</b>: образуется от глагола и сохраняет его <b>вид</b>, <b>время</b> и <b>возвратность</b>.</li>
+    </ul>
+  </div>
+  <table>
+    <tr><th>Глагол</th><th>Причастие от него</th><th>Что показывает причастие</th></tr>
+    <tr><td>бежать</td><td>бегущий</td><td>тот, кто бежит (сейчас!)</td></tr>
+    <tr><td>прочитать</td><td>прочитанный</td><td>тот, которого прочитали</td></tr>
+    <tr><td>заснуть</td><td>заснувший</td><td>тот, который заснул</td></tr>
+    <tr><td>увлекаться</td><td>увлекающийся</td><td>тот, кто увлекается</td></tr>
+  </table>
+  <div class="warn">
+    <p>❗ <b>Важно:</b> причастие отличается от прилагательного тем, что его признак <b>связан с действием</b>. «Красивый» — просто признак. «Раскрасневшийся» — признак, который возник от действия (раскраснелся).</p>
+  </div>
+</div>
+
+<div class="slide">
+  <h2>Теория: признаки причастия (§13)</h2>
+  <table>
+    <tr><th>Признаки ГЛАГОЛА</th><th>Признаки ПРИЛАГАТЕЛЬНОГО</th></tr>
+    <tr><td><b>Вид</b>: совершенный / несовершенный<br><i>читающий (несов. в.) — прочитавший (сов. в.)</i></td><td><b>Род</b>: читающий, читающая, читающее</td></tr>
+    <tr><td><b>Время</b>: настоящее / прошедшее<br><i>читающий (наст.) — читавший (прош.)</i></td><td><b>Число</b>: читающий, читающие</td></tr>
+    <tr><td><b>Возвратность</b>: умывающийся (возвр.), читающий (невозвр.)</td><td><b>Падеж</b>: читающего, читающему, о читающем...</td></tr>
+    <tr><td>—</td><td><b>Согласование</b> с существительным и роль <b>определения</b> в предложении</td></tr>
+  </table>
+  <div class="warn">
+    <p>❗ <b>Запомни два «нельзя»:</b></p>
+    <ul>
+      <li>У причастий <b>нет будущего времени</b>!</li>
+      <li>У причастий <b>нет наклонения</b> и <b>лица</b> — они не изменяются по лицам, как глаголы.</li>
+    </ul>
+  </div>
+  <div class="rule-box">
+    <p><b>Подсказка-ориентир:</b> у большинства причастий есть характерные суффиксы: <b>-ущ-/-ющ-, -ащ-/-ящ-, -ем-/-им-, -вш-, -ш-, -енн-, -нн-, -т-</b>. Услышав их в слове на вопрос «какой?» — заподозри причастие!</p>
+  </div>
+</div>
+
+<div class="slide">
+  <h2>Теория: склонение причастий и падежные окончания (§14)</h2>
+  <div class="rule-box">
+    <p><b>Причастия склоняются, как прилагательные.</b> Их падежные окончания совпадают с окончаниями прилагательных, поэтому гласную в окончании проверяем <b>вопросом от существительного</b>.</p>
+  </div>
+  <table>
+    <tr><th>Падеж</th><th>Вопрос</th><th>Ед. число (м./ср. р.)</th><th>Ед. число (ж. р.)</th><th>Мн. число</th></tr>
+    <tr><td>И. п.</td><td>какой? какая? какие?</td><td>-ый, -ий, -ое</td><td>-ая, -яя</td><td>-ые, -ие</td></tr>
+    <tr><td>Р. п.</td><td>какого? какой? каких?</td><td>-ого, -его</td><td>-ой, -ей</td><td>-ых, -их</td></tr>
+    <tr><td>Д. п.</td><td>какому? какой? каким?</td><td>-ому, -ему</td><td>-ой, -ей</td><td>-ым, -им</td></tr>
+    <tr><td>В. п.</td><td>какого? какой? какие?</td><td>-ый, -ого</td><td>-ую, -юю</td><td>-ые, -ых</td></tr>
+    <tr><td>Т. п.</td><td>каким? какой? какими?</td><td>-ым, -им</td><td>-ой, -ей</td><td>-ыми, -ими</td></tr>
+    <tr><td>П. п.</td><td>о каком? о какой? о каких?</td><td>-ом, -ем</td><td>-ой, -ей</td><td>-ых, -их</td></tr>
+  </table>
+  <div class="algo">
+    <p><b>Алгоритм: вставь гласную в окончание причастия</b></p>
+    <ol>
+      <li>Найди существительное, с которым связано причастие.</li>
+      <li>Задай от него вопрос к причастию, например: <i>о читающем — о каком? мальчике</i>.</li>
+      <li>Окончание вопроса подскажет окончание причастия: <i>о каком? → -ом/-ем; какому? → -ому/-ему; каким? → -ым/-им; какие? → -ые/-ие</i>.</li>
+      <li>Выбери букву по суффиксу причастия (правило ниже).</li>
+    </ol>
+  </div>
+  <div class="rule-box">
+    <p><b>Какую букву писать — о/ы или е/и?</b></p>
+    <ul>
+      <li>Причастия с суффиксами <b>-ущ-/-ющ-, -ащ-/-ящ-, -вш-, -ш-</b> заканчиваются основой на шипящую (щ, ш): окончания с <b>е</b> и <b>и</b> — <i>читающ<b>е</b>го, читающ<b>е</b>му, читающ<b>и</b>м, читающ<b>и</b>е, заснувш<b>е</b>й</i>.</li>
+      <li>Причастия с суффиксами <b>-енн-/-нн-, -т-</b> склоняются, как твёрдые прилагательные: окончания с <b>о</b> и <b>ы</b> — <i>прочитанн<b>о</b>го, прочитанн<b>о</b>му, прочитанн<b>ы</b>м, прочитанн<b>ы</b>е, затянут<b>о</b>е</i>.</li>
+    </ul>
+  </div>
+  <div class="warn">
+    <p>❗ <b>Ловушка:</b> не путай окончания -ым/-им (Д., Т. п.) и -ом/-ем (П. п.)! Вопрос решает всё: <i>доволен читающим (каким?) мальчиком, думаю о читающем (о каком?) мальчике</i>.</p>
+  </div>
+</div>
+
+<div class="slide">
+  <h2>Разбор примера и устное задание</h2>
+  <div class="algo">
+    <p><b>Разберём «о прочитанной книге»:</b></p>
+    <ol>
+      <li><b>Часть речи:</b> книге (какой?) прочитанной → причастие (признак по действию: книгу прочитали).</li>
+      <li><b>Склонение:</b> причастие стоит в предложном падеже, женском роде, единственном числе.</li>
+      <li><b>Окончание:</b> вопрос «о какой?» → окончание <b>-ой</b>; суффикс -нн- → пишем <b>о</b>: о прочитанн<b>о</b>й книге.</li>
+    </ol>
+  </div>
+  <div class="oral">
+    <p>🗣 <b>Устное задание:</b> просклоняй вслух словосочетание «растущий цветок» и объясни каждую гласную в окончании вопросом.</p>
+  </div>
+</div>
+
+<div class="slide">
+  <span class="badge">Задание 1 из 5 · Найди причастия</span>
+  <h2>Отметь ТОЛЬКО причастия</h2>
+  <p>Среди слов есть причастия, прилагательные и даже глагол. Помни: причастие отвечает на вопрос «какой?» и связано с действием! Проверка одна!</p>
+  <div class="checkbox-row" id="cbTask">
+    <span class="cb" data-ok="1">бегущий</span>
+    <span class="cb" data-ok="0">красивый</span>
+    <span class="cb" data-ok="1">прочитанный</span>
+    <span class="cb" data-ok="1">построенный</span>
+    <span class="cb" data-ok="0">зелёный</span>
+    <span class="cb" data-ok="1">спящий</span>
+    <span class="cb" data-ok="0">добрый</span>
+    <span class="cb" data-ok="1">летящий</span>
+    <span class="cb" data-ok="0">весёлый</span>
+    <span class="cb" data-ok="1">стёртый</span>
+    <span class="cb" data-ok="0">яркий</span>
+    <span class="cb" data-ok="0">бежал</span>
+  </div>
+  <button class="check-btn" onclick="checkCB()">Проверить</button>
+  <div class="feedback" id="cbFeedback"></div>
+</div>
+
+<div class="slide">
+  <span class="badge">Задание 2 из 5 · Причастие или прилагательное?</span>
+  <h2>Определи часть речи</h2>
+  <p>Признак связан с действием — причастие. Признак постоянный — прилагательное.</p>
+  <div class="q"><p><b>1. Синее море</b></p><span class="opt" data-ok="1">прилагательное</span><span class="opt" data-ok="0">причастие</span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. Белеющий парус</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. Старый дуб</b></p><span class="opt" data-ok="0">причастие</span><span class="opt" data-ok="1">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. Зеленеющий лес</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>5. Стеклянный шар</b></p><span class="opt" data-ok="0">причастие</span><span class="opt" data-ok="1">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>6. Сверкающий на солнце снег</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>7. Морозный день</b></p><span class="opt" data-ok="0">причастие</span><span class="opt" data-ok="1">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>8. Замороженные ягоды</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>9. Кожаный портфель</b></p><span class="opt" data-ok="0">причастие</span><span class="opt" data-ok="1">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>10. Гуляющие дети</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>11. Добрая девочка</b></p><span class="opt" data-ok="0">причастие</span><span class="opt" data-ok="1">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>12. Уснувший котёнок</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+</div>
+
+<div class="slide">
+  <span class="badge">Задание 3 из 5 · Падежные окончания причастий</span>
+  <h2>Вставь пропущенную букву в окончание</h2>
+  <p>Задай вопрос от существительного, посмотри на суффикс и впиши гласную. Проверка одна!</p>
+  <div class="q"><p><b>1. о читающ..м мальчике</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="е" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. читающ..й девочки (какой? чьей?)</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="е" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. к читающ..му другу</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="е" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. читающ..е книги (какие?)</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="и" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>5. о прочитанн..й книге</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="о" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>6. прочитанн..е письма (какие?)</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="ы" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>7. о прочитанн..м рассказе</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="о" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>8. заснувш..й сестре (какой?)</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="е" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>9. заснувш..е дети (какие?)</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="и" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>10. о заснувш..м котёнке</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="е" style="width:60px;"></span><div class="feedback"></div></div>
+</div>
+
+<div class="slide">
+  <span class="badge">Задание 4 из 5 · Найди причастие в предложении</span>
+  <h2>Есть ли в предложении причастие?</h2>
+  <p>Выбери причастие — или «причастия нет», если все слова другие части речи!</p>
+  <div class="q"><p><b>1. «Светило яркое солнце.»</b></p><span class="opt" data-ok="1">причастия нет</span><span class="opt" data-ok="0">яркое</span><span class="opt" data-ok="0">светило</span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. «Мы шли по снежной тропинке.»</b></p><span class="opt" data-ok="1">причастия нет</span><span class="opt" data-ok="0">шли</span><span class="opt" data-ok="0">снежной</span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. «Тающий снег блестел на солнце.»</b></p><span class="opt" data-ok="0">блестел</span><span class="opt" data-ok="0">снег</span><span class="opt" data-ok="1">тающий</span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. «Он открыл скрипучую дверь.»</b></p><span class="opt" data-ok="1">причастия нет</span><span class="opt" data-ok="0">скрипучую</span><span class="opt" data-ok="0">открыл</span><div class="feedback"></div></div>
+  <div class="q"><p><b>5. «Дети собирали опавшие листья.»</b></p><span class="opt" data-ok="0">собирали</span><span class="opt" data-ok="0">листья</span><span class="opt" data-ok="1">опавшие</span><div class="feedback"></div></div>
+  <div class="q"><p><b>6. «Весенний ручей журчал.»</b></p><span class="opt" data-ok="1">причастия нет</span><span class="opt" data-ok="0">журчал</span><span class="opt" data-ok="0">весенний</span><div class="feedback"></div></div>
+  <div class="q"><p><b>7. «Погасший костёр дымил.»</b></p><span class="opt" data-ok="1">погасший</span><span class="opt" data-ok="0">дымил</span><span class="opt" data-ok="0">костёр</span><div class="feedback"></div></div>
+  <div class="q"><p><b>8. «Поражённый зритель аплодировал.»</b></p><span class="opt" data-ok="0">аплодировал</span><span class="opt" data-ok="1">поражённый</span><span class="opt" data-ok="0">зритель</span><div class="feedback"></div></div>
+</div>
+
+<div class="slide">
+  <span class="badge">Задание 5 из 5 · Итоговый контроль</span>
+  <h2>Проверь себя по темам §12–14</h2>
+  <div class="q"><p><b>1. Причастие — это...</b></p><span class="opt" data-ok="1">самостоятельная часть речи</span><span class="opt" data-ok="0">служебная часть речи</span><span class="opt" data-ok="0">член предложения</span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. Что обозначает причастие?</b></p><span class="opt" data-ok="0">постоянный признак предмета</span><span class="opt" data-ok="0">действие предмета</span><span class="opt" data-ok="1">признак предмета ПО ДЕЙСТВИЮ</span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. Причастия склоняются, как...</b></p><span class="opt" data-ok="1">прилагательные</span><span class="opt" data-ok="0">существительные</span><span class="opt" data-ok="0">глаголы</span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. Как проверить гласную в падежном окончании причастия?</b></p><span class="opt" data-ok="1">задать вопрос от существительного</span><span class="opt" data-ok="0">посмотреть в глаголе</span><span class="opt" data-ok="0">по суффиксу</span><div class="feedback"></div></div>
+  <div class="q"><p><b>5. «О читающ..м мальчике» — какую букву вставим?</b></p><span class="opt" data-ok="1">е</span><span class="opt" data-ok="0">и</span><span class="opt" data-ok="0">я</span><div class="feedback"></div></div>
+  <div class="q"><p><b>6. Чего НЕТ у причастий?</b></p><span class="opt" data-ok="0">прошедшего времени</span><span class="opt" data-ok="1">будущего времени</span><span class="opt" data-ok="0">настоящего времени</span><div class="feedback"></div></div>
+  <div class="q"><p><b>7. «Замёрзший пруд» — это причастие?</b></p><span class="opt" data-ok="0">нет</span><span class="opt" data-ok="1">да</span><span class="opt" data-ok="0">это глагол</span><div class="feedback"></div></div>
+  <div class="q"><p><b>8. «Снежная тропинка» — это причастие?</b></p><span class="opt" data-ok="1">нет, это прилагательное</span><span class="opt" data-ok="0">это глагол</span><span class="opt" data-ok="0">да</span><div class="feedback"></div></div>
+  <div class="q"><p><b>9. Найди причастие:</b></p><span class="opt" data-ok="0">красивый вид</span><span class="opt" data-ok="0">туман стелется</span><span class="opt" data-ok="1">стелющийся туман</span><div class="feedback"></div></div>
+  <div class="q"><p><b>10. «О растущ..м дереве» — какую букву вставим?</b></p><span class="opt" data-ok="0">о</span><span class="opt" data-ok="1">е</span><span class="opt" data-ok="0">и</span><div class="feedback"></div></div>
+</div>
+
+<div class="slide hw-slide">
+  <span class="badge hw">Домашнее задание · Причастия (§12–14)</span>
+  <h2>Домашнее задание</h2>
+  <div class="hw">
+    <p>Выполни 4 задания ниже — все с автоматической проверкой. Когда закончишь, нажми кнопку отправки — результаты придут преподавателю.</p>
+    <div class="rule-box">⚠️ <b>Важно:</b> ответ фиксируется после первого нажатия — поменять его нельзя. <b>Не оставляй задания без ответа</b> — пропуски тоже будут отправлены!</div>
+  </div>
+</div>
+
+<div class="slide hw-slide">
+  <span class="badge hw">ДЗ · Задание 1 из 4 · Теория · 8 вопросов</span>
+  <h2>Повтори теорию §12–14</h2>
+  <div class="q"><p><b>1. Причастие — это...</b></p><span class="opt" data-ok="1">самостоятельная часть речи</span><span class="opt" data-ok="0">служебная часть речи</span><span class="opt" data-ok="0">форма имени существительного</span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. Причастие обозначает...</b></p><span class="opt" data-ok="0">действие предмета</span><span class="opt" data-ok="0">постоянный признак</span><span class="opt" data-ok="1">признак предмета ПО ДЕЙСТВИЮ</span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. На какие вопросы отвечает причастие?</b></p><span class="opt" data-ok="0">кто? что?</span><span class="opt" data-ok="0">что делать?</span><span class="opt" data-ok="1">какой? какая? какое?</span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. Причастие совмещает признаки...</b></p><span class="opt" data-ok="1">прилагательного и глагола</span><span class="opt" data-ok="0">наречия и глагола</span><span class="opt" data-ok="0">существительного и прилагательного</span><div class="feedback"></div></div>
+  <div class="q"><p><b>5. Причастия склоняются, как...</b></p><span class="opt" data-ok="0">существительные 2-го склонения</span><span class="opt" data-ok="0">наречия</span><span class="opt" data-ok="1">прилагательные</span><div class="feedback"></div></div>
+  <div class="q"><p><b>6. Гласную в падежном окончании причастия проверяем...</b></p><span class="opt" data-ok="0">по суффиксу</span><span class="opt" data-ok="1">вопросом от существительного</span><span class="opt" data-ok="0">по приставке</span><div class="feedback"></div></div>
+  <div class="q"><p><b>7. Каким членом предложения чаще всего бывает причастие?</b></p><span class="opt" data-ok="0">сказуемым</span><span class="opt" data-ok="1">определением</span><span class="opt" data-ok="0">дополнением</span><div class="feedback"></div></div>
+  <div class="q"><p><b>8. «О блестящ..м снеге» — какую букву вставим?</b></p><span class="opt" data-ok="0">и</span><span class="opt" data-ok="1">е</span><span class="opt" data-ok="0">ю</span><div class="feedback"></div></div>
+</div>
+
+<div class="slide hw-slide">
+  <span class="badge hw">ДЗ · Задание 2 из 4 · Причастие или прилагательное? · 10 слов</span>
+  <h2>Определи часть речи</h2>
+  <div class="q"><p><b>1. Весёлый праздник</b></p><span class="opt" data-ok="1">прилагательное</span><span class="opt" data-ok="0">причастие</span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. Веселящийся народ</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. Сломанная игрушка</b></p><span class="opt" data-ok="0">прилагательное</span><span class="opt" data-ok="1">причастие</span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. Дымчатый цвет</b></p><span class="opt" data-ok="0">причастие</span><span class="opt" data-ok="1">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>5. Тающий лёд</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>6. Ледяная горка</b></p><span class="opt" data-ok="0">причастие</span><span class="opt" data-ok="1">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>7. Нарисованный портрет</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>8. Художественный фильм</b></p><span class="opt" data-ok="0">причастие</span><span class="opt" data-ok="1">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>9. Поющий хор</b></p><span class="opt" data-ok="1">причастие</span><span class="opt" data-ok="0">прилагательное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>10. Песенная строка</b></p><span class="opt" data-ok="0">причастие</span><span class="opt" data-ok="1">прилагательное</span><div class="feedback"></div></div>
+</div>
+
+<div class="slide hw-slide">
+  <span class="badge hw">ДЗ · Задание 3 из 4 · Текст · вставь окончания причастий</span>
+  <h2>Прочитай текст и вставь буквы в окончания причастий</h2>
+  <div class="hw-text">
+    Осенним утром мы шли по усыпанн..й листвой тропинке к замёрзш..му озеру.
+    Над озером кружили птицы, прощающ..еся с родными местами. Вдруг мы увидели
+    оленя с растущ..ми на голове рогами. Он стоял у качающ..йся берёзы и смотрел на нас
+    блестящ..ми глазами. Небо, затянут..е тучами, было серым. Деревья, одет..е
+    в золотой наряд, тихо шелестели.
+  </div>
+  <p><b>Впиши пропущенную букву в каждое причастие из текста:</b></p>
+  <div class="q"><p><b>1. по усыпанн..й листвой тропинке</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="о" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. к замёрзш..му озеру</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="е" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. птицы, прощающ..еся с местами</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="и" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. с растущ..ми на голове рогами</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="и" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>5. у качающ..йся берёзы</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="е" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>6. с блестящ..ми глазами</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="и" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>7. небо, затянут..е тучами</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="о" style="width:60px;"></span><div class="feedback"></div></div>
+  <div class="q"><p><b>8. деревья, одет..е в золото</b></p><span style="font-size:16px;">Ответ: <input type="text" maxlength="1" data-answer="ы" style="width:60px;"></span><div class="feedback"></div></div>
+</div>
+
+<div class="slide hw-slide">
+  <span class="badge hw">ДЗ · Задание 4 из 4 · Найди причастие в предложении · 8 предложений</span>
+  <h2>Есть ли в предложении причастие?</h2>
+  <div class="q"><p><b>1. «Мама купила свежий хлеб.»</b></p><span class="opt" data-ok="1">причастия нет</span><span class="opt" data-ok="0">свежий</span><span class="opt" data-ok="0">купила</span><div class="feedback"></div></div>
+  <div class="q"><p><b>2. «Свежеиспечённый хлеб пах чудесно.»</b></p><span class="opt" data-ok="1">свежеиспечённый</span><span class="opt" data-ok="0">пах</span><span class="opt" data-ok="0">хлеб</span><div class="feedback"></div></div>
+  <div class="q"><p><b>3. «Дети лепили снеговика.»</b></p><span class="opt" data-ok="1">причастия нет</span><span class="opt" data-ok="0">лепили</span><span class="opt" data-ok="0">дети</span><div class="feedback"></div></div>
+  <div class="q"><p><b>4. «Лепящий снеговика мальчик замёрз.»</b></p><span class="opt" data-ok="1">лепящий</span><span class="opt" data-ok="0">мальчик</span><span class="opt" data-ok="0">замёрз</span><div class="feedback"></div></div>
+  <div class="q"><p><b>5. «Громкий гром испугал всех.»</b></p><span class="opt" data-ok="0">испугал</span><span class="opt" data-ok="0">громкий</span><span class="opt" data-ok="1">причастия нет</span><div class="feedback"></div></div>
+  <div class="q"><p><b>6. «Гремевший гром удалялся.»</b></p><span class="opt" data-ok="1">гремевший</span><span class="opt" data-ok="0">гром</span><span class="opt" data-ok="0">удалялся</span><div class="feedback"></div></div>
+  <div class="q"><p><b>7. «Она надела нарядное платье.»</b></p><span class="opt" data-ok="0">надела</span><span class="opt" data-ok="1">причастия нет</span><span class="opt" data-ok="0">нарядное</span><div class="feedback"></div></div>
+  <div class="q"><p><b>8. «Танцующие пары кружились.»</b></p><span class="opt" data-ok="1">танцующие</span><span class="opt" data-ok="0">пары</span><span class="opt" data-ok="0">кружились</span><div class="feedback"></div></div>
+</div>
+
+<div class="slide hw-slide">
+  <h2>📤 Отправка домашнего задания</h2>
+  <p>Ты выполнила все задания! Впиши фамилию и имя и нажми кнопку — результаты придут преподавателю. Пропущенные задания тоже будут отправлены.</p>
+  <div class="q">
+    <p><b>Фамилия и имя:</b></p>
+    <input type="text" id="studentName" style="width:280px;">
+    <div class="feedback" id="sendStatus"></div>
+  </div>
+  <button class="check-btn" style="font-size:17px;padding:12px 30px;" onclick="sendResults()">📨 Отправить домашнее задание</button>
+  <div class="rule-box" id="resultsPreview" style="margin-top:16px;">Здесь появится сводка твоих ответов после отправки.</div>
+</div>
+
+<div class="timer" id="timer">⏱ Прошло: 0 мин 0 сек</div>
+<div class="nav">
+  <button id="prevBtn" onclick="move(-1)" disabled>← Назад</button>
+  <button id="nextBtn" onclick="move(1)">Далее →</button>
+</div>
+<script>
+const slides = document.querySelectorAll('.slide');
+let cur = 0;
+const start = Date.now();
+setInterval(() => {
+  const s = Math.floor((Date.now() - start) / 1000);
+  document.getElementById('timer').textContent = '⏱ Прошло: ' + Math.floor(s/60) + ' мин ' + (s%60) + ' сек';
+}, 1000);
+function show(i) {
+  slides[cur].classList.remove('active');
+  cur = i;
+  slides[cur].classList.add('active');
+  document.getElementById('prevBtn').disabled = cur === 0;
+  document.getElementById('nextBtn').disabled = cur === slides.length - 1;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function move(d) { show(cur + d); }
+
+document.querySelectorAll('.q').forEach(q => {
+  const opts = q.querySelectorAll('.opt[data-ok]');
+  if (!opts.length) return;
+  let locked = false;
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if (locked) return;
+      locked = true;
+      const fb = q.querySelector('.feedback');
+      if (opt.dataset.ok === '1') {
+        opt.classList.add('correct');
+        fb.textContent = '✔ Верно!';
+        fb.className = 'feedback ok';
+      } else {
+        opt.classList.add('wrong');
+        opts.forEach(o => { if (o.dataset.ok === '1') o.classList.add('correct'); });
+        fb.textContent = '✘ Неверно. Правильный ответ подсвечен зелёным.';
+        fb.className = 'feedback bad';
+      }
+      opts.forEach(o => o.style.pointerEvents = 'none');
+    });
+  });
+});
+
+document.querySelectorAll('input[data-answer]').forEach(inp => {
+  const q = inp.closest('.q');
+  const btn = document.createElement('button');
+  btn.className = 'check-btn';
+  btn.textContent = 'Проверить';
+  q.appendChild(btn);
+  btn.addEventListener('click', () => {
+    if (btn.disabled) return;
+    const fb = q.querySelector('.feedback');
+    if (inp.value.trim().toLowerCase() === inp.dataset.answer) {
+      inp.style.borderColor = '#2c7a3f'; inp.style.background = '#d4f2d9';
+      fb.textContent = '✔ Верно!';
+      fb.className = 'feedback ok';
+    } else {
+      inp.style.borderColor = '#c0392b'; inp.style.background = '#fbdcdc';
+      fb.textContent = '✘ Неверно. Правильный ответ: «' + inp.dataset.answer + '».';
+      fb.className = 'feedback bad';
+    }
+    btn.disabled = true;
+    inp.disabled = true;
+  });
+});
+
+let cbLocked = false;
+function checkCB() {
+  if (cbLocked) return;
+  cbLocked = true;
+  const items = document.querySelectorAll('#cbTask .cb');
+  let allRight = true;
+  items.forEach(it => {
+    const sel = it.classList.contains('selected');
+    const should = it.dataset.ok === '1';
+    it.classList.remove('correct', 'wrong');
+    it.classList.add('locked');
+    if (sel && should) it.classList.add('correct');
+    else if (sel && !should) { it.classList.add('wrong'); allRight = false; }
+    else if (!sel && should) { it.classList.add('correct'); allRight = false; }
+  });
+  items.forEach(it => it.style.pointerEvents = 'none');
+  const btn = document.querySelector('#cbTask').parentElement.querySelector('.check-btn');
+  if (btn) btn.disabled = true;
+  const fb = document.getElementById('cbFeedback');
+  if (allRight) { fb.textContent = '✔ Отлично! Всё найдено верно!'; fb.className = 'feedback ok'; }
+  else { fb.textContent = '✘ Есть ошибки. Зелёным — верные (включая пропущенные), красным — лишние.'; fb.className = 'feedback bad'; }
+}
+document.querySelectorAll('#cbTask .cb').forEach(it => {
+  it.addEventListener('click', () => { if (!cbLocked) it.classList.toggle('selected'); });
+});
+
+// ===== Отслеживание ТОЛЬКО Д/З =====
+const FORMSPREE_URL = 'https://formspree.io/f/xgakqbrq';
+const results = {};
+
+function qTitle(q) {
+  const p = q.querySelector('p');
+  return p ? p.textContent.trim().slice(0, 90) : 'Вопрос';
+}
+
+document.querySelectorAll('.slide.hw-slide .q').forEach(q => {
+  const opts = q.querySelectorAll('.opt[data-ok]');
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if (q.dataset.done) return;
+      q.dataset.done = '1';
+      results[qTitle(q)] = (opt.dataset.ok === '1') ? 'верно' : 'ошибка';
+    });
+  });
+  const inp = q.querySelector('input[data-answer]');
+  if (inp) {
+    const btn = q.querySelector('.check-btn');
+    if (btn) btn.addEventListener('click', () => {
+      results[qTitle(q)] = (inp.value.trim().toLowerCase() === inp.dataset.answer) ? 'верно' : 'ошибка';
+    });
+  }
+});
+
+let hwCbLocked = false;
+function checkHwCB() {
+  if (hwCbLocked) return;
+  hwCbLocked = true;
+  const items = document.querySelectorAll('#hwCbTask .cb');
+  let allRight = true;
+  items.forEach(it => {
+    const sel = it.classList.contains('selected');
+    const should = it.dataset.ok === '1';
+    it.classList.remove('correct', 'wrong');
+    it.classList.add('locked');
+    if (sel && should) it.classList.add('correct');
+    else if (sel && !should) { it.classList.add('wrong'); allRight = false; }
+    else if (!sel && should) { it.classList.add('correct'); allRight = false; }
+  });
+  items.forEach(it => it.style.pointerEvents = 'none');
+  const btn = document.querySelector('#hwCbTask').parentElement.querySelector('.check-btn');
+  if (btn) btn.disabled = true;
+  const fb = document.getElementById('hwCbFeedback');
+  if (allRight) { fb.textContent = '✔ Отлично! Всё найдено верно!'; fb.className = 'feedback ok'; }
+  else { fb.textContent = '✘ Есть ошибки. Зелёным — верные, красным — лишние.'; fb.className = 'feedback bad'; }
+}
+
+function buildSummary() {
+  const allQuestions = [];
+  document.querySelectorAll('.slide.hw-slide .q').forEach(q => {
+    if (q.querySelector('.opt[data-ok]') || q.querySelector('input[data-answer]')) {
+      allQuestions.push(qTitle(q));
+    }
+  });
+  const total = allQuestions.length;
+  const correct = Object.values(results).filter(v => v === 'верно').length;
+  const wrong = [], skipped = [];
+  allQuestions.forEach(title => {
+    const r = results[title];
+    if (r === 'верно') {}
+    else if (r === 'ошибка') wrong.push(title);
+    else skipped.push(title);
+  });
+  return { total, correct, wrong, skipped };
+}
+
+async function sendResults() {
+  const name = document.getElementById('studentName').value.trim();
+  const status = document.getElementById('sendStatus');
+  const preview = document.getElementById('resultsPreview');
+  if (!name) {
+    status.textContent = '✘ Впиши фамилию и имя, пожалуйста!';
+    status.className = 'feedback bad';
+    return;
+  }
+  const { total, correct, wrong, skipped } = buildSummary();
+  const scoreLine = 'Результат: ' + correct + ' из ' + total + ' заданий выполнено верно (' + Math.round(correct/total*100) + '%).';
+  const wrongLines = wrong.length
+    ? 'Ошибки (' + wrong.length + '):\n' + wrong.map(t => '• ' + t).join('\n')
+    : 'Ошибок нет.';
+  const skippedLines = skipped.length
+    ? 'Пропуски (' + skipped.length + '):\n' + skipped.map(t => '• ' + t).join('\n')
+    : 'Пропущенных заданий нет.';
+
+  preview.innerHTML = '<div class="score-big">' + correct + ' / ' + total + ' ✔</div>'
+    + '<p>' + scoreLine + '</p>'
+    + (wrong.length ? '<p><b>Ошибки (' + wrong.length + '):</b></p><ul>' + wrong.map(t => '<li>' + t + '</li>').join('') + '</ul>' : '<p>Ошибок нет.</p>')
+    + (skipped.length ? '<p><b>Пропуски (' + skipped.length + '):</b></p><ul>' + skipped.map(t => '<li>' + t + '</li>').join('') + '</ul>' : '<p>Пропущенных заданий нет. 🎉</p>');
+
+  status.textContent = '⏳ Отправляю...';
+  status.className = 'feedback';
+  try {
+    const resp = await fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'ДЗ: Причастия (§12–14) — ' + name + ' — ' + correct + '/' + total,
+        'имя': name,
+        'результат': scoreLine,
+        'ошибки': wrongLines,
+        'пропуски': skippedLines
+      })
+    });
+    if (resp.ok) {
+      status.textContent = '✔ Домашнее задание отправлено преподавателю!';
+      status.className = 'feedback ok';
+    } else {
+      status.textContent = '✘ Не удалось отправить. Проверь интернет и попробуй ещё раз.';
+      status.className = 'feedback bad';
+    }
+  } catch (e) {
+    status.textContent = '✘ Нет соединения с интернетом. Результаты не отправлены.';
+    status.className = 'feedback bad';
+  }
+}
+</script>
+</body>
+</html>
