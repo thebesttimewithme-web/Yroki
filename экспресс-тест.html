@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Elementary Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --bg-color: #F4F7F6;
+            --text-color: #333333;
+            --card-bg: #FFFFFF;
+            --correct-color: #E8F5E9;
+            --correct-border: #4CAF50;
+            --wrong-color: #FFEBEE;
+            --wrong-border: #F44336;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .question-card {
+            background: #fafafa;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background: #f0f7ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--primary-color);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Стили для правильных и неправильных ответов */
+        .option.correct {
+            background-color: var(--correct-color);
+            border-color: var(--correct-border);
+            color: #2E7D32;
+        }
+
+        .option.wrong {
+            background-color: var(--wrong-color);
+            border-color: var(--wrong-border);
+            color: #C62828;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .student-info {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px dashed #ddd;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1em;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #357ABD;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .submit-btn:disabled {
+            background-color: #a0c4e8;
+            cursor: not-allowed;
+        }
+
+        #status-message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        .success-msg { color: var(--correct-border); }
+        .error-msg { color: var(--wrong-border); }
+
+        @media (max-width: 600px) {
+            .options {
+                flex-direction: column;
+            }
+            .input-group {
+                flex-direction: column;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>English Grammar Test</h1>
+    <p class="subtitle">Elementary Level (Unit 32)</p>
+
+    <form id="testForm">
+        <!-- Вопросы будут сгенерированы скриптом -->
+        <div id="questions-container"></div>
+
+        <div class="student-info">
+            <div class="input-group">
+                <input type="text" name="firstName" id="firstName" placeholder="Имя" required>
+                <input type="text" name="lastName" id="lastName" placeholder="Фамилия" required>
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">Отправить преподавателю</button>
+            <div id="status-message"></div>
+        </div>
+    </form>
+</div>
+
+<script>
+    // База вопросов (на основе фото)
+    const questions = [
+        { q: "1. Don't forget ___ off the light before you go out.", options: ["switch", "to switch", "switching"], correct: 1 },
+        { q: "2. It's late. I must ___ now.", options: ["go", "to go", "going"], correct: 0 },
+        { q: "3. I'm sorry, but I don't have time ___ to you now.", options: ["for talking", "to talk", "talking"], correct: 1 },
+        { q: "4. Gary is always in the kitchen. He enjoys ___.", options: ["cook", "to cook", "cooking"], correct: 2 },
+        { q: "5. We've decided ___ away for a few days.", options: ["go", "to go", "going"], correct: 1 },
+        { q: "6. You're making too much noise. Can you please stop ___?", options: ["shout", "to shout", "shouting"], correct: 2 },
+        { q: "7. Would you like ___ and eat with us on Sunday?", options: ["come", "to come", "coming"], correct: 1 },
+        { q: "8. That bag is too heavy for you. Let me ___ you.", options: ["help", "to help", "helping"], correct: 0 },
+        { q: "9. There's a swimming pool near my house. I go ___ every day.", options: ["to swim", "to swimming", "swimming"], correct: 2 },
+        { q: "10. I need to go shopping ___ some food.", options: ["to buy", "for buy", "for buying"], correct: 0 },
+        { q: "11. I'd love ___ a car like yours.", options: ["have", "to have", "having"], correct: 1 },
+        { q: "12. Could you ___ me with this bag, please?", options: ["help", "to help", "helping"], correct: 0 },
+        { q: "13. I don't mind ___ here, but I'd prefer to sit by the window.", options: ["sit", "to sit", "sitting"], correct: 2 },
+        { q: "14. Do you want ___ you?", options: ["that I help", "me to help", "me helping"], correct: 1 },
+        { q: "15. You should think carefully before ___ an important decision.", options: ["make", "to make", "making"], correct: 2 },
+        { q: "16. I wasn't feeling very well, but the medicine made me ___ better.", options: ["feel", "to feel", "feeling"], correct: 0 },
+        { q: "17. Shall I phone the restaurant ___ a table?", options: ["for reserve", "for reserving", "to reserve"], correct: 2 },
+        { q: "18. Tom looked at me without ___ anything.", options: ["say", "saying", "to say"], correct: 1 }
+    ];
+
+    const container = document.getElementById('questions-container');
+    const form = document.getElementById('testForm');
+
+    // Генерация HTML для вопросов
+    questions.forEach((item, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-card';
+        
+        let optionsHTML = '';
+        item.options.forEach((opt, optIndex) => {
+            optionsHTML += `
+                <label class="option" id="label-${index}-${optIndex}">
+                    <input type="radio" name="q${index}" value="${opt}" data-qindex="${index}" data-optindex="${optIndex}">
+                    ${opt}
+                </label>
+            `;
+        });
+
+        qDiv.innerHTML = `
+            <div class="question-text">${item.q}</div>
+            <div class="options">
+                ${optionsHTML}
+            </div>
+        `;
+        container.appendChild(qDiv);
+    });
+
+    // Логика проверки ответов при клике
+    container.addEventListener('change', (e) => {
+        if (e.target.type === 'radio') {
+            const qIndex = e.target.getAttribute('data-qindex');
+            const optIndex = parseInt(e.target.getAttribute('data-optindex'));
+            const correctIndex = questions[qIndex].correct;
+
+            // Блокируем все варианты для этого вопроса
+            const allOptions = document.querySelectorAll(`input[name="q${qIndex}"]`);
+            allOptions.forEach(opt => {
+                opt.disabled = true;
+                opt.parentElement.classList.add('disabled');
+            });
+
+            // Подсвечиваем правильный и неправильный (если выбран)
+            const correctLabel = document.getElementById(`label-${qIndex}-${correctIndex}`);
+            correctLabel.classList.add('correct');
+
+            if (optIndex !== correctIndex) {
+                const wrongLabel = document.getElementById(`label-${qIndex}-${optIndex}`);
+                wrongLabel.classList.add('wrong');
+            }
+        }
+    });
+
+    // Отправка формы
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const statusMessage = document.getElementById('status-message');
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+
+        // Проверка, что все вопросы отвечены
+        let allAnswered = true;
+        let score = 0;
+        
+        questions.forEach((_, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (!selected) {
+                allAnswered = false;
+            } else {
+                const optIndex = parseInt(selected.getAttribute('data-optindex'));
+                if (optIndex === questions[index].correct) {
+                    score++;
+                }
+            }
+        });
+
+        if (!allAnswered) {
+            statusMessage.textContent = "Пожалуйста, ответьте на все вопросы перед отправкой!";
+            statusMessage.className = "error-msg";
+            return;
+        }
+
+        // Меняем состояние кнопки
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Отправка...";
+        statusMessage.textContent = "";
+
+        // Сбор данных для Formspree
+        const formData = new FormData();
+        formData.append("Имя", firstName);
+        formData.append("Фамилия", lastName);
+        formData.append("Результат", `${score} из ${questions.length}`);
+        
+        // Добавляем детали ответов
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`).value;
+            formData.append(`Вопрос ${index + 1}`, selected);
+        });
+
+        // Отправка на Formspree
+        fetch("https://formspree.io/f/xgakqbrq", {
+            method: "POST",
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if (response.ok) {
+                statusMessage.textContent = `Успешно отправлено! Ваш результат: ${score} из ${questions.length}.`;
+                statusMessage.className = "success-msg";
+                submitBtn.textContent = "Отправлено";
+            } else {
+                throw new Error("Ошибка сети");
+            }
+        }).catch(error => {
+            statusMessage.textContent = "Произошла ошибка при отправке. Попробуйте еще раз.";
+            statusMessage.className = "error-msg";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Отправить преподавателю";
+        });
+    });
+</script>
+
+</body>
+</html>
