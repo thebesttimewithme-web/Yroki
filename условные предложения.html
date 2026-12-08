@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guided Discovery: Conditionals (Upper-Intermediate)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5B6CF0;
+            --primary-light: #EEF0FF;
+            --secondary: #FF8A65;
+            --bg: #F7F8FC;
+            --card: #FFFFFF;
+            --text: #2C2F4A;
+            --muted: #7A7F9A;
+            --correct-bg: #E8F5E9;
+            --correct-border: #4CAF50;
+            --correct-text: #2E7D32;
+            --wrong-bg: #FFEBEE;
+            --wrong-border: #F44336;
+            --wrong-text: #C62828;
+            --shadow: 0 12px 30px rgba(91, 108, 240, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        /* Заголовок */
+        .hero {
+            background: linear-gradient(135deg, #5B6CF0 0%, #8A9CFF 100%);
+            color: #fff;
+            border-radius: 28px;
+            padding: 40px 36px;
+            box-shadow: 0 20px 40px rgba(91, 108, 240, 0.25);
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: "?";
+            position: absolute;
+            right: 40px;
+            top: -20px;
+            font-size: 220px;
+            font-family: 'Comfortaa', cursive;
+            font-weight: 700;
+            opacity: 0.08;
+            color: #fff;
+        }
+        .hero h1 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2.2em;
+            margin: 0 0 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .hero p { margin: 0; font-size: 1.15em; opacity: 0.95; }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        /* Секции */
+        .section {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: var(--shadow);
+            margin-bottom: 28px;
+        }
+        .section-title {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.5em;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title .num {
+            background: var(--primary);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(91,108,240,0.3);
+        }
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 1.05em;
+            margin: 0 0 24px;
+        }
+
+        /* Блоки теории / Guided discovery */
+        .theory-box {
+            background: var(--primary-light);
+            border-left: 6px solid var(--primary);
+            border-radius: 0 18px 18px 0;
+            padding: 22px 26px;
+            margin: 20px 0;
+        }
+        .theory-box h3 {
+            font-family: 'Comfortaa', cursive;
+            color: var(--primary);
+            margin: 0 0 10px;
+            font-size: 1.15em;
+        }
+        .theory-box p { margin: 8px 0; }
+        .theory-box .example {
+            font-style: italic;
+            color: #4A4F7A;
+            background: rgba(255,255,255,0.7);
+            padding: 6px 12px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 4px 0;
+            font-weight: 600;
+        }
+
+        /* Таблица правил */
+        .rule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            margin: 20px 0;
+        }
+        .rule-table th {
+            text-align: left;
+            color: var(--primary);
+            font-family: 'Comfortaa', cursive;
+            font-size: 1em;
+            padding: 10px 16px;
+        }
+        .rule-table td {
+            background: #FAFBFF;
+            padding: 16px;
+            border-radius: 14px;
+            vertical-align: top;
+            font-size: 0.98em;
+        }
+        .rule-table tr td:first-child {
+            border-top-left-radius: 14px;
+            border-bottom-left-radius: 14px;
+            font-weight: 800;
+            color: var(--primary);
+            width: 140px;
+        }
+        .rule-table tr td:last-child {
+            border-top-right-radius: 14px;
+            border-bottom-right-radius: 14px;
+        }
+
+        /* Интерактивные карточки */
+        .question-card {
+            background: #FAFBFF;
+            border: 2px solid #E6E9F5;
+            border-radius: 18px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+            transition: all 0.25s ease;
+        }
+        .question-card.missing-highlight {
+            border-color: var(--wrong-border) !important;
+            background: var(--wrong-bg) !important;
+            animation: pulse 1s;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(244,67,54,0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(244,67,54,0); }
+            100% { box-shadow: 0 0 0 0 rgba(244,67,54,0); }
+        }
+
+        .question-text {
+            font-size: 1.08em;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        .question-text .blank {
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 2px solid #E0E4F0;
+            border-radius: 14px;
+            padding: 12px 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1em;
+        }
+        .option:hover {
+            border-color: var(--primary);
+            background: #F4F6FF;
+            transform: translateX(4px);
+        }
+        .option input[type="radio"] {
+            margin-right: 14px;
+            accent-color: var(--primary);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+        }
+        .option.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-text);
+        }
+        .option.disabled { pointer-events: none; opacity: 0.85; }
+
+        .explanation {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 18px;
+            background: #FFF9E6;
+            border-radius: 12px;
+            border-left: 5px solid #FFC107;
+            font-size: 0.95em;
+            color: #5A4A00;
+            font-weight: 600;
+        }
+
+        /* Текстовый ввод */
+        .text-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #E0E4F0;
+            border-radius: 14px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.05em;
+            outline: none;
+            transition: border 0.3s;
+            background: #fff;
+        }
+        .text-input:focus { border-color: var(--primary); }
+        .text-input.correct-input { border-color: var(--correct-border); background: var(--correct-bg); }
+        .text-input.wrong-input { border-color: var(--wrong-border); background: var(--wrong-bg); }
+        .input-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .check-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1em;
+            transition: all 0.25s;
+            box-shadow: 0 6px 14px rgba(91,108,240,0.25);
+        }
+        .check-btn:hover { background: #4756D8; transform: translateY(-2px); }
+        .check-btn:disabled { background: #C5CAE9; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* Выход в речь */
+        .speaking-box {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            border-radius: 20px;
+            padding: 24px 28px;
+            margin-top: 22px;
+            border-left: 6px solid var(--secondary);
+        }
+        .speaking-box h3 {
+            font-family: 'Comfortaa', cursive;
+            color: #E65100;
+            margin: 0 0 10px;
+            font-size: 1.15em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .speaking-box p { margin: 6px 0; font-size: 1em; }
+        .speaking-box ul { margin: 8px 0 0 18px; padding: 0; }
+        .speaking-box li { margin-bottom: 6px; }
+
+        /* Итоги / отправка */
+        .student-info {
+            margin-top: 36px;
+            padding-top: 28px;
+            border-top: 3px dashed #E0E4F0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .input-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .input-group input {
+            flex: 1;
+            min-width: 220px;
+            padding: 16px 20px;
+            border: 2px solid #E0E4F0;
+            border-radius: 16px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.05em;
+            outline: none;
+            transition: border 0.3s;
+            background: #fff;
+        }
+        .input-group input:focus { border-color: var(--primary); }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: #fff;
+            border: none;
+            padding: 18px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.15em;
+            font-weight: 800;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(76,175,80,0.3);
+        }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(76,175,80,0.35); }
+        .submit-btn:disabled { background: #C8E6C9; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        #status-message {
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 800;
+            font-size: 1.1em;
+            padding: 14px;
+            border-radius: 14px;
+            display: none;
+        }
+        .success-msg { display: block !important; background: var(--correct-bg); color: var(--correct-text); }
+        .error-msg { display: block !important; background: var(--wrong-bg); color: var(--wrong-text); }
+
+        @media (max-width: 640px) {
+            body { padding: 12px; }
+            .hero { padding: 28px 22px; }
+            .hero h1 { font-size: 1.6em; }
+            .section { padding: 22px 18px; }
+            .section-title { font-size: 1.2em; }
+            .rule-table td { font-size: 0.9em; padding: 12px; }
+            .input-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Guided Discovery: Conditionals</h1>
+        <p>0, 1st, 2nd, 3rd and Mixed Conditionals</p>
+        <span class="badge">⏱ 60–70 минут · Upper-Intermediate</span>
+    </div>
+
+    <!-- SECTION 1: DISCOVERY -->
+    <div class="section">
+        <h2 class="section-title"><span class="num">1</span> Discover the Rules</h2>
+        <p class="section-subtitle">Прочитайте примеры и ответьте на вопросы. Так вы сами выведете правила.</p>
+
+        <div class="theory-box">
+            <h3>Look at these sentences:</h3>
+            <p>A. <span class="example">If you heat water to 100°C, it boils.</span></p>
+            <p>B. <span class="example">If it rains tomorrow, we will stay at home.</span></p>
+            <p>C. <span class="example">If I had more money, I would travel the world.</span></p>
+            <p>D. <span class="example">If I had studied harder, I would have passed the exam.</span></p>
+            <p>E. <span class="example">If I had taken that job, I would be living in London now.</span></p>
+            <p>F. <span class="example">If I were not so smart, I would not have passed that exam yesterday.</span></p>
+        </div>
+
+        <div class="question-card" id="disc-1">
+            <div class="question-text">1. Which sentence describes a <b>general truth / scientific fact</b>?</div>
+            <div class="options">
+                <label class="option" id="dl-1-0"><input type="radio" name="disc_1" value="A" data-q="disc_1" data-opt="0"> A</label>
+                <label class="option" id="dl-1-1"><input type="radio" name="disc_1" value="B" data-q="disc_1" data-opt="1"> B</label>
+                <label class="option" id="dl-1-2"><input type="radio" name="disc_1" value="C" data-q="disc_1" data-opt="2"> C</label>
+                <label class="option" id="dl-1-3"><input type="radio" name="disc_1" value="D" data-q="disc_1" data-opt="3"> D</label>
+                <label class="option" id="dl-1-4"><input type="radio" name="disc_1" value="E" data-q="disc_1" data-opt="4"> E</label>
+                <label class="option" id="dl-1-5"><input type="radio" name="disc_1" value="F" data-q="disc_1" data-opt="5"> F</label>
+            </div>
+            <div class="explanation" id="exp-disc-1">💡 <b>Zero Conditional</b> (If + Present Simple, Present Simple) — описывает общеизвестные истины и научные факты.</div>
+        </div>
+
+        <div class="question-card" id="disc-2">
+            <div class="question-text">2. Which sentence describes a <b>real possibility in the future</b>?</div>
+            <div class="options">
+                <label class="option" id="dl-2-0"><input type="radio" name="disc_2" value="A" data-q="disc_2" data-opt="0"> A</label>
+                <label class="option" id="dl-2-1"><input type="radio" name="disc_2" value="B" data-q="disc_2" data-opt="1"> B</label>
+                <label class="option" id="dl-2-2"><input type="radio" name="disc_2" value="C" data-q="disc_2" data-opt="2"> C</label>
+                <label class="option" id="dl-2-3"><input type="radio" name="disc_2" value="D" data-q="disc_2" data-opt="3"> D</label>
+                <label class="option" id="dl-2-4"><input type="radio" name="disc_2" value="E" data-q="disc_2" data-opt="4"> E</label>
+                <label class="option" id="dl-2-5"><input type="radio" name="disc_2" value="F" data-q="disc_2" data-opt="5"> F</label>
+            </div>
+            <div class="explanation" id="exp-disc-2">💡 <b>First Conditional</b> (If + Present Simple, will + infinitive) — реальное будущее условие.</div>
+        </div>
+
+        <div class="question-card" id="disc-3">
+            <div class="question-text">3. Which sentence describes an <b>imaginary / unreal situation in the present or future</b>?</div>
+            <div class="options">
+                <label class="option" id="dl-3-0"><input type="radio" name="disc_3" value="A" data-q="disc_3" data-opt="0"> A</label>
+                <label class="option" id="dl-3-1"><input type="radio" name="disc_3" value="B" data-q="disc_3" data-opt="1"> B</label>
+                <label class="option" id="dl-3-2"><input type="radio" name="disc_3" value="C" data-q="disc_3" data-opt="2"> C</label>
+                <label class="option" id="dl-3-3"><input type="radio" name="disc_3" value="D" data-q="disc_3" data-opt="3"> D</label>
+                <label class="option" id="dl-3-4"><input type="radio" name="disc_3" value="E" data-q="disc_3" data-opt="4"> E</label>
+                <label class="option" id="dl-3-5"><input type="radio" name="disc_3" value="F" data-q="disc_3" data-opt="5"> F</label>
+            </div>
+            <div class="explanation" id="exp-disc-3">💡 <b>Second Conditional</b> (If + Past Simple, would + infinitive) — воображаемая ситуация в настоящем/будущем.</div>
+        </div>
+
+        <div class="question-card" id="disc-4">
+            <div class="question-text">4. Which sentence describes an <b>unreal situation in the past</b> (a regret)?</div>
+            <div class="options">
+                <label class="option" id="dl-4-0"><input type="radio" name="disc_4" value="A" data-q="disc_4" data-opt="0"> A</label>
+                <label class="option" id="dl-4-1"><input type="radio" name="disc_4" value="B" data-q="disc_4" data-opt="1"> B</label>
+                <label class="option" id="dl-4-2"><input type="radio" name="disc_4" value="C" data-q="disc_4" data-opt="2"> C</label>
+                <label class="option" id="dl-4-3"><input type="radio" name="disc_4" value="D" data-q="disc_4" data-opt="3"> D</label>
+                <label class="option" id="dl-4-4"><input type="radio" name="disc_4" value="E" data-q="disc_4" data-opt="4"> E</label>
+                <label class="option" id="dl-4-5"><input type="radio" name="disc_4" value="F" data-q="disc_4" data-opt="5"> F</label>
+            </div>
+            <div class="explanation" id="exp-disc-4">💡 <b>Third Conditional</b> (If + Past Perfect, would have + past participle) — нереальное прошлое, сожаление.</div>
+        </div>
+
+        <div class="question-card" id="disc-5">
+            <div class="question-text">5. Which sentence connects a <b>past condition</b> with a <b>present result</b>?</div>
+            <div class="options">
+                <label class="option" id="dl-5-0"><input type="radio" name="disc_5" value="A" data-q="disc_5" data-opt="0"> A</label>
+                <label class="option" id="dl-5-1"><input type="radio" name="disc_5" value="B" data-q="disc_5" data-opt="1"> B</label>
+                <label class="option" id="dl-5-2"><input type="radio" name="disc_5" value="C" data-q="disc_5" data-opt="2"> C</label>
+                <label class="option" id="dl-5-3"><input type="radio" name="disc_5" value="D" data-q="disc_5" data-opt="3"> D</label>
+                <label class="option" id="dl-5-4"><input type="radio" name="disc_5" value="E" data-q="disc_5" data-opt="4"> E</label>
+                <label class="option" id="dl-5-5"><input type="radio" name="disc_5" value="F" data-q="disc_5" data-opt="5"> F</label>
+            </div>
+            <div class="explanation" id="exp-disc-5">💡 <b>Mixed Conditional Type 1</b> (If + Past Perfect, would + infinitive) — прошлое условие, результат в настоящем.</div>
+        </div>
+
+        <div class="question-card" id="disc-6">
+            <div class="question-text">6. Which sentence connects a <b>present condition</b> with a <b>past result</b>?</div>
+            <div class="options">
+                <label class="option" id="dl-6-0"><input type="radio" name="disc_6" value="A" data-q="disc_6" data-opt="0"> A</label>
+                <label class="option" id="dl-6-1"><input type="radio" name="disc_6" value="B" data-q="disc_6" data-opt="1"> B</label>
+                <label class="option" id="dl-6-2"><input type="radio" name="disc_6" value="C" data-q="disc_6" data-opt="2"> C</label>
+                <label class="option" id="dl-6-3"><input type="radio" name="disc_6" value="D" data-q="disc_6" data-opt="3"> D</label>
+                <label class="option" id="dl-6-4"><input type="radio" name="disc_6" value="E" data-q="disc_6" data-opt="4"> E</label>
+                <label class="option" id="dl-6-5"><input type="radio" name="disc_6" value="F" data-q="disc_6" data-opt="5"> F</label>
+            </div>
+            <div class="explanation" id="exp-disc-6">💡 <b>Mixed Conditional Type 2</b> (If + Past Simple, would have + past participle) — постоянное условие в настоящем, результат в прошлом.</div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: RULES -->
+    <div class="section">
+        <h2 class="section-title"><span class="num">2</span> The Rules</h2>
+        <p class="section-subtitle">Сверьте свои выводы с таблицей.</p>
+
+        <table class="rule-table">
+            <tr>
+                <th>Type</th>
+                <th>Form</th>
+                <th>Use</th>
+            </tr>
+            <tr>
+                <td>Zero</td>
+                <td>If + Present Simple, Present Simple</td>
+                <td>General truths, facts</td>
+            </tr>
+            <tr>
+                <td>First</td>
+                <td>If + Present Simple, will + infinitive</td>
+                <td>Real future possibility</td>
+            </tr>
+            <tr>
+                <td>Second</td>
+                <td>If + Past Simple, would + infinitive</td>
+                <td>Unreal present / future</td>
+            </tr>
+            <tr>
+                <td>Third</td>
+                <td>If + Past Perfect, would have + past participle</td>
+                <td>Unreal past (regret)</td>
+            </tr>
+            <tr>
+                <td>Mixed 1</td>
+                <td>If + Past Perfect, would + infinitive</td>
+                <td>Past condition → present result</td>
+            </tr>
+            <tr>
+                <td>Mixed 2</td>
+                <td>If + Past Simple, would have + past participle</td>
+                <td>Present condition → past result</td>
+            </tr>
+        </table>
+
+        <div class="theory-box">
+            <h3>⚠️ Важно:</h3>
+            <p>• В придаточной части (после <b>if</b>) <b>не используются будущие времена (Future tenses)</b>: <span class="example">If it will rain ❌ → If it rains ✅</span></p>
+            <p>• В главной части можно использовать модальные глаголы: <b>can, could, might, may, should</b>.</p>
+        </div>
+    </div>
+
+    <!-- SECTION 3: PRACTICE 1 (15 заданий) -->
+    <div class="section">
+        <h2 class="section-title"><span class="num">3</span> Practice: Choose the Correct Form</h2>
+        <p class="section-subtitle">Выберите правильный вариант. После ответа вы увидите объяснение.</p>
+
+        <div class="question-card" id="mc-1">
+            <div class="question-text">1. If you <span class="blank">___</span> ice, it melts.</div>
+            <div class="options">
+                <label class="option" id="mcl-1-0"><input type="radio" name="mc_1" value="heat" data-q="mc_1" data-opt="0"> heat</label>
+                <label class="option" id="mcl-1-1"><input type="radio" name="mc_1" value="will heat" data-q="mc_1" data-opt="1"> will heat</label>
+                <label class="option" id="mcl-1-2"><input type="radio" name="mc_1" value="heated" data-q="mc_1" data-opt="2"> heated</label>
+            </div>
+            <div class="explanation" id="exp-mc-1">💡 Zero Conditional: If + Present Simple, Present Simple.</div>
+        </div>
+
+        <div class="question-card" id="mc-2">
+            <div class="question-text">2. If I <span class="blank">___</span> time tomorrow, I will help you.</div>
+            <div class="options">
+                <label class="option" id="mcl-2-0"><input type="radio" name="mc_2" value="have" data-q="mc_2" data-opt="0"> have</label>
+                <label class="option" id="mcl-2-1"><input type="radio" name="mc_2" value="will have" data-q="mc_2" data-opt="1"> will have</label>
+                <label class="option" id="mcl-2-2"><input type="radio" name="mc_2" value="had" data-q="mc_2" data-opt="2"> had</label>
+            </div>
+            <div class="explanation" id="exp-mc-2">💡 First Conditional: If + Present Simple, will + infinitive. После if нельзя will.</div>
+        </div>
+
+        <div class="question-card" id="mc-3">
+            <div class="question-text">3. If I <span class="blank">___</span> you, I would apologize.</div>
+            <div class="options">
+                <label class="option" id="mcl-3-0"><input type="radio" name="mc_3" value="am" data-q="mc_3" data-opt="0"> am</label>
+                <label class="option" id="mcl-3-1"><input type="radio" name="mc_3" value="was" data-q="mc_3" data-opt="1"> was</label>
+                <label class="option" id="mcl-3-2"><input type="radio" name="mc_3" value="were" data-q="mc_3" data-opt="2"> were</label>
+            </div>
+            <div class="explanation" id="exp-mc-3">💡 Second Conditional: If + Past Simple, would + infinitive. В формальном стиле используем were для всех лиц (If I were you...).</div>
+        </div>
+
+        <div class="question-card" id="mc-4">
+            <div class="question-text">4. If she <span class="blank">___</span> harder, she would have passed the exam.</div>
+            <div class="options">
+                <label class="option" id="mcl-4-0"><input type="radio" name="mc_4" value="studied" data-q="mc_4" data-opt="0"> studied</label>
+                <label class="option" id="mcl-4-1"><input type="radio" name="mc_4" value="had studied" data-q="mc_4" data-opt="1"> had studied</label>
+                <label class="option" id="mcl-4-2"><input type="radio" name="mc_4" value="would study" data-q="mc_4" data-opt="2"> would study</label>
+            </div>
+            <div class="explanation" id="exp-mc-4">💡 Third Conditional: If + Past Perfect, would have + past participle.</div>
+        </div>
+
+        <div class="question-card" id="mc-5">
+            <div class="question-text">5. If I had taken that job, I <span class="blank">___</span> in London now.</div>
+            <div class="options">
+                <label class="option" id="mcl-5-0"><input type="radio" name="mc_5" value="would live" data-q="mc_5" data-opt="0"> would live</label>
+                <label class="option" id="mcl-5-1"><input type="radio" name="mc_5" value="would have lived" data-q="mc_5" data-opt="1"> would have lived</label>
+                <label class="option" id="mcl-5-2"><input type="radio" name="mc_5" value="will live" data-q="mc_5" data-opt="2"> will live</label>
+            </div>
+            <div class="explanation" id="exp-mc-5">💡 Mixed Conditional Type 1: If + Past Perfect, would + infinitive (результат в настоящем).</div>
+        </div>
+
+        <div class="question-card" id="mc-6">
+            <div class="question-text">6. If you <span class="blank">___</span> the instructions, the machine breaks down.</div>
+            <div class="options">
+                <label class="option" id="mcl-6-0"><input type="radio" name="mc_6" value="don't follow" data-q="mc_6" data-opt="0"> don't follow</label>
+                <label class="option" id="mcl-6-1"><input type="radio" name="mc_6" value="won't follow" data-q="mc_6" data-opt="1"> won't follow</label>
+                <label class="option" id="mcl-6-2"><input type="radio" name="mc_6" value="didn't follow" data-q="mc_6" data-opt="2"> didn't follow</label>
+            </div>
+            <div class="explanation" id="exp-mc-6">💡 Zero Conditional: If + Present Simple, Present Simple.</div>
+        </div>
+
+        <div class="question-card" id="mc-7">
+            <div class="question-text">7. I <span class="blank">___</span> you if I had known you were coming.</div>
+            <div class="options">
+                <label class="option" id="mcl-7-0"><input type="radio" name="mc_7" value="would meet" data-q="mc_7" data-opt="0"> would meet</label>
+                <label class="option" id="mcl-7-1"><input type="radio" name="mc_7" value="would have met" data-q="mc_7" data-opt="1"> would have met</label>
+                <label class="option" id="mcl-7-2"><input type="radio" name="mc_7" value="met" data-q="mc_7" data-opt="2"> met</label>
+            </div>
+            <div class="explanation" id="exp-mc-7">💡 Third Conditional: If + Past Perfect, would have + past participle.</div>
+        </div>
+
+        <div class="question-card" id="mc-8">
+            <div class="question-text">8. If I <span class="blank">___</span> more time, I would learn to play the guitar.</div>
+            <div class="options">
+                <label class="option" id="mcl-8-0"><input type="radio" name="mc_8" value="have" data-q="mc_8" data-opt="0"> have</label>
+                <label class="option" id="mcl-8-1"><input type="radio" name="mc_8" value="had" data-q="mc_8" data-opt="1"> had</label>
+                <label class="option" id="mcl-8-2"><input type="radio" name="mc_8" value="would have" data-q="mc_8" data-opt="2"> would have</label>
+            </div>
+            <div class="explanation" id="exp-mc-8">💡 Second Conditional: If + Past Simple, would + infinitive.</div>
+        </div>
+        
+        <div class="question-card" id="mc-9">
+            <div class="question-text">9. If I <span class="blank">___</span> so shy, I would have spoken to her at the party last night.</div>
+            <div class="options">
+                <label class="option" id="mcl-9-0"><input type="radio" name="mc_9" value="wasn't" data-q="mc_9" data-opt="0"> wasn't</label>
+                <label class="option" id="mcl-9-1"><input type="radio" name="mc_9" value="weren't" data-q="mc_9" data-opt="1"> weren't</label>
+                <label class="option" id="mcl-9-2"><input type="radio" name="mc_9" value="hadn't been" data-q="mc_9" data-opt="2"> hadn't been</label>
+            </div>
+            <div class="explanation" id="exp-mc-9">💡 Mixed Conditional Type 2: If + Past Simple (weren't), would have + past participle. Условие — постоянное (застенчивый по жизни), результат — в прошлом.</div>
+        </div>
+
+        <div class="question-card" id="mc-10">
+            <div class="question-text">10. If he <span class="blank">___</span> a better driver, he wouldn't have crashed the car.</div>
+            <div class="options">
+                <label class="option" id="mcl-10-0"><input type="radio" name="mc_10" value="is" data-q="mc_10" data-opt="0"> is</label>
+                <label class="option" id="mcl-10-1"><input type="radio" name="mc_10" value="was" data-q="mc_10" data-opt="1"> was</label>
+                <label class="option" id="mcl-10-2"><input type="radio" name="mc_10" value="were" data-q="mc_10" data-opt="2"> were</label>
+            </div>
+            <div class="explanation" id="exp-mc-10">💡 Mixed Conditional Type 2: If + Past Simple (were), would have + past participle. Условие — постоянная характеристика, результат — в прошлом.</div>
+        </div>
+        
+        <div class="question-card" id="mc-11">
+            <div class="question-text">11. If you <span class="blank">___</span> the answer, please tell me.</div>
+            <div class="options">
+                <label class="option" id="mcl-11-0"><input type="radio" name="mc_11" value="know" data-q="mc_11" data-opt="0"> know</label>
+                <label class="option" id="mcl-11-1"><input type="radio" name="mc_11" value="knew" data-q="mc_11" data-opt="1"> knew</label>
+                <label class="option" id="mcl-11-2"><input type="radio" name="mc_11" value="will know" data-q="mc_11" data-opt="2"> will know</label>
+            </div>
+            <div class="explanation" id="exp-mc-11">💡 First Conditional: If + Present Simple, imperative (please tell me).</div>
+        </div>
+
+        <div class="question-card" id="mc-12">
+            <div class="question-text">12. If she <span class="blank">___</span> her umbrella, she wouldn't have got wet.</div>
+            <div class="options">
+                <label class="option" id="mcl-12-0"><input type="radio" name="mc_12" value="took" data-q="mc_12" data-opt="0"> took</label>
+                <label class="option" id="mcl-12-1"><input type="radio" name="mc_12" value="had taken" data-q="mc_12" data-opt="1"> had taken</label>
+                <label class="option" id="mcl-12-2"><input type="radio" name="mc_12" value="would take" data-q="mc_12" data-opt="2"> would take</label>
+            </div>
+            <div class="explanation" id="exp-mc-12">💡 Third Conditional: If + Past Perfect, would have + past participle.</div>
+        </div>
+
+        <div class="question-card" id="mc-13">
+            <div class="question-text">13. If I <span class="blank">___</span> taller, I would have tried out for the basketball team.</div>
+            <div class="options">
+                <label class="option" id="mcl-13-0"><input type="radio" name="mc_13" value="was" data-q="mc_13" data-opt="0"> was</label>
+                <label class="option" id="mcl-13-1"><input type="radio" name="mc_13" value="am" data-q="mc_13" data-opt="1"> am</label>
+                <label class="option" id="mcl-13-2"><input type="radio" name="mc_13" value="were" data-q="mc_13" data-opt="2"> were</label>
+            </div>
+            <div class="explanation" id="exp-mc-13">💡 Mixed Conditional Type 2: If + Past Simple (were), would have + past participle. Условие — рост в настоящем, результат — в прошлом.</div>
+        </div>
+
+        <div class="question-card" id="mc-14">
+            <div class="question-text">14. If we <span class="blank">___</span> earlier, we wouldn't be stuck in this traffic now.</div>
+            <div class="options">
+                <label class="option" id="mcl-14-0"><input type="radio" name="mc_14" value="left" data-q="mc_14" data-opt="0"> left</label>
+                <label class="option" id="mcl-14-1"><input type="radio" name="mc_14" value="had left" data-q="mc_14" data-opt="1"> had left</label>
+                <label class="option" id="mcl-14-2"><input type="radio" name="mc_14" value="would leave" data-q="mc_14" data-opt="2"> would leave</label>
+            </div>
+            <div class="explanation" id="exp-mc-14">💡 Mixed Conditional Type 1: If + Past Perfect (had left), would + infinitive (результат в настоящем).</div>
+        </div>
+
+        <div class="question-card" id="mc-15">
+            <div class="question-text">15. Water <span class="blank">___</span> if you heat it to 100°C.</div>
+            <div class="options">
+                <label class="option" id="mcl-15-0"><input type="radio" name="mc_15" value="boils" data-q="mc_15" data-opt="0"> boils</label>
+                <label class="option" id="mcl-15-1"><input type="radio" name="mc_15" value="will boil" data-q="mc_15" data-opt="1"> will boil</label>
+                <label class="option" id="mcl-15-2"><input type="radio" name="mc_15" value="boiled" data-q="mc_15" data-opt="2"> boiled</label>
+            </div>
+            <div class="explanation" id="exp-mc-15">💡 Zero Conditional: If + Present Simple, Present Simple (научный факт).</div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: PRACTICE 2 (15 заданий) -->
+    <div class="section">
+        <h2 class="section-title"><span class="num">4</span> Practice: Complete the Sentences</h2>
+        <p class="section-subtitle">Впишите правильную форму глагола в скобках. Затем нажмите «Проверить».</p>
+
+        <div class="question-card" id="ti-1">
+            <div class="question-text">1. If I <span class="blank">___</span> (know) her phone number, I would call her.</div>
+            <input type="text" class="text-input" id="input-ti-1" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(1)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-1">💡 Second Conditional: If + Past Simple (knew), would + infinitive.</div>
+        </div>
+
+        <div class="question-card" id="ti-2">
+            <div class="question-text">2. If it <span class="blank">___</span> (rain) tomorrow, we will cancel the picnic.</div>
+            <input type="text" class="text-input" id="input-ti-2" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(2)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-2">💡 First Conditional: If + Present Simple (rains), will + infinitive.</div>
+        </div>
+
+        <div class="question-card" id="ti-3">
+            <div class="question-text">3. If they <span class="blank">___</span> (leave) earlier, they would have caught the train.</div>
+            <input type="text" class="text-input" id="input-ti-3" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(3)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-3">💡 Third Conditional: If + Past Perfect (had left), would have + past participle.</div>
+        </div>
+
+        <div class="question-card" id="ti-4">
+            <div class="question-text">4. If you <span class="blank">___</span> (not / water) plants, they die.</div>
+            <input type="text" class="text-input" id="input-ti-4" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(4)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-4">💡 Zero Conditional: If + Present Simple (don't water), Present Simple.</div>
+        </div>
+
+        <div class="question-card" id="ti-5">
+            <div class="question-text">5. If I <span class="blank">___</span> (be) you, I would accept the offer.</div>
+            <input type="text" class="text-input" id="input-ti-5" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(5)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-5">💡 Second Conditional: If I were you... (фиксированное выражение).</div>
+        </div>
+
+        <div class="question-card" id="ti-6">
+            <div class="question-text">6. If she <span class="blank">___</span> (not / miss) the flight, she would be in Paris now.</div>
+            <input type="text" class="text-input" id="input-ti-6" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(6)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-6">💡 Mixed Conditional Type 1: If + Past Perfect (hadn't missed), would + infinitive (результат в настоящем).</div>
+        </div>
+
+        <div class="question-card" id="ti-7">
+            <div class="question-text">7. If he <span class="blank">___</span> (study) more, he would get better grades.</div>
+            <input type="text" class="text-input" id="input-ti-7" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(7)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-7">💡 Second Conditional: If + Past Simple (studied), would + infinitive.</div>
+        </div>
+
+        <div class="question-card" id="ti-8">
+            <div class="question-text">8. If I <span class="blank">___</span> (see) him yesterday, I would have told him the news.</div>
+            <input type="text" class="text-input" id="input-ti-8" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(8)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-8">💡 Third Conditional: If + Past Perfect (had seen), would have + past participle.</div>
+        </div>
+        
+        <div class="question-card" id="ti-9">
+            <div class="question-text">9. If I <span class="blank">___</span> (not / be) afraid of heights, I would have climbed that mountain last summer.</div>
+            <input type="text" class="text-input" id="input-ti-9" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(9)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-9">💡 Mixed Conditional Type 2: If + Past Simple (wasn't/weren't), would have + past participle.</div>
+        </div>
+
+        <div class="question-card" id="ti-10">
+            <div class="question-text">10. If she <span class="blank">___</span> (speak) English better, she would have got the job.</div>
+            <input type="text" class="text-input" id="input-ti-10" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(10)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-10">💡 Mixed Conditional Type 2: If + Past Simple (spoke), would have + past participle.</div>
+        </div>
+        
+        <div class="question-card" id="ti-11">
+            <div class="question-text">11. If you <span class="blank">___</span> (mix) red and yellow, you get orange.</div>
+            <input type="text" class="text-input" id="input-ti-11" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(11)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-11">💡 Zero Conditional: If + Present Simple (mix), Present Simple.</div>
+        </div>
+
+        <div class="question-card" id="ti-12">
+            <div class="question-text">12. If I <span class="blank">___</span> (have) a car, I would drive you to the airport tomorrow.</div>
+            <input type="text" class="text-input" id="input-ti-12" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(12)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-12">💡 Second Conditional: If + Past Simple (had), would + infinitive.</div>
+        </div>
+
+        <div class="question-card" id="ti-13">
+            <div class="question-text">13. If he <span class="blank">___</span> (not / forget) his keys, he wouldn't be locked out now.</div>
+            <input type="text" class="text-input" id="input-ti-13" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(13)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-13">💡 Mixed Conditional Type 1: If + Past Perfect (hadn't forgotten), would + infinitive (результат в настоящем).</div>
+        </div>
+
+        <div class="question-card" id="ti-14">
+            <div class="question-text">14. If we <span class="blank">___</span> (not / run) out of petrol, we would have arrived on time.</div>
+            <input type="text" class="text-input" id="input-ti-14" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(14)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-14">💡 Third Conditional: If + Past Perfect (hadn't run), would have + past participle.</div>
+        </div>
+
+        <div class="question-card" id="ti-15">
+            <div class="question-text">15. If he <span class="blank">___</span> (be) more careful, he wouldn't have made that mistake.</div>
+            <input type="text" class="text-input" id="input-ti-15" placeholder="Введите ответ...">
+            <div class="input-row">
+                <button class="check-btn" onclick="checkText(15)">Проверить</button>
+            </div>
+            <div class="explanation" id="exp-ti-15">💡 Mixed Conditional Type 2: If + Past Simple (was/were), would have + past participle. Условие — его характер в настоящем, результат — в прошлом.</div>
+        </div>
+    </div>
+
+    <!-- SECTION 5: SPEAKING -->
+    <div class="section">
+        <h2 class="section-title"><span class="num">5</span> Speaking: Your Turn!</h2>
+        <p class="section-subtitle">Выход в речь. Обсудите эти вопросы с учителем.</p>
+
+        <div class="speaking-box">
+            <h3>🗣 Task A: Finish the sentences about yourself</h3>
+            <ul>
+                <li>If I had more free time after school, I would...</li>
+                <li>If I hadn't started learning English, I...</li>
+                <li>If I could change one thing about my school, I...</li>
+                <li>If I get good grades this term, I...</li>
+                <li>If I had been born in another country, my life...</li>
+                <li>If I were a more organized student, I...</li>
+            </ul>
+        </div>
+
+        <div class="speaking-box">
+            <h3>🗣 Task B: Discuss with your teacher</h3>
+            <ul>
+                <li>What would you do if you found a wallet in the street with a lot of money inside?</li>
+                <li>If you could meet any famous person, who would you choose and why?</li>
+                <li>How would your life be different if you had never started learning English?</li>
+                <li>If you hadn't met your best friend, how would your life be different now? (Mixed 1)</li>
+                <li>What will you do if you have a free day this weekend?</li>
+                <li>If you were a more patient person, how would your life have been different last year? (Mixed 2)</li>
+                <li>If you could go back in time, what would you change about your school years?</li>
+            </ul>
+        </div>
+
+        <div class="speaking-box">
+            <h3>🗣 Task C: Tell your teacher about your last holiday (or a memorable trip)</h3>
+            <p>Постарайтесь использовать все типы условных предложений. Например:</p>
+            <ul>
+                <li>If I hadn't gone on that trip, I wouldn't have met my new friends. (Third)</li>
+                <li>If I were a more spontaneous person, I would travel more often. (Second)</li>
+                <li>If I hadn't missed my flight, I would be in a different city now. (Mixed 1)</li>
+                <li>If I were more organized, I wouldn't have forgotten my ticket. (Mixed 2)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECTION 6: SUBMIT -->
+    <div class="section">
+        <h2 class="section-title"><span class="num">6</span> Results & Submission</h2>
+        <p class="section-subtitle">Проверьте свои результаты и отправьте преподавателю.</p>
+
+        <form id="lessonForm" novalidate>
+            <div class="student-info">
+                <div class="input-group">
+                    <input type="text" name="firstName" id="firstName" placeholder="Имя" required>
+                    <input type="text" name="lastName" id="lastName" placeholder="Фамилия" required>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">📤 Отправить преподавателю</button>
+                <div id="status-message"></div>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    // ====== DATA ======
+    const discoveryQuestions = {
+        disc_1: { correct: 0, label: "A", explanation: "Zero Conditional: If + Present Simple, Present Simple — general truth." },
+        disc_2: { correct: 1, label: "B", explanation: "First Conditional: If + Present Simple, will + infinitive — real future." },
+        disc_3: { correct: 2, label: "C", explanation: "Second Conditional: If + Past Simple, would + infinitive — unreal present/future." },
+        disc_4: { correct: 3, label: "D", explanation: "Third Conditional: If + Past Perfect, would have + past participle — unreal past." },
+        disc_5: { correct: 4, label: "E", explanation: "Mixed Conditional Type 1: If + Past Perfect, would + infinitive — past condition → present result." },
+        disc_6: { correct: 5, label: "F", explanation: "Mixed Conditional Type 2: If + Past Simple, would have + past participle — present condition → past result." }
+    };
+
+    const mcQuestions = {
+        mc_1: { correct: 0, label: "heat" },
+        mc_2: { correct: 0, label: "have" },
+        mc_3: { correct: 2, label: "were" },
+        mc_4: { correct: 1, label: "had studied" },
+        mc_5: { correct: 0, label: "would live" },
+        mc_6: { correct: 0, label: "don't follow" },
+        mc_7: { correct: 1, label: "would have met" },
+        mc_8: { correct: 1, label: "had" },
+        mc_9: { correct: 1, label: "weren't" },
+        mc_10: { correct: 2, label: "were" },
+        mc_11: { correct: 0, label: "know" },
+        mc_12: { correct: 1, label: "had taken" },
+        mc_13: { correct: 2, label: "were" },
+        mc_14: { correct: 1, label: "had left" },
+        mc_15: { correct: 0, label: "boils" }
+    };
+
+    const textQuestions = {
+        1: { correct: "knew", explanation: "Second Conditional: If + Past Simple." },
+        2: { correct: "rains", explanation: "First Conditional: If + Present Simple." },
+        3: { correct: "had left", explanation: "Third Conditional: If + Past Perfect." },
+        4: { correct: "don't water", alternatives: ["do not water"], explanation: "Zero Conditional: If + Present Simple." },
+        5: { correct: "were", explanation: "Second Conditional: If I were you..." },
+        6: { correct: "hadn't missed", alternatives: ["had not missed"], explanation: "Mixed Conditional Type 1: If + Past Perfect, would + infinitive." },
+        7: { correct: "studied", explanation: "Second Conditional: If + Past Simple." },
+        8: { correct: "had seen", explanation: "Third Conditional: If + Past Perfect." },
+        9: { correct: "wasn't", alternatives: ["weren't", "was not", "were not"], explanation: "Mixed Conditional Type 2: If + Past Simple, would have + past participle." },
+        10: { correct: "spoke", explanation: "Mixed Conditional Type 2: If + Past Simple, would have + past participle." },
+        11: { correct: "mix", explanation: "Zero Conditional: If + Present Simple, Present Simple." },
+        12: { correct: "had", explanation: "Second Conditional: If + Past Simple, would + infinitive." },
+        13: { correct: "hadn't forgotten", alternatives: ["had not forgotten"], explanation: "Mixed Conditional Type 1: If + Past Perfect, would + infinitive." },
+        14: { correct: "hadn't run", alternatives: ["had not run"], explanation: "Third Conditional: If + Past Perfect, would have + past participle." },
+        15: { correct: "was", alternatives: ["were"], explanation: "Mixed Conditional Type 2: If + Past Simple, would have + past participle." }
+    };
+
+    // ====== STATE ======
+    let state = {
+        total: Object.keys(discoveryQuestions).length + Object.keys(mcQuestions).length + Object.keys(textQuestions).length,
+        correct: 0,
+        errors: [],
+        missed: [],
+        answeredDiscovery: {},
+        answeredMC: {},
+        answeredText: {},
+        textChecked: {}
+    };
+
+    // ====== DISCOVERY LOGIC ======
+    document.querySelectorAll('input[name^="disc_"]').forEach(input => {
+        input.addEventListener('change', function() {
+            const qName = this.getAttribute('data-q');
+            const optIndex = parseInt(this.getAttribute('data-opt'));
+            const qData = discoveryQuestions[qName];
+            const block = document.getElementById('disc-' + qName.split('_')[1]);
+
+            // Lock all options for this question
+            document.querySelectorAll(`input[name="${qName}"]`).forEach(inp => {
+                inp.disabled = true;
+                inp.parentElement.classList.add('disabled');
+            });
+
+            // Highlight correct
+            const correctLabel = document.getElementById(`dl-${qName.split('_')[1]}-${qData.correct}`);
+            correctLabel.classList.add('correct');
+
+            if (optIndex !== qData.correct) {
+                const wrongLabel = document.getElementById(`dl-${qName.split('_')[1]}-${optIndex}`);
+                wrongLabel.classList.add('wrong');
+                state.errors.push(`Discovery Q${qName.split('_')[1]}: выбрано "${this.value}" вместо "${qData.label}"`);
+            } else {
+                state.correct++;
+                state.answeredDiscovery[qName] = true;
+            }
+
+            // Show explanation
+            const expEl = document.getElementById('exp-' + qName.replace('_', '-'));
+            expEl.style.display = 'block';
+            expEl.innerHTML = `💡 <b>${qData.label}</b> — ${qData.explanation}`;
+        });
+    });
+
+    // ====== MC LOGIC ======
+    document.querySelectorAll('input[name^="mc_"]').forEach(input => {
+        input.addEventListener('change', function() {
+            const qName = this.getAttribute('data-q');
+            const qNum = qName.split('_')[1];
+            const optIndex = parseInt(this.getAttribute('data-opt'));
+            const qData = mcQuestions[qName];
+            const block = document.getElementById('mc-' + qNum);
+
+            // Lock
+            document.querySelectorAll(`input[name="${qName}"]`).forEach(inp => {
+                inp.disabled = true;
+                inp.parentElement.classList.add('disabled');
+            });
+
+            // Highlight correct
+            const correctLabel = document.getElementById(`mcl-${qNum}-${qData.correct}`);
+            correctLabel.classList.add('correct');
+
+            if (optIndex !== qData.correct) {
+                const wrongLabel = document.getElementById(`mcl-${qNum}-${optIndex}`);
+                wrongLabel.classList.add('wrong');
+                state.errors.push(`Practice Q${qNum}: выбрано "${this.value}" вместо "${qData.label}"`);
+            } else {
+                state.correct++;
+                state.answeredMC[qName] = true;
+            }
+
+            // Show explanation
+            const expEl = document.getElementById('exp-mc-' + qNum);
+            expEl.style.display = 'block';
+        });
+    });
+
+    // ====== TEXT LOGIC ======
+    window.checkText = function(qNum) {
+        const inputEl = document.getElementById('input-ti-' + qNum);
+        const expEl = document.getElementById('exp-ti-' + qNum);
+        const btn = inputEl.parentElement.querySelector('.check-btn');
+        const block = document.getElementById('ti-' + qNum);
+        let userAnswer = inputEl.value.trim().toLowerCase().replace(/[.,;!?]$/, '');
+        if (!userAnswer) {
+            alert('Пожалуйста, введите ответ!');
+            return;
+        }
+
+        const qData = textQuestions[qNum];
+        const correctAnswer = qData.correct.toLowerCase();
+        const alternatives = qData.alternatives ? qData.alternatives.map(a => a.toLowerCase()) : [];
+        const isCorrect = userAnswer === correctAnswer || alternatives.includes(userAnswer);
+
+        inputEl.disabled = true;
+        btn.disabled = true;
+        block.classList.remove('missing-highlight');
+
+        if (isCorrect) {
+            inputEl.classList.add('correct-input');
+            btn.textContent = 'Верно ✓';
+            btn.style.background = 'var(--correct-border)';
+            if (!state.textChecked[qNum]) {
+                state.correct++;
+                state.textChecked[qNum] = true;
+                state.answeredText[qNum] = true;
+            }
+        } else {
+            inputEl.classList.add('wrong-input');
+            btn.textContent = 'Ошибка ✗';
+            btn.style.background = 'var(--wrong-border)';
+            if (!state.textChecked[qNum]) {
+                state.errors.push(`Complete Q${qNum}: введено "${inputEl.value}", верно "${qData.correct}"`);
+                state.textChecked[qNum] = true;
+            }
+        }
+        expEl.style.display = 'block';
+    };
+
+    // ====== SUBMIT ======
+    document.getElementById('lessonForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const statusMsg = document.getElementById('status-message');
+        const submitBtn = document.getElementById('submitBtn');
+
+        if (!firstName || !lastName) {
+            statusMsg.textContent = '⚠️ Пожалуйста, введите имя и фамилию!';
+            statusMsg.className = 'error-msg';
+            return;
+        }
+
+        // Проверка на пропущенные задания
+        state.missed = [];
+        let firstMissing = null;
+
+        // Discovery
+        for (let i = 1; i <= 6; i++) {
+            const name = 'disc_' + i;
+            if (!state.answeredDiscovery[name]) {
+                state.missed.push(`Discovery Q${i}`);
+                const block = document.getElementById('disc-' + i);
+                block.classList.add('missing-highlight');
+                if (!firstMissing) firstMissing = block;
+            }
+        }
+
+        // MC
+        for (let i = 1; i <= 15; i++) {
+            const name = 'mc_' + i;
+            if (!state.answeredMC[name]) {
+                state.missed.push(`Practice Q${i}`);
+                const block = document.getElementById('mc-' + i);
+                block.classList.add('missing-highlight');
+                if (!firstMissing) firstMissing = block;
+            }
+        }
+
+        // Text
+        for (let i = 1; i <= 15; i++) {
+            if (!state.textChecked[i]) {
+                state.missed.push(`Complete Q${i}`);
+                const block = document.getElementById('ti-' + i);
+                block.classList.add('missing-highlight');
+                if (!firstMissing) firstMissing = block;
+            }
+        }
+
+        if (state.missed.length > 0) {
+            statusMsg.textContent = `⚠️ Вы пропустили ${state.missed.length} заданий. Они подсвечены красным.`;
+            statusMsg.className = 'error-msg';
+            if (firstMissing) firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        // Отправка
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+        statusMsg.className = '';
+
+        const formData = new FormData();
+        formData.append('Имя', firstName);
+        formData.append('Фамилия', lastName);
+        formData.append('Результат', `${state.correct} / ${state.total}`);
+        formData.append('Ошибки', state.errors.length > 0 ? state.errors.join('; ') : 'Нет ошибок');
+        formData.append('Пропущено', state.missed.length > 0 ? state.missed.join('; ') : 'Нет пропущенных заданий');
+
+        fetch('https://formspree.io/f/xgakqbrq', {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) {
+                statusMsg.textContent = `✅ Успешно отправлено! Ваш результат: ${state.correct} из ${state.total}.`;
+                statusMsg.className = 'success-msg';
+                submitBtn.textContent = 'Отправлено ✓';
+            } else {
+                throw new Error('Network error');
+            }
+        }).catch(() => {
+            statusMsg.textContent = '❌ Ошибка при отправке. Попробуйте еще раз.';
+            statusMsg.className = 'error-msg';
+            submitBtn.disabled = false;
+            submitBtn.textContent = '📤 Отправить преподавателю';
+        });
+    });
+</script>
+
+</body>
+</html>
