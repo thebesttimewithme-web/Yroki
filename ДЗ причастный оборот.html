@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДЗ: Причастный оборот (7 класс)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5C6BC0;
+            --bg-color: #F4F7F6;
+            --text-color: #333333;
+            --card-bg: #FFFFFF;
+            --correct-color: #E8F5E9;
+            --correct-border: #4CAF50;
+            --wrong-color: #FFEBEE;
+            --wrong-border: #F44336;
+            --theory-bg: #E3F2FD;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            max-width: 900px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+        }
+
+        h1 { text-align: center; color: var(--primary-color); margin-bottom: 10px; font-weight: 700; }
+        h2 { color: var(--primary-color); font-size: 1.3em; margin-top: 30px; border-bottom: 2px solid var(--primary-color); padding-bottom: 5px; }
+        .subtitle { text-align: center; color: #777; margin-bottom: 30px; font-size: 1.1em; }
+
+        /* Теория */
+        .theory-box {
+            background-color: var(--theory-bg);
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .theory-box b { color: var(--primary-color); }
+        .theory-box .example { font-style: italic; color: #555; }
+
+        /* Карточки заданий */
+        .task-card {
+            background: #fafafa;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .task-title { font-weight: 700; margin-bottom: 15px; color: #444; font-size: 1.1em; }
+        .task-instruction { font-size: 0.95em; color: #666; margin-bottom: 15px; font-style: italic; }
+
+        .question-block { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #ddd; }
+        .question-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .question-text { font-weight: 600; margin-bottom: 10px; font-size: 1.05em; }
+
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover { border-color: var(--primary-color); background: #f0f7ff; }
+        .option input[type="radio"] { margin-right: 15px; accent-color: var(--primary-color); width: 18px; height: 18px; cursor: pointer; }
+        
+        /* Стили правильных/неправильных ответов */
+        .option.correct { background-color: var(--correct-color); border-color: var(--correct-border); color: #2E7D32; }
+        .option.wrong { background-color: var(--wrong-color); border-color: var(--wrong-border); color: #C62828; }
+        .option.disabled { pointer-events: none; opacity: 0.8; }
+        
+        .explanation {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #FFF9C4;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #555;
+            border-left: 4px solid #FFC107;
+        }
+
+        /* Текстовое поле для ввода */
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1em;
+            outline: none;
+            transition: border 0.3s;
+            box-sizing: border-box;
+        }
+        .text-input:focus { border-color: var(--primary-color); }
+        .input-group-check { display: flex; gap: 10px; margin-top: 10px; }
+        .check-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .check-btn:hover { background-color: #3F51B5; }
+
+        /* Красная рамка для пропущенных заданий */
+        .missing-highlight {
+            border: 2px solid var(--wrong-border) !important;
+            background-color: var(--wrong-color) !important;
+            animation: pulse 1s;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(244, 67, 54, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0); }
+        }
+
+        /* Блок отправки */
+        .student-info {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px dashed #ddd;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .input-row { display: flex; gap: 15px; }
+        .input-row input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1em;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .input-row input:focus { border-color: var(--primary-color); }
+        
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+        }
+        .submit-btn:hover { background-color: #388E3C; }
+        .submit-btn:disabled { background-color: #A5D6A7; cursor: not-allowed; }
+        
+        #status-message { text-align: center; margin-top: 15px; font-weight: 600; font-size: 1.1em; }
+        .success-msg { color: var(--correct-border); }
+        .error-msg { color: var(--wrong-border); }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            .input-row { flex-direction: column; }
+            .input-group-check { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Домашнее задание</h1>
+    <p class="subtitle">Тема: Причастный оборот. Выделение запятыми.</p>
+
+    <!-- ТЕОРИЯ -->
+    <div class="theory-box">
+        <h2>📖 Теория (Параграф 14)</h2>
+        <p><b>Причастие</b> — это особая форма глагола, которая обозначает признак предмета по действию и отвечает на вопросы <i>какой? какая? какое? какие?</i></p>
+        <p><b>Причастный оборот</b> — это причастие с зависимыми от него словами.</p>
+        <p>В предложении причастный оборот является <b>определением</b>.</p>
+        <hr style="border: 0; border-top: 1px solid #ccc; margin: 15px 0;">
+        <p><b>Правило выделения запятыми:</b></p>
+        <ul>
+            <li>Если причастный оборот стоит <b>ПОСЛЕ</b> определяемого слова, он выделяется запятыми с двух сторон.<br>
+            <span class="example">Пример: Книга, <u>лежавшая на столе</u>, была открыта.</span></li>
+            <li>Если причастный оборот стоит <b>ПЕРЕД</b> определяемым словом, запятыми он <b>НЕ выделяется</b>.<br>
+            <span class="example">Пример: <u>Лежавшая на столе</u> книга была открыта.</span></li>
+            <li>Если причастный оборот относится к личному местоимению, он выделяется запятыми в любом случае.<br>
+            <span class="example">Пример: <u>Уставший от долгой дороги</u>, он быстро уснул.</span></li>
+        </ul>
+    </div>
+
+    <form id="homeworkForm" novalidate>
+        <div id="tasks-container"></div>
+
+        <div class="student-info">
+            <div class="input-row">
+                <input type="text" name="firstName" id="firstName" placeholder="Имя" required>
+                <input type="text" name="lastName" id="lastName" placeholder="Фамилия" required>
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">Отправить преподавателю</button>
+            <div id="status-message"></div>
+        </div>
+    </form>
+</div>
+
+<script>
+    // База заданий
+    const tasks = [
+        // ЗАДАНИЕ 1: Различение частей речи (7 вопросов)
+        {
+            type: "multiple_choice",
+            title: "Задание 1. Различение частей речи",
+            instruction: "Определите, какой частью речи является выделенное слово. Выберите правильный вариант.",
+            questions: [
+                {
+                    text: "1. На столе лежал <b>зеленеющий</b> лист.",
+                    options: ["Прилагательное", "Причастие", "Глагол"],
+                    correct: 1,
+                    explanation: "Слово 'зеленеющий' обозначает признак по действию (лист, который зеленеет), образовано от глагола 'зеленеть'. Это причастие."
+                },
+                {
+                    text: "2. В саду растут <b>зеленые</b> яблоки.",
+                    options: ["Прилагательное", "Причастие", "Глагол"],
+                    correct: 0,
+                    explanation: "Слово 'зеленые' обозначает постоянный признак предмета (цвет) и не имеет признаков глагола (времени, вида). Это имя прилагательное."
+                },
+                {
+                    text: "3. Птицы <b>улетают</b> в теплые края.",
+                    options: ["Прилагательное", "Причастие", "Глагол"],
+                    correct: 2,
+                    explanation: "Слово 'улетают' обозначает действие предмета и отвечает на вопрос 'что делают?'. Это глагол."
+                },
+                {
+                    text: "4. <b>Летящий</b> самолет скрылся за облаками.",
+                    options: ["Прилагательное", "Причастие", "Глагол"],
+                    correct: 1,
+                    explanation: "Слово 'летящий' обозначает признак предмета по действию (самолет, который летит). Это причастие."
+                },
+                {
+                    text: "5. Мы <b>летим</b> на самолете в Москву.",
+                    options: ["Прилагательное", "Причастие", "Глагол"],
+                    correct: 2,
+                    explanation: "Слово 'летим' обозначает действие и отвечает на вопрос 'что делаем?'. Это глагол."
+                },
+                {
+                    text: "6. <b>Раненный</b> в бою солдат попал в госпиталь.",
+                    options: ["Прилагательное", "Причастие", "Глагол"],
+                    correct: 1,
+                    explanation: "Слово 'раненный' имеет зависимое слово 'в бою', поэтому это причастие. Пишется с двумя 'нн'."
+                },
+                {
+                    text: "7. Он <b>читает</b> интересную книгу.",
+                    options: ["Прилагательное", "Причастие", "Глагол"],
+                    correct: 2,
+                    explanation: "Слово 'читает' обозначает процесс действия, отвечает на вопрос 'что делает?'. Это глагол."
+                }
+            ]
+        },
+        // ЗАДАНИЕ 2: Пунктуация (8 вопросов)
+        {
+            type: "multiple_choice",
+            title: "Задание 2. Пунктуация",
+            instruction: "Выберите предложение, в котором знаки препинания расставлены ПРАВИЛЬНО.",
+            questions: [
+                {
+                    text: "1.",
+                    options: [
+                        "Мы вышли на дорогу заросшую высокой травой.", 
+                        "Мы вышли на дорогу, заросшую высокой травой.", 
+                        "Мы вышли, на дорогу заросшую высокой травой."
+                    ],
+                    correct: 1,
+                    explanation: "Причастный оборот 'заросшую высокой травой' стоит ПОСЛЕ определяемого слова 'дорогу', поэтому выделяется запятой."
+                },
+                {
+                    text: "2.",
+                    options: [
+                        "Освещенная солнцем поляна была усыпана цветами.", 
+                        "Освещенная солнцем поляна, была усыпана цветами.", 
+                        "Освещенная, солнцем поляна была усыпана цветами."
+                    ],
+                    correct: 0,
+                    explanation: "Причастный оборот 'освещенная солнцем' стоит ПЕРЕД определяемым словом 'поляна', поэтому запятыми не выделяется."
+                },
+                {
+                    text: "3.",
+                    options: [
+                        "Взволнованный услышанным он не мог заснуть.", 
+                        "Взволнованный, услышанным он не мог заснуть.", 
+                        "Взволнованный услышанным, он не мог заснуть."
+                    ],
+                    correct: 2,
+                    explanation: "Причастный оборот 'взволнованный услышанным' относится к личному местоимению 'он', поэтому выделяется запятой."
+                },
+                {
+                    text: "4.",
+                    options: [
+                        "Дом стоящий на холме был виден издалека.", 
+                        "Дом, стоящий на холме, был виден издалека.", 
+                        "Дом, стоящий на холме был виден издалека."
+                    ],
+                    correct: 1,
+                    explanation: "Оборот 'стоящий на холме' стоит после слова 'дом', поэтому выделяется запятыми с двух сторон."
+                },
+                {
+                    text: "5.",
+                    options: [
+                        "Уставший от долгой дороги, путник быстро уснул.", 
+                        "Уставший от долгой дороги путник быстро уснул.", 
+                        "Уставший, от долгой дороги путник быстро уснул."
+                    ],
+                    correct: 1,
+                    explanation: "Причастный оборот 'уставший от долгой дороги' стоит ПЕРЕД определяемым словом 'путник', поэтому запятая не ставится. Верный вариант: 'Уставший от долгой дороги путник быстро уснул.'"
+                },
+                {
+                    text: "6.",
+                    options: [
+                        "Книга прочитанная мной вчера лежала на полке.", 
+                        "Книга, прочитанная мной вчера лежала на полке.", 
+                        "Книга, прочитанная мной вчера, лежала на полке."
+                    ],
+                    correct: 2,
+                    explanation: "Оборот 'прочитанная мной вчера' стоит после слова 'книга', поэтому выделяется запятыми с двух сторон."
+                },
+                {
+                    text: "7.",
+                    options: [
+                        "Мальчик, испугавшийся грозы, спрятался под кровать.", 
+                        "Мальчик испугавшийся грозы спрятался под кровать.", 
+                        "Мальчик испугавшийся грозы, спрятался под кровать."
+                    ],
+                    correct: 0,
+                    explanation: "Оборот 'испугавшийся грозы' стоит после определяемого слова 'мальчик', поэтому выделяется запятыми."
+                },
+                {
+                    text: "8.",
+                    options: [
+                        "Он, увлеченный чтением, не заметил моего прихода.", 
+                        "Он увлеченный чтением не заметил моего прихода.", 
+                        "Он увлеченный чтением, не заметил моего прихода."
+                    ],
+                    correct: 0,
+                    explanation: "Причастный оборот относится к местоимению 'он', поэтому выделяется запятыми с двух сторон."
+                }
+            ]
+        },
+        // ЗАДАНИЕ 3: Ввод текста (8 вопросов)
+        {
+            type: "text_input",
+            title: "Задание 3. Найди оборот",
+            instruction: "Выпишите причастный оборот из предложения (без определяемого слова, только сам оборот). Например: 'написанная мелом'. Введите ответ и нажмите 'Проверить'.",
+            questions: [
+                {
+                    text: "1. Книга, прочитанная мной вчера, лежала на полке.",
+                    correct: "прочитанная мной вчера",
+                    explanation: "Причастный оборот — это причастие 'прочитанная' с зависимыми словами 'мной вчера'."
+                },
+                {
+                    text: "2. Дорога, заросшая высокой травой, вела к реке.",
+                    correct: "заросшая высокой травой",
+                    explanation: "Причастие 'заросшая' с зависимыми словами 'высокой травой'."
+                },
+                {
+                    text: "3. Мы увидели освещенную солнцем поляну.",
+                    correct: "освещенную солнцем",
+                    explanation: "Причастие 'освещенную' с зависимым словом 'солнцем'."
+                },
+                {
+                    text: "4. Написанное учеником сочинение было лучшим.",
+                    correct: "написанное учеником",
+                    explanation: "Причастие 'написанное' с зависимым словом 'учеником'."
+                },
+                {
+                    text: "5. Птицы, улетающие на юг, собираются в стаи.",
+                    correct: "улетающие на юг",
+                    explanation: "Причастие 'улетающие' с зависимыми словами 'на юг'."
+                },
+                {
+                    text: "6. Сломанная ветром ветка лежала на земле.",
+                    correct: "сломанная ветром",
+                    explanation: "Причастие 'сломанная' с зависимым словом 'ветром'."
+                },
+                {
+                    text: "7. Я смотрел на занесенный снегом двор.",
+                    correct: "занесенный снегом",
+                    explanation: "Причастие 'занесенный' с зависимым словом 'снегом'."
+                },
+                {
+                    text: "8. Испуганный громким шумом, он обернулся.",
+                    correct: "испуганный громким шумом",
+                    explanation: "Причастие 'испуганный' с зависимым словом 'громким шумом'."
+                }
+            ]
+        }
+    ];
+
+    const container = document.getElementById('tasks-container');
+    const form = document.getElementById('homeworkForm');
+    
+    // Переменная для хранения результатов
+    let results = {
+        total: 0,
+        correct: 0,
+        errors: [],
+        missed: []
+    };
+
+    // Функция генерации заданий
+    function renderTasks() {
+        tasks.forEach((task, tIndex) => {
+            const taskDiv = document.createElement('div');
+            taskDiv.className = 'task-card';
+            
+            let taskHTML = `
+                <div class="task-title">${task.title}</div>
+                <div class="task-instruction">${task.instruction}</div>
+            `;
+
+            if (task.type === "multiple_choice") {
+                task.questions.forEach((q, qIndex) => {
+                    results.total++;
+                    taskHTML += `<div class="question-block" id="q-block-${tIndex}-${qIndex}"><div class="question-text">${q.text}</div><div class="options">`;
+                    q.options.forEach((opt, oIndex) => {
+                        taskHTML += `
+                            <label class="option" id="label-${tIndex}-${qIndex}-${oIndex}">
+                                <input type="radio" name="task_${tIndex}_q_${qIndex}" value="${opt}" data-tindex="${tIndex}" data-qindex="${qIndex}" data-optindex="${oIndex}">
+                                ${opt}
+                            </label>
+                        `;
+                    });
+                    taskHTML += `</div><div class="explanation" id="exp-${tIndex}-${qIndex}"></div></div>`;
+                });
+            } else if (task.type === "text_input") {
+                task.questions.forEach((q, qIndex) => {
+                    results.total++;
+                    taskHTML += `
+                        <div class="question-block" id="q-block-${tIndex}-${qIndex}">
+                            <div class="question-text">${q.text}</div>
+                            <input type="text" class="text-input" id="input-${tIndex}-${qIndex}" placeholder="Введите ответ...">
+                            <div class="input-group-check">
+                                <button type="button" class="check-btn" onclick="checkTextInput(${tIndex}, ${qIndex})">Проверить</button>
+                            </div>
+                            <div class="explanation" id="exp-${tIndex}-${qIndex}"></div>
+                        </div>
+                    `;
+                });
+            }
+            taskDiv.innerHTML = taskHTML;
+            container.appendChild(taskDiv);
+        });
+    }
+
+    renderTasks();
+
+    // Обработка кликов для Multiple Choice
+    container.addEventListener('change', (e) => {
+        if (e.target.type === 'radio') {
+            const tIndex = parseInt(e.target.getAttribute('data-tindex'));
+            const qIndex = parseInt(e.target.getAttribute('data-qindex'));
+            const optIndex = parseInt(e.target.getAttribute('data-optindex'));
+            const correctIndex = tasks[tIndex].questions[qIndex].correct;
+            const explanationDiv = document.getElementById(`exp-${tIndex}-${qIndex}`);
+            const blockEl = document.getElementById(`q-block-${tIndex}-${qIndex}`);
+
+            // Убираем красную подсветку, если была
+            blockEl.classList.remove('missing-highlight');
+
+            // Блокируем все варианты
+            const allInputs = document.querySelectorAll(`input[name="task_${tIndex}_q_${qIndex}"]`);
+            allInputs.forEach(input => {
+                input.disabled = true;
+                input.parentElement.classList.add('disabled');
+            });
+
+            // Подсветка
+            const correctLabel = document.getElementById(`label-${tIndex}-${qIndex}-${correctIndex}`);
+            correctLabel.classList.add('correct');
+
+            if (optIndex !== correctIndex) {
+                const wrongLabel = document.getElementById(`label-${tIndex}-${qIndex}-${optIndex}`);
+                wrongLabel.classList.add('wrong');
+                
+                results.errors.push(`Задание "${tasks[tIndex].title}" - Вопрос ${qIndex + 1} (Выбрано: ${tasks[tIndex].questions[qIndex].options[optIndex]})`);
+            } else {
+                results.correct++;
+            }
+
+            // Показ объяснения
+            explanationDiv.textContent = `💡 Объяснение: ${tasks[tIndex].questions[qIndex].explanation}`;
+            explanationDiv.style.display = 'block';
+        }
+    });
+
+    // Обработка текстового ввода
+    window.checkTextInput = function(tIndex, qIndex) {
+        const inputEl = document.getElementById(`input-${tIndex}-${qIndex}`);
+        const explanationDiv = document.getElementById(`exp-${tIndex}-${qIndex}`);
+        const btn = inputEl.nextElementSibling.querySelector('.check-btn');
+        const blockEl = document.getElementById(`q-block-${tIndex}-${qIndex}`);
+        
+        let userAnswer = inputEl.value.trim().toLowerCase();
+        userAnswer = userAnswer.replace(/[.,;!?]$/, ''); // Убираем конечные знаки препинания
+
+        if (!userAnswer) return alert("Введите ответ!");
+
+        const correctAnswer = tasks[tIndex].questions[qIndex].correct.toLowerCase();
+        const isCorrect = userAnswer === correctAnswer;
+        
+        // Убираем красную подсветку
+        blockEl.classList.remove('missing-highlight');
+
+        if (isCorrect) {
+            inputEl.style.borderColor = 'var(--correct-border)';
+            inputEl.style.backgroundColor = 'var(--correct-color)';
+            inputEl.disabled = true;
+            btn.disabled = true;
+            btn.textContent = "Верно";
+            btn.style.backgroundColor = 'var(--correct-border)';
+            results.correct++;
+        } else {
+            inputEl.style.borderColor = 'var(--wrong-border)';
+            inputEl.style.backgroundColor = 'var(--wrong-color)';
+            inputEl.disabled = true;
+            btn.disabled = true;
+            btn.textContent = "Ошибка";
+            btn.style.backgroundColor = 'var(--wrong-border)';
+            results.errors.push(`Задание "${tasks[tIndex].title}" - Вопрос ${qIndex + 1} (Введено: "${inputEl.value}", верно: "${tasks[tIndex].questions[qIndex].correct}")`);
+        }
+
+        explanationDiv.innerHTML = `💡 Объяснение: ${tasks[tIndex].questions[qIndex].explanation}`;
+        explanationDiv.style.display = 'block';
+    };
+
+    // Обработка отправки формы
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const statusMessage = document.getElementById('status-message');
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+
+        if (!firstName || !lastName) {
+            statusMessage.textContent = "Пожалуйста, введите имя и фамилию!";
+            statusMessage.className = "error-msg";
+            return;
+        }
+
+        // Сброс предыдущих результатов проверки
+        results.missed = [];
+        let allDone = true;
+        let firstMissingElement = null;
+        
+        // Проверка на пропущенные задания
+        tasks.forEach((task, tIndex) => {
+            task.questions.forEach((q, qIndex) => {
+                const blockEl = document.getElementById(`q-block-${tIndex}-${qIndex}`);
+                
+                if (task.type === "multiple_choice") {
+                    const selected = document.querySelector(`input[name="task_${tIndex}_q_${qIndex}"]:checked`);
+                    if (!selected) {
+                        allDone = false;
+                        blockEl.classList.add('missing-highlight');
+                        if (!firstMissingElement) firstMissingElement = blockEl;
+                        
+                        const missedText = `Задание "${task.title}" - Вопрос ${qIndex + 1}`;
+                        if(!results.missed.includes(missedText)) results.missed.push(missedText);
+                    }
+                } else if (task.type === "text_input") {
+                    const inputEl = document.getElementById(`input-${tIndex}-${qIndex}`);
+                    // Если поле не заблокировано (не нажата кнопка Проверить) и не пустое
+                    if (!inputEl.disabled) {
+                        allDone = false;
+                        blockEl.classList.add('missing-highlight');
+                        if (!firstMissingElement) firstMissingElement = blockEl;
+                        
+                        const missedText = `Задание "${task.title}" - Вопрос ${qIndex + 1} (не нажата кнопка 'Проверить')`;
+                        if(!results.missed.includes(missedText)) results.missed.push(missedText);
+                    }
+                }
+            });
+        });
+
+        if (!allDone) {
+            statusMessage.textContent = "Ой! Кажется, вы пропустили некоторые задания. Они подсвечены красным.";
+            statusMessage.className = "error-msg";
+            if (firstMissingElement) {
+                firstMissingElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Отправка...";
+        statusMessage.textContent = "";
+
+        // Формируем данные для отправки
+        const formData = new FormData();
+        formData.append("Имя", firstName);
+        formData.append("Фамилия", lastName);
+        formData.append("Результат", `${results.correct} / ${results.total}`);
+        
+        formData.append("Ошибки", results.errors.length > 0 ? results.errors.join("; ") : "Нет ошибок");
+        formData.append("Пропущено", results.missed.length > 0 ? results.missed.join("; ") : "Нет пропущенных заданий");
+
+        fetch("https://formspree.io/f/xgakqbrq", {
+            method: "POST",
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) {
+                statusMessage.textContent = `Успешно отправлено! Ваш результат: ${results.correct} из ${results.total}.`;
+                statusMessage.className = "success-msg";
+                submitBtn.textContent = "Отправлено";
+            } else {
+                throw new Error("Ошибка сети");
+            }
+        }).catch(error => {
+            statusMessage.textContent = "Произошла ошибка при отправке. Попробуйте еще раз.";
+            statusMessage.className = "error-msg";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Отправить преподавателю";
+        });
+    });
+</script>
+
+</body>
+</html>
