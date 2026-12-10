@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Причастия: действительные и страдательные</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #f0f4f8; color: #1e2a3a; line-height: 1.6; padding: 20px; }
+        .wrap { max-width: 980px; margin: 0 auto; }
+        h1 { font-size: 1.9rem; font-weight: 700; color: #1e3c72; border-bottom: 4px solid #ffb347; padding-bottom: 12px; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .subhead { font-size: 1rem; color: #4a5b6e; margin-bottom: 28px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .badge { background: #e8f0fe; color: #1e3c72; font-weight: 600; font-size: 0.8rem; padding: 4px 14px; border-radius: 30px; }
+        .block { background: #ffffff; border: 1.5px solid #d9e6f2; border-radius: 24px; padding: 22px 25px; margin-bottom: 26px; box-shadow: 0 4px 14px rgba(30, 60, 114, 0.06); }
+        .block-title { font-size: 1.3rem; font-weight: 700; color: #1e3c72; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+        .num { background: #ffb347; color: #1e2a3a; font-size: 1.05rem; font-weight: 800; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; }
+        .intro { margin-bottom: 14px; color: #4a5b6e; font-size: 0.98rem; }
+        .quiz-item { margin-bottom: 16px; padding: 12px 16px; background: #f9fcff; border-radius: 16px; border: 1px solid #e2edf7; }
+        .q-text { font-size: 1.02rem; margin-bottom: 10px; font-weight: 600; color: #1e2a3a; }
+        .options { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+        .option { display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1.5px solid #cdddec; border-radius: 40px; padding: 6px 16px 6px 12px; cursor: pointer; transition: all 0.15s; font-size: 0.98rem; user-select: none; }
+        .option:hover { border-color: #1e3c72; background: #eef6ff; }
+        .option input { accent-color: #1e3c72; width: 18px; height: 18px; margin: 0; cursor: pointer; }
+        .option.correct { background: #e3f9e5; border-color: #2e8b57; box-shadow: 0 0 0 1px #2e8b57; }
+        .option.incorrect { background: #ffeaea; border-color: #c0392b; box-shadow: 0 0 0 1px #c0392b; }
+        .answer-note { margin-top: 10px; font-size: 0.96rem; padding: 8px 14px; border-radius: 12px; display: none; }
+        .answer-note.ok { display: block; background: #e3f9e5; color: #1e6b3b; }
+        .answer-note.bad { display: block; background: #ffeaea; color: #a12b2b; }
+        .btn-check { background: #1e3c72; color: #fff; border: none; padding: 9px 30px; border-radius: 40px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, transform 0.1s; margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-check:hover { background: #2b4f8a; }
+        .btn-check:active { transform: scale(0.97); }
+        .btn-check:disabled { opacity: 0.5; cursor: not-allowed; }
+        .footer-note { text-align: center; margin-top: 24px; font-size: 0.9rem; color: #718096; border-top: 1px solid #e2edf7; padding-top: 18px; }
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            .block { padding: 16px 14px; }
+            .options { flex-direction: column; gap: 8px; align-items: stretch; }
+            .option { padding: 10px 14px; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <h1>🔤 Причастия: действительные и страдательные</h1>
+    <div class="subhead">
+        <span class="badge">7 класс</span>
+        <span>Домашнее задание · 5 блоков</span>
+    </div>
+
+    <!-- ========== БЛОК 1 ========== -->
+    <div class="block">
+        <div class="block-title"><span class="num">1</span><span>Действительные или страдательные?</span></div>
+        <p class="intro">Выбери правильный разряд причастия. <em>Действительные обозначают признак того, кто сам действует; страдательные — признак того, над кем совершается действие.</em></p>
+        <div id="quiz1"></div>
+        <button class="btn-check" onclick="checkQuiz1(this)">✅ Проверить</button>
+    </div>
+    <div class="uroki-feedback" data-task="Что было непонятно в определении разряда причастия?"></div>
+
+    <!-- ========== БЛОК 2 ========== -->
+    <div class="block">
+        <div class="block-title"><span class="num">2</span><span>Образование причастий настоящего времени</span></div>
+        <p class="intro">Выбери правильный вариант образования причастия.</p>
+        <div id="quiz2"></div>
+        <button class="btn-check" onclick="checkQuiz2(this)">✅ Проверить</button>
+    </div>
+    <div class="uroki-feedback" data-task="Что было непонятно в образовании причастий настоящего времени?"></div>
+
+    <!-- ========== БЛОК 3 ========== -->
+    <div class="block">
+        <div class="block-title"><span class="num">3</span><span>Заполни пропуски в суффиксах</span></div>
+        <p class="intro">Вставь нужную букву в суффикс причастия.</p>
+        <div id="quiz3"></div>
+        <button class="btn-check" onclick="checkQuiz3(this)">✅ Проверить</button>
+    </div>
+    <div class="uroki-feedback" data-task="Что было непонятно в выборе буквы в суффиксе причастия?"></div>
+
+    <!-- ========== БЛОК 4 ========== -->
+    <div class="block">
+        <div class="block-title"><span class="num">4</span><span>Найди «лишнее» слово</span></div>
+        <p class="intro">В каждой группе найди причастие, которое <strong>не подходит</strong> по указанному признаку.</p>
+        <div id="quiz4"></div>
+        <button class="btn-check" onclick="checkQuiz4(this)">✅ Проверить</button>
+    </div>
+    <div class="uroki-feedback" data-task="Что было непонятно в задании «Найди лишнее»?"></div>
+
+    <!-- ========== БЛОК 5 — ТВОРЧЕСКОЕ ЗАДАНИЕ (без скриптов) ========== -->
+    <div class="block">
+        <div class="block-title"><span class="num">5</span><span>Творческое задание: образуй причастия</span></div>
+        <p class="intro">Выполни задание и отправь учителю. Автоматической проверки нет — учитель проверит сам.</p>
+        <div class="uroki-answer" data-task="Творческое задание: образование причастий настоящего времени">
+            <p><strong>Задание.</strong> Образуй причастия настоящего времени от глаголов и запиши их через запятую, выделив суффиксы в скобках.</p>
+            <p><strong>1.</strong> От глаголов <em>писать, читать, рисовать, петь</em> (I спр.) — <strong>действительные причастия настоящего времени</strong>.</p>
+            <p><strong>2.</strong> От глаголов <em>решать, уважать, проверять</em> (I спр.) — <strong>страдательные причастия настоящего времени</strong>.</p>
+            <p><strong>3.</strong> От глаголов <em>строить, любить, видеть, слышать</em> (II спр.) — <strong>действительные причастия настоящего времени</strong>.</p>
+            <p><strong>4.</strong> От тех же глаголов <em>строить, любить, видеть, слышать</em> (II спр.) — <strong>страдательные причастия настоящего времени</strong>.</p>
+        </div>
+    </div>
+    <div class="uroki-feedback" data-task="Что было сложного в образовании причастий самостоятельно?"></div>
+
+    <div class="footer-note">✨ Выполни все задания и проверь себя! ✨</div>
+
+</div>
+
+<script>
+/* ================= ДАННЫЕ ================= */
+
+const quizData1 = [
+    { q: 'Читающий мальчик', options: ['действительное', 'страдательное'], correct: 0, expl: 'Мальчик сам читает — он действует. Значит, причастие «читающий» действительное.' },
+    { q: 'Прочитанная книга', options: ['страдательное', 'действительное'], correct: 0, expl: 'Книгу прочитали — над ней совершили действие. Поэтому «прочитанная» — страдательное причастие.' },
+    { q: 'Летящий самолёт', options: ['страдательное', 'действительное'], correct: 1, expl: 'Самолёт сам летит — он действует. Значит, «летящий» — действительное причастие.' },
+    { q: 'Написанное сочинение', options: ['страдательное', 'действительное'], correct: 0, expl: 'Сочинение написали — над ним совершили действие. Поэтому «написанное» — страдательное.' },
+    { q: 'Улыбающийся ребёнок', options: ['страдательное', 'действительное'], correct: 1, expl: 'Ребёнок сам улыбается — он действует. «Улыбающийся» — действительное причастие.' },
+    { q: 'Сломанный стул', options: ['страдательное', 'действительное'], correct: 0, expl: 'Стул сломали — над ним совершили действие. «Сломанный» — страдательное причастие.' },
+    { q: 'Поющий соловей', options: ['страдательное', 'действительное'], correct: 1, expl: 'Соловей сам поёт — он действует. «Поющий» — действительное причастие.' },
+    { q: 'Выученный стих', options: ['страдательное', 'действительное'], correct: 0, expl: 'Стих выучили — над ним совершили действие. «Выученный» — страдательное причастие.' }
+];
+
+const quizData2 = [
+    { q: 'От глагола читать (I спр.) действительное причастие наст. вр.:', options: ['читающий', 'читаемый', 'читавший'], correct: 0, expl: 'Действительные причастия I спряжения образуются с суффиксом -ущ-/-ющ-. От «читать» — «читающий».' },
+    { q: 'От глагола читать (I спр.) страдательное причастие наст. вр.:', options: ['читающий', 'читаемый', 'прочитанный'], correct: 1, expl: 'Страдательные причастия I спряжения образуются с суффиксом -ем-/-ом-. От «читать» — «читаемый».' },
+    { q: 'От глагола строить (II спр.) действительное причастие наст. вр.:', options: ['строемый', 'строящий', 'строивший'], correct: 1, expl: 'Действительные причастия II спряжения образуются с суффиксом -ащ-/-ящ-. От «строить» — «строящий».' },
+    { q: 'От глагола строить (II спр.) страдательное причастие наст. вр.:', options: ['строящий', 'строимый', 'построенный'], correct: 1, expl: 'Страдательные причастия II спряжения образуются с суффиксом -им-. От «строить» — «строимый».' },
+    { q: 'От глагола нести (I спр.) действительное причастие наст. вр.:', options: ['несущий', 'несомый', 'несший'], correct: 0, expl: 'Действительные причастия I спряжения имеют суффикс -ущ-/-ющ-. От «нести» — «несущий».' },
+    { q: 'От глагола любить (II спр.) действительное причастие наст. вр.:', options: ['любимый', 'любивший', 'любящий'], correct: 2, expl: 'Действительные причастия II спряжения имеют суффикс -ащ-/-ящ-. От «любить» — «любящий».' },
+    { q: 'От глагола любить (II спр.) страдательное причастие наст. вр.:', options: ['любящий', 'любимый', 'полюбленный'], correct: 1, expl: 'Страдательные причастия II спряжения имеют суффикс -им-. От «любить» — «любимый».' },
+    { q: 'В каком причастии суффикс -ущ-?', options: ['пишущий', 'клеящий', 'слышащий'], correct: 0, expl: 'Суффикс -ущ- пишется в причастиях от глаголов I спряжения: писать (I спр.) → пишущий.' }
+];
+
+const quizData3 = [
+    { q: 'Слыш_щий', options: ['а', 'у'], correct: 0, expl: 'Глагол «слышать» — II спряжение (исключение). В действительных причастиях II спряжения пишется суффикс -ащ-/-ящ-. Значит, «слышащий».' },
+    { q: 'Кол_щийся', options: ['я', 'ю'], correct: 1, expl: 'Глагол «колоть» — I спряжение. В действительных причастиях I спряжения пишется суффикс -ущ-/-ющ-. Значит, «колющийся».' },
+    { q: 'Дыш_щий', options: ['а', 'у'], correct: 0, expl: 'Глагол «дышать» — II спряжение (исключение). В действительных причастиях II спряжения пишется суффикс -ащ-/-ящ-. Значит, «дышащий».' },
+    { q: 'Бор_щийся', options: ['я', 'ю'], correct: 1, expl: 'Глагол «бороться» — I спряжение. В действительных причастиях I спряжения пишется суффикс -ущ-/-ющ-. Значит, «борющийся».' },
+    { q: 'Стро_щий', options: ['я', 'ю'], correct: 0, expl: 'Глагол «строить» — II спряжение. В действительных причастиях II спряжения пишется суффикс -ащ-/-ящ-. Значит, «строящий».' },
+    { q: 'Чита_мый', options: ['и', 'е'], correct: 1, expl: 'Глагол «читать» — I спряжение. В страдательных причастиях I спряжения пишется суффикс -ем-/-ом-. Значит, «читаемый».' },
+    { q: 'Вид_мый', options: ['и', 'е'], correct: 0, expl: 'Глагол «видеть» — II спряжение (исключение). В страдательных причастиях II спряжения пишется суффикс -им-. Значит, «видимый».' },
+    { q: 'Уважа_мый', options: ['и', 'е'], correct: 1, expl: 'Глагол «уважать» — I спряжение. В страдательных причастиях I спряжения пишется суффикс -ем-/-ом-. Значит, «уважаемый».' },
+    { q: 'Слыш_мый', options: ['и', 'е'], correct: 0, expl: 'Глагол «слышать» — II спряжение (исключение). В страдательных причастиях II спряжения пишется суффикс -им-. Значит, «слышимый».' }
+];
+
+const quizData4 = [
+    { q: 'Все слова — действительные причастия настоящего времени, кроме одного:', options: ['поющий', 'летящий', 'прочитанный'], correct: 2, expl: '«Прочитанный» — страдательное причастие прошедшего времени. Остальные — действительные причастия настоящего времени.' },
+    { q: 'Все слова — страдательные причастия настоящего времени, кроме одного:', options: ['читающий', 'читаемый', 'любимый'], correct: 0, expl: '«Читающий» — действительное причастие настоящего времени. Остальные — страдательные причастия настоящего времени.' },
+    { q: 'Все слова — причастия настоящего времени, кроме одного:', options: ['строящий', 'построенный', 'строимый'], correct: 1, expl: '«Построенный» — причастие прошедшего времени. Остальные — причастия настоящего времени.' },
+    { q: 'Все слова — с суффиксом -ущ-/-ющ-, кроме одного:', options: ['пишущий', 'читающий', 'клеящий'], correct: 2, expl: '«Клеящий» имеет суффикс -ящ- (от глагола II спряжения «клеить»). У остальных суффикс -ущ-/-ющ-.' },
+    { q: 'Все слова — с суффиксом -ащ-/-ящ-, кроме одного:', options: ['колющий', 'слышащий', 'дышащий'], correct: 0, expl: '«Колющий» имеет суффикс -ющ- (от глагола I спряжения «колоть»). У остальных суффикс -ащ-/-ящ-.' },
+    { q: 'Все слова — страдательные причастия настоящего времени, кроме одного:', options: ['уважаемый', 'уважающий', 'слышимый'], correct: 1, expl: '«Уважающий» — действительное причастие настоящего времени. Остальные — страдательные причастия настоящего времени.' },
+    { q: 'Все слова — действительные причастия настоящего времени, кроме одного:', options: ['бегущий', 'несущий', 'читаемый'], correct: 2, expl: '«Читаемый» — страдательное причастие настоящего времени. Остальные — действительные причастия настоящего времени.' }
+];
+
+/* ================= РЕНДЕР ================= */
+
+function renderQuiz(containerId, data) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    data.forEach((q, qi) => {
+        const item = document.createElement('div');
+        item.className = 'quiz-item';
+
+        const p = document.createElement('p');
+        p.className = 'q-text';
+        p.textContent = (qi + 1) + '. ' + q.q;
+        item.appendChild(p);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'options';
+        q.options.forEach((opt, oi) => {
+            const label = document.createElement('label');
+            label.className = 'option';
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = containerId + '_q' + qi;
+            input.value = oi;
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(opt));
+            optsWrap.appendChild(label);
+        });
+        item.appendChild(optsWrap);
+
+        const note = document.createElement('div');
+        note.className = 'answer-note';
+        note.id = containerId + '_note' + qi;
+        item.appendChild(note);
+
+        container.appendChild(item);
+    });
+}
+
+renderQuiz('quiz1', quizData1);
+renderQuiz('quiz2', quizData2);
+renderQuiz('quiz3', quizData3);
+renderQuiz('quiz4', quizData4);
+
+/* ================= ПРОВЕРКА ================= */
+
+function checkQuiz(containerId, data, btn, name) {
+    if (btn.disabled) return;
+    btn.disabled = true;
+
+    const container = document.getElementById(containerId);
+    const items = container.querySelectorAll('.quiz-item');
+    let score = 0;
+    const details = [];
+
+    items.forEach((item, qi) => {
+        const q = data[qi];
+        const inputs = item.querySelectorAll('input[type="radio"]');
+        let given = '';
+        let selectedIdx = -1;
+
+        inputs.forEach(inp => {
+            if (inp.checked) {
+                selectedIdx = parseInt(inp.value);
+                given = q.options[selectedIdx];
+            }
+            inp.closest('.option').classList.remove('correct', 'incorrect');
+        });
+
+        const note = document.getElementById(containerId + '_note' + qi);
+        let status;
+
+        if (selectedIdx === -1) {
+            status = 'skipped';
+            note.textContent = 'Неверно. Правильный ответ: ' + q.options[q.correct] + '. ' + q.expl;
+            note.className = 'answer-note bad';
+        } else if (selectedIdx === q.correct) {
+            status = 'correct';
+            score++;
+            note.textContent = 'Верно!';
+            note.className = 'answer-note ok';
+        } else {
+            status = 'wrong';
+            note.textContent = 'Неверно. Правильный ответ: ' + q.options[q.correct] + '. ' + q.expl;
+            note.className = 'answer-note bad';
+        }
+
+        inputs.forEach(inp => {
+            const label = inp.closest('.option');
+            if (parseInt(inp.value) === q.correct) {
+                label.classList.add('correct');
+            } else if (inp.checked) {
+                label.classList.add('incorrect');
+            }
+        });
+
+        details.push({
+            question: q.q,
+            given: given,
+            correct: q.options[q.correct],
+            status: status
+        });
+    });
+
+    window.parent.postMessage({
+        type: 'quiz',
+        name: name,
+        score: score,
+        total: data.length,
+        details: details
+    }, '*');
+}
+
+function checkQuiz1(btn) { checkQuiz('quiz1', quizData1, btn, 'Блок 1: Действительные или страдательные'); }
+function checkQuiz2(btn) { checkQuiz('quiz2', quizData2, btn, 'Блок 2: Образование причастий настоящего времени'); }
+function checkQuiz3(btn) { checkQuiz('quiz3', quizData3, btn, 'Блок 3: Суффиксы причастий'); }
+function checkQuiz4(btn) { checkQuiz('quiz4', quizData4, btn, 'Блок 4: Найди лишнее'); }
+</script>
+</body>
+</html>
